@@ -15,7 +15,7 @@ const ABOUT_PAGE_UID = "api::about-page.about-page";
 
 async function upsertCollection(strapi, uid, uniqueField, data, populate) {
   const existing = await strapi.documents(uid).findFirst({
-    filters: { [uniqueField]: data[uniqueField] },
+    filters: { [uniqueField]: { $eq: data[uniqueField] } },
     status: "draft",
   });
 
