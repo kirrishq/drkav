@@ -1,0 +1,24 @@
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+# Section pages can share a name with directories.
+DirectorySlash Off
+
+RewriteEngine On
+# A section can have both a directory and a sibling HTML page.
+RewriteOptions AllowNoSlash
+
+# Redirect only client requests, never the internal rewrite to an HTML file.
+RewriteCond %{THE_REQUEST} [[:space:]]/+index[.]html[?[:space:]]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} [[:space:]]/+[^?[:space:]]+[.]html[?[:space:]]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(?!(?:404|500)[.]html$)([a-z0-9/-]+)\.html$ /$1 [R=301,L]
+
+# Handle a slash left over from Apache's previous directory redirect.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9/-]+)/$ /$1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9/-]+)$ $1.html [END]

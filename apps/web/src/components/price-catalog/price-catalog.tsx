@@ -89,9 +89,7 @@ const rfPrices: readonly PriceEntry[] = [
 
 const additionalPrices: readonly PriceEntry[] = [
   { name: "Любой вид наркоза по показаниям", price: "45 000–55 000 ₽" },
-  { name: "Стационар (стоимость за сутки)", price: "13 000 ₽" },
-  { name: "Одноместное размещение в палате (стоимость за сутки)", price: "26 000 ₽" },
-  { name: "Заселение в клинику накануне вечером", description: "Пожалуйста, предупредите заранее, если приезжаете заблаговременно.", price: "6 500–13 000 ₽" },
+  { name: "Стационар", price: "25 000 ₽ в сутки" },
   { name: "Компрессионное бельё и чулки", description: "Стоимость зависит от вида операции; бельё можно приобрести самостоятельно или заказать через ассистента." },
   { name: "Предоперационное обследование и анализы", description: "Можно пройти в любой клинике или лаборатории, где вам удобно." },
   { name: "Перевязки после выписки из стационара" },
@@ -99,7 +97,22 @@ const additionalPrices: readonly PriceEntry[] = [
 ];
 
 function PriceList({ entries }: { entries: readonly PriceEntry[] }) {
-  return <ul className="price-catalog__list">{entries.map((entry) => <li className="price-catalog__item" key={entry.name}><div><h3 className="card-title price-catalog__item-name">{entry.name}</h3>{entry.description ? <p className="price-catalog__item-description">{entry.description}</p> : null}</div>{entry.price ? <p className="price-catalog__item-value">{entry.price}</p> : null}</li>)}</ul>;
+  const inpatientPattern = /^Стационар(?:\s|\(|$)/i;
+  const removedAdditionalServicePatterns = [
+    ["Одноместное размещение в палате", /^Одноместное размещение в палате(?:\s|\(|$)/i],
+    ["Услуги личной медсестры", /^Услуги личной медсестры(?:\s|\(|$)/i],
+    ["Заселение в клинику накануне вечером", /^Заселение в клинику накануне вечером(?:\s|\(|$)/i],
+  ] as const;
+
+  const visibleEntries = entries.filter((entry) => !removedAdditionalServicePatterns.some(([, pattern]) => pattern.test(entry.name)));
+
+  return <ul className="price-catalog__list">{visibleEntries.map((entry) => {
+    const isInpatient = inpatientPattern.test(entry.name);
+    const name = isInpatient ? "Стационар" : entry.name;
+    const price = isInpatient ? "25 000 ₽ в сутки" : entry.price;
+
+    return <li className="price-catalog__item" key={entry.name}><div><h3 className="card-title price-catalog__item-name">{name}</h3>{entry.description ? <p className="price-catalog__item-description">{entry.description}</p> : null}</div>{price ? <p className="price-catalog__item-value">{price}</p> : null}</li>;
+  })}</ul>;
 }
 
 function ConsultationCallout() {

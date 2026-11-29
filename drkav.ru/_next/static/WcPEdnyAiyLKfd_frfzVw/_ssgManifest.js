@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fakcii\u002F[slug]","\u002Foperaczii\u002F[segment]","\u002Foperaczii\u002F[segment]\u002F[operation]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

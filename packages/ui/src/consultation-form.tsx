@@ -174,7 +174,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
                 required
                 value="clinic"
               >
-                Очно — 2 500 ₽
+                Очно — 5 000 ₽
               </RadioButton>
               <RadioButton
                 checked={consultationFormat === "online"}
@@ -183,7 +183,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
                 onChange={() => setConsultationFormat("online")}
                 value="online"
               >
-                Онлайн — 2 500 ₽
+                Онлайн — 5 000 ₽
               </RadioButton>
             </div>
           </fieldset>
