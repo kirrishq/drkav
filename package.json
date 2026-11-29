@@ -15,6 +15,7 @@
     "check:media": "node scripts/check-external-media.mjs",
     "check:media:strict": "node scripts/check-external-media.mjs --strict",
     "check:styles": "node scripts/check-no-css-modules.mjs",
+    "snapshot:pull": "node scripts/pull-cms-snapshot.mjs",
     "lint": "pnpm check:styles && eslint apps packages --max-warnings=0",
     "typecheck": "tsc -p apps/web/tsconfig.json --noEmit && tsc -p packages/ui/tsconfig.json --noEmit && tsc -p packages/content-contracts/tsconfig.json --noEmit",
     "build": "pnpm --filter @drkav/web build",

@@ -514,7 +514,9 @@
     }
   ],
   "priceKeys": [
-    "live-price-07dfd7cd2424984b"
+    "lipo-ultrasonic-cat-1",
+    "lipo-ultrasonic-cat-2",
+    "lipo-ultrasonic-cat-3"
   ],
   "publicationEligibility": {
     "eligible": true,

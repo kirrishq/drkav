@@ -834,11 +834,17 @@
     }
   ],
   "priceKeys": [
-    "live-price-895d1e130be44959",
-    "live-price-07dfd7cd2424984b",
-    "breast-lipofilling",
-    "live-price-4ebf4b7ac8fd92c7",
-    "live-price-d3462a37f49fb376"
+    "lipo-zone",
+    "lipo-ultrasonic-cat-1",
+    "lipo-ultrasonic-cat-2",
+    "lipo-ultrasonic-cat-3",
+    "lipo-abs",
+    "lipo-shoulders",
+    "lift-body-lower",
+    "lift-body-upper",
+    "lift-buttocks",
+    "lift-thighs",
+    "lift-arms"
   ],
   "publicationEligibility": {
     "eligible": true,

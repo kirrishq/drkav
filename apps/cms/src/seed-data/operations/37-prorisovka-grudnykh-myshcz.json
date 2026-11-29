@@ -63,7 +63,13 @@
     }
   ],
   "priceKeys": [
-    "live-price-34e20843fc0434e6"
+    "men-breast-correction",
+    "men-gynecomastia",
+    "men-upper-torsoplasty",
+    "men-intramuscular-lipofilling",
+    "men-abs",
+    "men-chest",
+    "men-shoulders"
   ],
   "publicationEligibility": {
     "eligible": false,

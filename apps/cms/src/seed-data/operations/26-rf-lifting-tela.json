@@ -424,13 +424,24 @@
       "showInPageNavigation": true
     }
   ],
-  "priceKeys": [],
+  "priceKeys": [
+    "rf-arms-inner",
+    "rf-knees",
+    "rf-abdomen",
+    "rf-thighs-inner",
+    "rf-buttocks",
+    "rf-thighs-back",
+    "rf-shoulders-back",
+    "rf-hands",
+    "rf-elbows",
+    "rf-body-zone"
+  ],
   "publicationEligibility": {
     "eligible": true,
     "hasFullSource": true,
     "hasSeo": true,
     "hasContent": true,
-    "hasPrices": false
+    "hasPrices": true
   },
   "warnings": []
 }

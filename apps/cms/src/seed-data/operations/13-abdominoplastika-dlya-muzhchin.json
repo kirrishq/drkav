@@ -771,17 +771,10 @@
     }
   ],
   "priceKeys": [
-    "live-price-b8dcb8d9e8ae5165",
-    "live-price-298555c9e0a9a952",
-    "live-price-7f8d6b5cca3a3123",
-    "live-price-c16d488c57582d9c",
-    "live-price-6dba036ab702e670",
-    "live-price-1308d846a09abb3c",
-    "live-price-895d1e130be44959",
-    "live-price-07dfd7cd2424984b",
-    "live-price-ea9466d74d54a8fb",
-    "live-price-34e20843fc0434e6",
-    "live-price-c53df65b7a06bd74"
+    "abdomen-mini-without-diastasis",
+    "abdomen-mini-with-diastasis",
+    "abdomen-diastasis-without-scars",
+    "abdomen-abdominoplasty-navel-hernia"
   ],
   "publicationEligibility": {
     "eligible": true,

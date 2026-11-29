@@ -443,13 +443,15 @@
       "showInPageNavigation": true
     }
   ],
-  "priceKeys": [],
+  "priceKeys": [
+    "liposuction-outside-complex"
+  ],
   "publicationEligibility": {
     "eligible": true,
     "hasFullSource": true,
     "hasSeo": true,
     "hasContent": true,
-    "hasPrices": false
+    "hasPrices": true
   },
   "warnings": []
 }

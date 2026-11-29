@@ -825,14 +825,8 @@
     }
   ],
   "priceKeys": [
-    "breast-augmentation-implant-primary",
-    "breast-augmentation-implant-revision",
-    "breast-mastopexy-implant-removal",
-    "breast-mastopexy-implant-primary",
-    "breast-mastopexy-implant-revision",
-    "breast-mastopexy-without-implants",
-    "breast-reduction",
-    "breast-lipofilling"
+    "breast-augmentation",
+    "breast-repeat-augmentation"
   ],
   "publicationEligibility": {
     "eligible": true,

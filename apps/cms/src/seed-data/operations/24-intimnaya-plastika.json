@@ -360,13 +360,15 @@
       "showInPageNavigation": true
     }
   ],
-  "priceKeys": [],
+  "priceKeys": [
+    "intimate-plastic"
+  ],
   "publicationEligibility": {
     "eligible": true,
     "hasFullSource": true,
     "hasSeo": true,
     "hasContent": true,
-    "hasPrices": false
+    "hasPrices": true
   },
   "warnings": [
     "canonical короче `/operaczii/<category>/<operation>`"

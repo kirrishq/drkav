@@ -577,23 +577,8 @@
     }
   ],
   "priceKeys": [
-    "live-price-53bd6fa46d23eb31",
-    "live-price-ece52c592c480ce4",
-    "live-price-6ed2374415548b70",
-    "live-price-8b740a324c25e0c5",
-    "live-price-1cb91cfa24adc352",
-    "live-price-ec65367c21f5acb3",
-    "live-price-6102c310cc46d5c7",
-    "live-price-36bc927ca6fa692d",
-    "live-price-aeb7ef6102c44a4e",
-    "live-price-d9b2fda7220bf9cf",
-    "live-price-d0380512580fe0d1",
-    "live-price-e4fad46ce99018f5",
-    "live-price-69405598c279d7ca",
-    "live-price-d5605ea6ec4cece6",
-    "live-price-4aa8b44d8098fe8c",
-    "live-price-74714090c04309f5",
-    "live-price-2e5f2a8b0c1e1a08"
+    "lipofilling-breast",
+    "lipofilling-breast-loop"
   ],
   "publicationEligibility": {
     "eligible": true,

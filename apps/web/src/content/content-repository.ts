@@ -3,6 +3,7 @@ import "server-only";
 import type { ContentRepository } from "@drkav/content-contracts";
 
 import { CmsConfigurationError } from "./cms-errors";
+import { FallbackContentRepository } from "./fallback-content-repository";
 import { StrapiContentRepository } from "./strapi-content-repository";
 
 const DEFAULT_CMS_REQUEST_TIMEOUT_MS = 30_000;
@@ -31,25 +32,37 @@ function resolveCmsRequestTimeoutMs(): number {
   return timeoutMs;
 }
 
-export function createContentRepository(): ContentRepository {
+export function createContentRepository(
+  options: { fallback?: boolean } = {},
+): ContentRepository {
   const baseUrl = process.env.STRAPI_API_URL;
   const apiToken = process.env.STRAPI_API_TOKEN;
 
-  if (!baseUrl) {
+  if (!baseUrl && options.fallback === false) {
     throw new CmsConfigurationError(
       "STRAPI_API_URL is required for CMS-migrated content.",
     );
   }
 
-  if (!apiToken) {
+  if (!apiToken && options.fallback === false) {
     throw new CmsConfigurationError(
       "STRAPI_API_TOKEN is required for CMS-migrated content.",
     );
   }
 
-  return new StrapiContentRepository({
-    baseUrl,
-    apiToken,
-    timeoutMs: resolveCmsRequestTimeoutMs(),
-  });
+  const cmsRepository = baseUrl && apiToken
+    ? new StrapiContentRepository({
+        baseUrl,
+        apiToken,
+        timeoutMs: resolveCmsRequestTimeoutMs(),
+      })
+    : null;
+
+  return options.fallback === false
+    ? cmsRepository ?? new StrapiContentRepository({
+        baseUrl: baseUrl ?? "",
+        apiToken: apiToken ?? "",
+        timeoutMs: resolveCmsRequestTimeoutMs(),
+      })
+    : new FallbackContentRepository(cmsRepository);
 }
