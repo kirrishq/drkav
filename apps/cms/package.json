@@ -10,6 +10,7 @@
     "develop": "strapi develop",
     "seed": "node scripts/seed.js",
     "seed:prices": "node scripts/seed.js --prices-only",
+    "seed:speaking-videos": "node scripts/seed-speaking-videos.js",
     "seed:ultrakor": "node scripts/seed-ultrakor.js",
     "seed:blog": "node scripts/seed-blog.js",
     "cleanup:placeholder-results": "node scripts/remove-placeholder-results.js",
