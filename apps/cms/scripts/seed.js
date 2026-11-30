@@ -191,6 +191,8 @@ async function run() {
     );
     strapi.log.info(`Seed sources: ${seedSources.join("; ")}`);
   } finally {
+    // Strapi may still populate published price relations after the last write.
+    await new Promise((resolve) => setTimeout(resolve, 750));
     await strapi.destroy();
   }
 }
