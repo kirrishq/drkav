@@ -200,7 +200,7 @@ export class FallbackContentRepository implements ContentRepository {
       "promotions",
       () => this.requireCms().getPromotions(),
       () => cmsSnapshot.promotions,
-      hasValue,
+      Array.isArray,
     );
   }
 

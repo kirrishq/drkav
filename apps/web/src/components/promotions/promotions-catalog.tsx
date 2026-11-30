@@ -2,13 +2,17 @@ import type { Promotion } from "@drkav/content-contracts";
 import { buttonVariants, cn, ConsultationTrigger } from "@drkav/ui";
 import Link from "next/link";
 
-export function PromotionsCatalog({ items }: { items?: readonly Promotion[] }) {
-  const promotions = items ?? [];
+export function PromotionsCatalog({ items }: { items?: readonly Promotion[] | null }) {
+  if (items == null) {
+    return <div className="content-card content-card--muted"><p>Не удалось загрузить акции. Пожалуйста, попробуйте позже.</p></div>;
+  }
+
+  const promotions = items;
 
   if (promotions.length === 0) {
     return (
       <div className="content-card content-card--muted">
-        <p>Актуальные предложения временно недоступны. Пожалуйста, обновите страницу позже.</p>
+        <p>На данный момент нет активных акций.</p>
       </div>
     );
   }

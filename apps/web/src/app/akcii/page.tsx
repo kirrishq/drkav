@@ -11,5 +11,5 @@ export async function generateMetadata() {
 export default async function PromotionsPage() {
   const promotions = await getPromotionsContent();
 
-  return <StaticPage breadcrumbs={[{ href: "/", label: "Главная" }, { label: "Акции" }]} description="Актуальные специальные предложения. Уточняйте условия и возможность совмещения акций у администратора при записи." pageKey="promotions" title="Акции и подарки"><PromotionsCatalog items={promotions ?? undefined} /></StaticPage>;
+  return <StaticPage breadcrumbs={[{ href: "/", label: "Главная" }, { label: "Акции" }]} description="Актуальные специальные предложения. Уточняйте условия и возможность совмещения акций у администратора при записи." pageKey="promotions" title="Акции и подарки"><PromotionsCatalog items={promotions} /></StaticPage>;
 }

@@ -1058,14 +1058,13 @@ html[data-vision="low-vision"] a {
     background: linear-gradient(110deg, var(--surface) 0%, var(--surface) 34%, var(--accent-soft) 100%);
     color: var(--text-primary);
     text-decoration: none;
-    transition: border-color var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard);
+    transition: border-color var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard);
   }
 
   .promotion-banner:hover,
   .promotion-banner:focus-visible {
     border-color: var(--accent-hover);
     box-shadow: var(--shadow-raised);
-    transform: translateY(calc(var(--space-0-5) * -1));
   }
 
   .promotion-banner:focus-visible {

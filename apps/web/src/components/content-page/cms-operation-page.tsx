@@ -86,10 +86,11 @@ export async function CmsOperationPage({
   }
 
   const repository = createContentRepository();
-  const [beforeAfterCases, portfolioIndex, reviews] = await Promise.all([
+  const [beforeAfterCases, portfolioIndex, reviews, promotions] = await Promise.all([
     repository.getBeforeAfterCases(),
     repository.getPortfolioIndex(),
     repository.getReviews(),
+    repository.getPromotions(),
   ]);
   const relatedBeforeAfterCases = beforeAfterCases.filter(
     (item) => item.operation.canonicalPath === path,
@@ -107,20 +108,14 @@ export async function CmsOperationPage({
   const promotionSection = content.contentSections.find(
     (section) => section.heading === "Операция в подарок",
   );
-  const promotion = promotionSection
+  const activeGift = promotions.find((item) => item.title === "Операция в подарок");
+  const promotion = activeGift && promotionSection
     ? {
-        description: extractText(
-          promotionSection.type === "rich-text" ? promotionSection.body : [],
-        ),
-        href: "/akcii",
-        title: promotionSection.heading ?? "Операция в подарок",
+        description: activeGift.cardDescription ?? "Уточните условия акции на консультации.",
+        href: activeGift.href,
+        title: activeGift.title,
       }
-    : enhancement.promotion ?? {
-        description:
-          "Узнайте об актуальных предложениях для этой операции и условиях их получения на консультации.",
-        href: "/akcii",
-        title: "Актуальные предложения",
-      };
+    : null;
   const introText =
     introSection?.type === "rich-text" ? extractText(introSection.body) : "";
   const introBlocks =
@@ -168,7 +163,6 @@ export async function CmsOperationPage({
               {promotion ? (
                 <PromotionBanner
                   description={promotion.description}
-                  emphasis={"emphasis" in promotion ? promotion.emphasis : undefined}
                   href={promotion.href}
                   title={promotion.title}
                 />

@@ -1,27 +1,13 @@
 import type { CmsMigratedOperationPath } from "./cms-migrated-operations";
 import { operationCategoryFallbackImages } from "./operation-category-images";
 
-export type OperationPagePromotion = {
-  description: string;
-  emphasis?: readonly string[];
-  href: string;
-  title: string;
-};
-
 export type OperationPageEnhancement = {
   heroImageSrc: string;
-  promotion?: OperationPagePromotion;
 };
 
 const operationPageOverrides: Partial<Record<CmsMigratedOperationPath, Partial<OperationPageEnhancement>>> = {
   "/operaczii/plastika-grudi": {
     heroImageSrc: operationCategoryFallbackImages.breast,
-    promotion: {
-      description: "Оперируйтесь у доктора Коробова и получите в подарок процедуру стоимостью до 350 000 ₽ — липофилинг рук или интимную пластику на выбор. Предложение действует ограниченное время.",
-      emphasis: ["до 350 000 ₽", "липофилинг рук", "интимную пластику"],
-      href: "/akcii/intimnaya-plastika-ili-lipofiling-ruk-v-podarok",
-      title: "Операция в подарок",
-    },
   },
 };
 
