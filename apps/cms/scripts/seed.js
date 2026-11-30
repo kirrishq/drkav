@@ -49,6 +49,31 @@ async function upsertSiteSettings(strapi, siteSettings) {
   return strapi.documents(SITE_SETTING_UID).create({ data });
 }
 
+async function upsertPriceCatalog(strapi, priceItems, priceSections) {
+  const priceItemDocumentIds = new Map();
+
+  for (const [index, item] of priceItems.entries()) {
+    const result = await upsertCollection(strapi, PRICE_ITEM_UID, "key", { ...item, sortOrder: index });
+    priceItemDocumentIds.set(item.key, result.documentId);
+  }
+
+  for (const section of priceSections) {
+    const entryIds = section.entries.map((entry) => {
+      const documentId = priceItemDocumentIds.get(entry.key);
+      if (!documentId) throw new Error(`Seed price item is missing: ${entry.key}`);
+      return documentId;
+    });
+    const sectionData = Object.fromEntries(Object.entries(section).filter(([key]) => key !== "entries"));
+    await upsertCollection(
+      strapi,
+      PRICE_SECTION_UID,
+      "sectionKey",
+      { ...sectionData, entries: { set: entryIds } },
+      { entries: true },
+    );
+  }
+}
+
 async function run() {
   const {
     operationCategories,
@@ -67,6 +92,12 @@ async function run() {
   const strapi = await createStrapi(appContext).load();
 
   try {
+    if (process.argv.includes("--prices-only")) {
+      await upsertPriceCatalog(strapi, priceItems, priceSections);
+      strapi.log.info(`Price catalog seed complete: ${priceSections.length} sections, ${priceItems.length} items.`);
+      return;
+    }
+
     await upsertSiteSettings(strapi, siteSettings);
 
     const categoryDocumentIds = new Map();
@@ -93,40 +124,7 @@ async function run() {
       categoryDocumentIds.set(category.key, result.documentId);
     }
 
-    const priceItemDocumentIds = new Map();
-
-    for (const [index, item] of priceItems.entries()) {
-      const result = await upsertCollection(
-        strapi,
-        PRICE_ITEM_UID,
-        "key",
-        { ...item, sortOrder: index },
-      );
-      priceItemDocumentIds.set(item.key, result.documentId);
-    }
-
-    for (const section of priceSections) {
-      const entryIds = section.entries.map((entry) => {
-        const documentId = priceItemDocumentIds.get(entry.key);
-
-        if (!documentId) {
-          throw new Error(`Seed price item is missing: ${entry.key}`);
-        }
-
-        return documentId;
-      });
-
-      const sectionData = Object.fromEntries(
-        Object.entries(section).filter(([key]) => key !== "entries"),
-      );
-      await upsertCollection(
-        strapi,
-        PRICE_SECTION_UID,
-        "sectionKey",
-        { ...sectionData, entries: { set: entryIds } },
-        { entries: true },
-      );
-    }
+    await upsertPriceCatalog(strapi, priceItems, priceSections);
 
     for (const promotion of promotions) {
       await upsertCollection(strapi, PROMOTION_UID, "key", promotion);

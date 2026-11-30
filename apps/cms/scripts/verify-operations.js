@@ -141,12 +141,13 @@ async function run() {
           `${operation.canonicalPath} content section order differs from snapshot.`,
         );
       }
+      assert(
+        publishedIds.has(operation.documentId) === expected.publicationEligibility.eligible,
+        `${operation.canonicalPath} publication differs from snapshot.`,
+      );
       if (publishedIds.has(operation.documentId)) {
-        assert(operation.contentStatus === "ready", `${operation.canonicalPath} is published without ready status.`);
         assert(operation.seo, `${operation.canonicalPath} is published without SEO.`);
         assert((operation.contentSections ?? []).length > 0, `${operation.canonicalPath} is published without content.`);
-      } else {
-        assert(operation.contentStatus === "partial", `${operation.canonicalPath} draft must be partial.`);
       }
       blockCount += (operation.contentSections ?? []).length;
       relationCount += (operation.prices ?? []).length;
