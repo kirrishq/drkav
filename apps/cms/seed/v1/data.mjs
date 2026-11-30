@@ -616,18 +616,7 @@ export const staticPages = [
     heading: "Выступления и профессиональные мероприятия",
     heroDescription: "Доклады, конференции и образовательные события с участием доктора Коробова.",
     sharedSectionKeys: defaultSharedSectionKeys,
-    contentSections: [
-      {
-        __component: "static-page.card-grid-section",
-        sectionKey: "videos",
-        heading: "Выступления",
-        cards: [
-          { title: "VI Всероссийский съезд герниологов", description: "2023", href: "https://drkav.ru/videos/conferences/spb.mp4", sortOrder: 1 },
-          { title: "Инновационная школа эстетической медицины. Обзор конференции ИШЭМ", description: "2023", href: "https://drkav.ru/videos/conferences/innovation.mp4", sortOrder: 2 },
-          { title: "XI Национальный конгресс имени Миланова. Пластическая хирургия, эстетическая медицина и косметология", description: "2022", href: "https://drkav.ru/videos/homepage/video-2.mp4", sortOrder: 3 },
-        ],
-      },
-    ],
+    contentSections: [],
     contentStatus: "ready",
   },
   {

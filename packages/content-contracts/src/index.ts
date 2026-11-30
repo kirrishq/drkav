@@ -693,6 +693,15 @@ export interface VideoCase {
   webm?: string;
 }
 
+export interface SpeakingVideo {
+  slug: string;
+  title: string;
+  date?: string;
+  poster: ImageAsset;
+  mp4: string;
+  webm?: string;
+}
+
 export interface PortfolioCaseSummary {
   slug: string;
   canonicalPath: string;
@@ -823,6 +832,7 @@ export interface ContentRepository {
   getMediaPublicationBySlug(slug: string): Promise<MediaPublication | null>;
   getPortfolioIndex(): Promise<PortfolioIndexContent>;
   getVideoCases(): Promise<readonly VideoCase[]>;
+  getSpeakingVideos(): Promise<readonly SpeakingVideo[]>;
   getPortfolioCaseBySlug(slug: string): Promise<PortfolioCase | null>;
   getConditionIndex(): Promise<ConditionIndexContent>;
   getConditionArticleBySlug(slug: string): Promise<ConditionArticle | null>;

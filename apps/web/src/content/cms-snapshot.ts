@@ -28,6 +28,7 @@ export type CmsContentSnapshot = {
   portfolioIndex: Awaited<ReturnType<ContentRepository["getPortfolioIndex"]>>;
   portfolioCasesBySlug: Record<string, Exclude<Awaited<ReturnType<ContentRepository["getPortfolioCaseBySlug"]>>, null>>;
   videoCases: Awaited<ReturnType<ContentRepository["getVideoCases"]>>;
+  speakingVideos: Awaited<ReturnType<ContentRepository["getSpeakingVideos"]>>;
   conditionIndex: Awaited<ReturnType<ContentRepository["getConditionIndex"]>>;
   conditionArticlesBySlug: Record<string, Exclude<Awaited<ReturnType<ContentRepository["getConditionArticleBySlug"]>>, null>>;
 };
@@ -58,6 +59,7 @@ export const emptyCmsContentSnapshot: CmsContentSnapshot = {
   portfolioIndex: { cases: [] },
   portfolioCasesBySlug: {},
   videoCases: [],
+  speakingVideos: [],
   conditionIndex: { categories: [], articles: [] },
   conditionArticlesBySlug: {},
 };

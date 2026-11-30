@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "speaking_videos",
+  "info": {
+    "singularName": "speaking-video",
+    "pluralName": "speaking-videos",
+    "displayName": "Выступление"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "required": false, "unique": true },
+    "date": { "type": "date", "required": false },
+    "poster": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "mp4": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["videos"] },
+    "webm": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["videos"] }
+  }
+}

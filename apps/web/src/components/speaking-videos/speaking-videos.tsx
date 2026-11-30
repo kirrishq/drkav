@@ -1,6 +1,6 @@
-import { VideoCard } from "@drkav/ui";
+import { VideoCard, type VideoCardProps } from "@drkav/ui";
 
-const videos = [
+const fallbackVideos: readonly VideoCardProps[] = [
   {
     posterAlt: "Превью выступления на Всероссийском съезде герниологов",
     posterSrc: "/images/speaking-videos/spb.jpg",
@@ -24,11 +24,11 @@ const videos = [
   },
 ] as const;
 
-export function SpeakingVideos({ copy }: { copy?: readonly { title: string; year?: string }[] }) {
+export function SpeakingVideos({ items = fallbackVideos }: { items?: readonly VideoCardProps[] }) {
   return (
     <section aria-label="Видеозаписи выступлений" className="speaking-videos">
       <div className="content-card__grid speaking-videos__grid">
-        {videos.map((video, index) => <VideoCard key={video.videoSrc} {...video} title={copy?.[index]?.title ?? video.title} year={copy?.[index]?.year ?? video.year} />)}
+        {items.map((video) => <VideoCard key={video.videoSrc} {...video} />)}
       </div>
     </section>
   );

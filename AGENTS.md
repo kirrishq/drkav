@@ -44,3 +44,9 @@
 - Do not use `@apply` as the primary component styling strategy.
 - Inline styles are allowed only for genuinely dynamic values that cannot be represented through tokens or utilities.
 - Any exception must include a short code comment explaining why Tailwind or a reusable component is unsuitable.
+
+## CMS collections and listings
+
+- Use an optional `date` field as the primary editorial sort for CMS collections and listings: newest first (`date:desc`).
+- Do not add `sortOrder`, `order`, or another manual-order field unless the task explicitly requires manual ordering.
+- If a date is missing, keep the item in the collection without inventing a manual-order fallback; the date remains the only editorial priority.

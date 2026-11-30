@@ -53,6 +53,7 @@ import type {
   SiteSocialLink,
   SharedSection,
   SharedSectionType,
+  SpeakingVideo,
   StaticPageContent,
   StaticPageContentSection,
   VideoCase,
@@ -81,6 +82,7 @@ import {
   getReviewsCacheTag,
   getPortfolioCaseCacheTag,
   getPortfolioIndexCacheTag,
+  getSpeakingVideosCacheTag,
   getSiteNavigationCacheTag,
 } from "./cms-cache";
 import {
@@ -192,6 +194,20 @@ function optionalInteger(value: unknown, label: string): number | undefined {
   }
 
   return number;
+}
+
+function mapSpeakingVideo(value: unknown, index: number, baseUrl: string): SpeakingVideo {
+  const label = `speakingVideos[${index}]`;
+  const item = requireRecord(value, label);
+
+  return {
+    slug: requireString(item.slug, `${label}.slug`),
+    title: requireString(item.title, `${label}.title`),
+    date: optionalString(item.date, `${label}.date`),
+    poster: requireImage(item.poster, baseUrl, `${label}.poster`),
+    mp4: requireImage(item.mp4, baseUrl, `${label}.mp4`).url,
+    webm: item.webm ? requireImage(item.webm, baseUrl, `${label}.webm`).url : undefined,
+  };
 }
 
 function requireArray(value: unknown, label: string): unknown[] {
@@ -2483,6 +2499,24 @@ export class StrapiContentRepository implements ContentRepository {
         webm: item.webm ? requireImage(item.webm, this.baseUrl, `${label}.webm`).url : undefined,
       };
     });
+  }
+
+  async getSpeakingVideos(): Promise<readonly SpeakingVideo[]> {
+    const params = this.createPublishedParams([
+      "slug",
+      "title",
+      "date",
+    ]);
+    params.set("pagination[pageSize]", "100");
+    params.set("sort[0]", "date:desc");
+    ["poster", "mp4", "webm"].forEach((relation) => {
+      ["url", "alternativeText", "width", "height", "mime"].forEach((field, index) => {
+        params.set(`populate[${relation}][fields][${index}]`, field);
+      });
+    });
+
+    const entries = await this.getMany("/api/speaking-videos", params, getSpeakingVideosCacheTag());
+    return entries.map((value, index) => mapSpeakingVideo(value, index, this.baseUrl));
   }
 
   async getPortfolioCaseBySlug(slug: string): Promise<PortfolioCase | null> {

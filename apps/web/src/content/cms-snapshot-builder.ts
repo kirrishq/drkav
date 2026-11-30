@@ -56,6 +56,7 @@ export async function buildCmsContentSnapshot(
     mediaPublicationIndex,
     portfolioIndex,
     videoCases,
+    speakingVideos,
     conditionIndex,
   ] = await Promise.all([
     repository.getSiteNavigation(),
@@ -87,6 +88,7 @@ export async function buildCmsContentSnapshot(
     repository.getMediaPublicationIndex(),
     repository.getPortfolioIndex(),
     repository.getVideoCases(),
+    repository.getSpeakingVideos(),
     repository.getConditionIndex(),
   ]);
 
@@ -162,6 +164,7 @@ export async function buildCmsContentSnapshot(
     portfolioIndex,
     portfolioCasesBySlug: compactRecord(portfolioCasesBySlug),
     videoCases,
+    speakingVideos,
     conditionIndex,
     conditionArticlesBySlug: compactRecord(conditionArticlesBySlug),
   };

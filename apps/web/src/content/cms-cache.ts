@@ -114,6 +114,10 @@ export function getPortfolioIndexCacheTag(): string {
   return "portfolio-index";
 }
 
+export function getSpeakingVideosCacheTag(): string {
+  return "speaking-videos";
+}
+
 export function getPortfolioCaseCacheTag(slug: string): string {
   return `portfolio:${slug}`;
 }

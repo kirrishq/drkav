@@ -24,6 +24,7 @@
   "portfolioIndex": { "cases": [] },
   "portfolioCasesBySlug": {},
   "videoCases": [],
+  "speakingVideos": [],
   "conditionIndex": { "categories": [], "articles": [] },
   "conditionArticlesBySlug": {}
 }
