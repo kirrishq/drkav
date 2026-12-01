@@ -9,6 +9,24 @@ function text(value) {
   if (!value || typeof value !== 'object') return '';
   return value.text ?? text(value.children ?? value.body ?? []);
 }
+function comparisonText(value) {
+  return text(value)
+    .toLocaleLowerCase('ru-RU')
+    .replace(/ё/g, 'е')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function dedupeIntroBody(body) {
+  const seen = new Set();
+  return body.filter(block => {
+    if (block?.type !== 'paragraph') return true;
+    const key = comparisonText(block);
+    if (!key || seen.has(key)) return !key;
+    seen.add(key);
+    return true;
+  });
+}
 function normalize(source) {
   const description = (source.heroDescription ?? '').replace(unwanted, '').trim();
   const sections = source.contentSections ?? [];
@@ -24,8 +42,13 @@ function normalize(source) {
       }).filter(block => text(block).trim() || block.type === 'image');
     }
   }
-  if (description && !text(sections.map(section => section.body ?? [])).replace(/\s+/g, ' ').includes(description.replace(/\s+/g, ' '))) {
-    const intro = sections.find(section => !section.heading && (section.__component === 'operation.rich-text-section'));
+  const introSections = sections.filter(section => !section.heading && section.__component === 'operation.rich-text-section');
+  for (const intro of introSections) {
+    intro.body = dedupeIntroBody(intro.body ?? []);
+  }
+  const allBodyText = comparisonText(sections.map(section => section.body ?? []));
+  if (description && !allBodyText.includes(comparisonText(description))) {
+    const intro = introSections[0];
     const paragraph = { type: 'paragraph', children: [{ type: 'text', text: description }] };
     if (intro) intro.body.unshift(paragraph);
     else sections.unshift({ __component: 'operation.rich-text-section', sectionKey: 'operation-introduction', showInPageNavigation: false, body: [paragraph] });

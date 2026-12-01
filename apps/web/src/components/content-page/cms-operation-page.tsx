@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { RichTextBlock } from "@drkav/content-contracts";
 import { notFound } from "next/navigation";
 import {
   AdministratorCta,
@@ -122,7 +123,7 @@ export async function CmsOperationPage({
     introSection?.type === "rich-text" &&
     introSection.body.length > 0 &&
     !isPlaceholderIntro(introText)
-      ? introSection.body
+      ? dedupeIntroBlocks(introSection.body)
       : null;
   const contentSections = content.contentSections.filter(
     (section) =>
@@ -261,6 +262,33 @@ function extractText(value: unknown): string {
   }
 
   return "";
+}
+
+function normalizeForDuplicate(value: string): string {
+  return value
+    .toLocaleLowerCase("ru-RU")
+    .replace(/ё/g, "е")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function dedupeIntroBlocks(blocks: readonly RichTextBlock[]): readonly RichTextBlock[] {
+  const seen = new Set<string>();
+
+  return blocks.filter((block) => {
+    if (block.type !== "paragraph") {
+      return true;
+    }
+
+    const key = normalizeForDuplicate(extractText(block));
+    if (!key || seen.has(key)) {
+      return !key;
+    }
+
+    seen.add(key);
+    return true;
+  });
 }
 
 const placeholderIntro = "Наслаждайтесь собой и своим телом!";
