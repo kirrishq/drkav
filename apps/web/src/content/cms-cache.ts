@@ -134,6 +134,10 @@ export function getMediaPublicationIndexCacheTag(): string {
   return "media-publications";
 }
 
+export function getMediaProjectVideosCacheTag(): string {
+  return "media-project-videos";
+}
+
 export function getMediaPublicationCacheTag(slug: string): string {
   return `media-publication:${slug}`;
 }

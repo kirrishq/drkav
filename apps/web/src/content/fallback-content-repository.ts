@@ -8,6 +8,7 @@ import { CmsConfigurationError } from "./cms-errors";
 import type { CmsContentSnapshot } from "./cms-snapshot";
 import { fallbackPriceCatalog as priceCatalogFallback } from "./price-catalog-fallback";
 import { fallbackSpeakingVideos } from "./speaking-videos-fallback";
+import { fallbackMediaProjectVideos } from "./media-project-videos-fallback";
 
 const cmsSnapshot = snapshotData as unknown as CmsContentSnapshot;
 const lastKnownGood = new Map<string, unknown>();
@@ -255,6 +256,15 @@ export class FallbackContentRepository implements ContentRepository {
       () => this.requireCms().getMediaPublicationBySlug(slug),
       () => cmsSnapshot.mediaPublicationsBySlug[slug] ?? null,
       hasObject,
+    );
+  }
+
+  async getMediaProjectVideos() {
+    return this.withFallback(
+      "media-project-videos",
+      () => this.requireCms().getMediaProjectVideos(),
+      () => fallbackMediaProjectVideos,
+      hasValue,
     );
   }
 

@@ -10,6 +10,7 @@ import type {
   MediaPublication,
   MediaPublicationIndexContent,
   MediaPublicationSummary,
+  MediaProjectVideo,
   BeforeAfterCase,
   BuilderBlock,
   BuilderFont,
@@ -70,6 +71,7 @@ import {
   getConditionIndexCacheTag,
   getMediaPublicationCacheTag,
   getMediaPublicationIndexCacheTag,
+  getMediaProjectVideosCacheTag,
   getOperationCatalogCacheTag,
   getOperationCacheTag,
   getOperationPathsCacheTag,
@@ -2620,6 +2622,29 @@ export class StrapiContentRepository implements ContentRepository {
         mapMediaPublicationSummary(publication, index, this.baseUrl),
       ),
     };
+  }
+
+  async getMediaProjectVideos(): Promise<readonly MediaProjectVideo[]> {
+    const params = this.createPublishedParams(["title", "description", "date"]);
+    params.set("pagination[pageSize]", "100");
+    params.set("sort[0]", "date:desc");
+    for (const relation of ["poster", "mp4"]) {
+      ["url", "alternativeText", "width", "height", "mime"].forEach((field, index) => {
+        params.set(`populate[${relation}][fields][${index}]`, field);
+      });
+    }
+    const entries = await this.getMany("/api/media-project-videos", params, getMediaProjectVideosCacheTag());
+    return entries.map((value, index) => {
+      const label = `mediaProjectVideos[${index}]`;
+      const item = requireRecord(value, label);
+      return {
+        title: requireString(item.title, `${label}.title`),
+        description: optionalString(item.description, `${label}.description`),
+        date: optionalString(item.date, `${label}.date`),
+        poster: requireImage(item.poster, this.baseUrl, `${label}.poster`),
+        mp4: requireImage(item.mp4, this.baseUrl, `${label}.mp4`).url,
+      };
+    });
   }
 
   async getMediaPublicationBySlug(

@@ -38,6 +38,9 @@ export async function POST(request: Request) {
   revalidateTag("cms");
   revalidateTag("promotions");
   revalidatePath("/akcii");
+  revalidatePath("/pacientam/otzyvy");
+  revalidatePath("/obo-mne/smi");
+  revalidatePath("/");
 
   if (changedPath) {
     revalidatePath(changedPath);

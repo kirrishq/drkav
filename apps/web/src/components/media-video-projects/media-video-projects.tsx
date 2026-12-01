@@ -3,23 +3,6 @@
 import { Button, VideoCard, cn, type VideoCardProps } from "@drkav/ui";
 import { useState } from "react";
 
-const mediaVideos = [
-  {
-    posterAlt: "Превью интервью о липосакции",
-    posterSrc: "/images/media-videos/sobchak.jpg",
-    title: "Липосакция: самая опасная операция в пластической хирургии? Опыт звезд и мнение врачей.",
-    videoSrc: "https://drkav.ru/videos/smi/sobchak.mp4",
-    year: "",
-  },
-  {
-    posterAlt: "Превью интервью о пластической хирургии",
-    posterSrc: "/images/media-videos/interview.jpg",
-    title: "Как сделать тело мечты без спортзала и диет.",
-    videoSrc: "https://drkav.ru/videos/smi/interview.mp4",
-    year: "",
-  },
-] as const;
-
 export type MediaVideoProjectsProps = {
   copy?: readonly { description?: string; title: string }[];
   items?: readonly VideoCardProps[];
@@ -27,7 +10,7 @@ export type MediaVideoProjectsProps = {
   tone?: "muted" | "surface";
 };
 
-export function MediaVideoProjects({ copy, items = mediaVideos, title = "Видео проекты", tone = "muted" }: MediaVideoProjectsProps) {
+export function MediaVideoProjects({ copy, items = [], title = "Видео проекты", tone = "muted" }: MediaVideoProjectsProps) {
   const resolvedItems = items.map((item, index) => ({
     ...item,
     description: copy?.[index]?.description ?? item.description,

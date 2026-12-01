@@ -1,0 +1,13 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_project_videos",
+  "info": { "singularName": "media-project-video", "pluralName": "media-project-videos", "displayName": "Видеопроект СМИ" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "date": { "type": "date" },
+    "poster": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "mp4": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["videos"] }
+  }
+}
