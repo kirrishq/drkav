@@ -1,6 +1,7 @@
 'use strict';
 /* eslint-disable @typescript-eslint/no-require-imports */
 
+const { normalizeOperationSections } = require('./operation-sections');
 const conditionDates = require('../../seed/v1/condition-dates.json');
 
 const profileFields = {
@@ -28,7 +29,10 @@ function normalizeEditorialData(uid, data, existing = {}) {
   if (type === 'price-section' && !existing.sectionKey && !data.sectionKey) data.sectionKey = slugify(title);
   if (type === 'price-section' && !existing.documentId) data.catalogVersion = 2;
   if (['operation','ultrakor-operation'].includes(type) && !data.slug && !existing.slug) data.slug = slugify(title);
-  if (type === 'operation') delete data.heroDescription;
+  if (type === 'operation') {
+    delete data.heroDescription;
+    if (Array.isArray(data.contentSections)) data.contentSections = normalizeOperationSections(data.contentSections);
+  }
   if (type === 'builder-page') delete data.contentStatus;
   if (type === 'about-page' && !data.pageKey && !existing.pageKey) data.pageKey = 'about';
   if (type === 'condition-article' && data.date === undefined && !existing.date) data.date = conditionDates[data.slug || existing.slug] || null;

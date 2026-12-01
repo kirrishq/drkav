@@ -33,7 +33,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -50,11 +50,12 @@
       "showInPageNavigation": false
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Как работает RF-лифтинг Morpheus 8",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -72,57 +73,91 @@
               "text": "Вот как именно работает процедура RF-лифтинга Morpheus 8:"
             }
           ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Микроиглы проникают в кожу на глубину от 1 до 7 мм. Специальная насадка аппарата Morpheus 8 оснащена множеством тонких игл, которые прокалывают кожу на точно заданную глубину. В отличие от классического RF-лифтинга , Morpheus действует не только на поверхностные слои, но и затрагивает подкожно-жировую клетчатку."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подача радиочастотной энергии. Через иглы в ткани подается радиочастотная энергия. Она нагревает дерму и подкожный слой, вызывая контролируемое повреждение коллагеновых волокон."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Запуск процессов регенерации. После процедуры начинается активная выработка нового коллагена и эластина. Кожа становится более плотной, подтянутой и упругой."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Глубокая и точная стимуляция коллагена."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подтяжка кожи без хирургического вмешательства."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Улучшение текстуры и тонуса."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Устранение дряблости и профилактика птоза."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Глубокая и точная стимуляция коллагена."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Микроиглы проникают в кожу на глубину от 1 до 7 мм. Специальная насадка аппарата Morpheus 8 оснащена множеством тонких игл, которые прокалывают кожу на точно заданную глубину. В отличие от классического RF-лифтинга , Morpheus действует не только на поверхностные слои, но и затрагивает подкожно-жировую клетчатку.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Подача радиочастотной энергии. Через иглы в ткани подается радиочастотная энергия. Она нагревает дерму и подкожный слой, вызывая контролируемое повреждение коллагеновых волокон.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Запуск процессов регенерации. После процедуры начинается активная выработка нового коллагена и эластина. Кожа становится более плотной, подтянутой и упругой.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Глубокая и точная стимуляция коллагена.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Подтяжка кожи без хирургического вмешательства.",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Улучшение текстуры и тонуса.",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "Устранение дряблости и профилактика птоза.",
-          "sortOrder": 6
-        },
-        {
-          "title": null,
-          "text": "Глубокая и точная стимуляция коллагена.",
-          "sortOrder": 7
-        }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "В чем отличие Morpheus 8 от других методик?",
       "body": [
         {
@@ -157,11 +192,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Преимущества микроигольчатого RF-лифтинга Morpheus 8",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -170,44 +206,67 @@
               "text": "Вот основные достоинства метода:"
             }
           ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Минимальная травматизация — в отличие от лазеров и хирургических техник, игольчатый RF-лифтинг воздействует на кожу без ее агрессивного повреждения."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Отсутствие восстановительного периода — возможны лишь небольшие покраснения и отеки, которые проходят за 1–3 дня."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Высокая точность — насадки аппарата Morpheus 8 позволяют настраивать глубину и плотность проникновения, что делает процедуру индивидуальной."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Безопасность — аппарат имеет FDA-сертификацию, применяется в России и прошел клинические испытания."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Широкий спектр зон применения — методика подходит как для лица, так и для тела."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Минимальная травматизация — в отличие от лазеров и хирургических техник, игольчатый RF-лифтинг воздействует на кожу без ее агрессивного повреждения.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Отсутствие восстановительного периода — возможны лишь небольшие покраснения и отеки, которые проходят за 1–3 дня.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Высокая точность — насадки аппарата Morpheus 8 позволяют настраивать глубину и плотность проникновения, что делает процедуру индивидуальной.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Безопасность — аппарат имеет FDA-сертификацию, применяется в России и прошел клинические испытания.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Широкий спектр зон применения — методика подходит как для лица, так и для тела.",
-          "sortOrder": 4
-        }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Зоны применения и результат воздействия",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -225,36 +284,58 @@
               "text": "Общий эффект, который можно ожидать:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "подтянутый овал лица;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "сокращение морщин и пор;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "подтянутый овал лица;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "сокращение морщин и пор;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "выраженный лифтинг тканей;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "улучшение текстуры кожи;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "восстановление тонуса."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "выраженный лифтинг тканей;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "улучшение текстуры кожи;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "восстановление тонуса.",
-          "sortOrder": 4
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -273,86 +354,138 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Перечень зон и эффектов",
-      "intro": null,
-      "items": [
+      "showInPageNavigation": true,
+      "body": [
         {
-          "title": null,
-          "text": "Щеки и нижняя треть лица: подтяжка овала лица, уменьшение брылей, уплотнение кожи, сглаживание носогубных складок.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Подбородок и шея: устранение второго подбородка, повышение тонуса кожи, уменьшение жировой прослойки, улучшение четкости линии челюсти.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Веки (верхние и нижние): устранение дряблости и мелких морщин, лифтинг нависшего века, разглаживание “гусиных лапок”, свежесть взгляда.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Лоб и межбровье: разглаживание мимических морщин, уплотнение кожи, выравнивание текстуры.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Лицо полностью + шея + декольте: комплексное омоложение, улучшение рельефа, повышение тургора кожи, профилактика возрастных изменений.",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Живот: уменьшение дряблости кожи после родов или похудения, подтяжка кожи в области пупка, уплотнение и выравнивание поверхности.",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "Внутренняя поверхность бедер: повышение плотности кожи, устранение слабости и провисаний, локальная подтяжка.",
-          "sortOrder": 6
-        },
-        {
-          "title": null,
-          "text": "Ягодицы: улучшение формы, снижение рыхлости тканей, стимуляция упругости кожи.",
-          "sortOrder": 7
-        },
-        {
-          "title": null,
-          "text": "Колени: устранение морщинистой и обвисшей кожи, подтяжка области над коленной чашечкой.",
-          "sortOrder": 8
-        },
-        {
-          "title": null,
-          "text": "Руки (внутренняя часть от плеча до локтя, кисти): устранение дряблости, повышение упругости, обновление текстуры кожи.",
-          "sortOrder": 9
-        },
-        {
-          "title": null,
-          "text": "Локти: смягчение огрубевшей кожи, уменьшение возрастных изменений.",
-          "sortOrder": 10
-        },
-        {
-          "title": null,
-          "text": "Бедра (задняя поверхность): локальное уменьшение объемов, повышение тонуса кожи, улучшение рельефа.",
-          "sortOrder": 11
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Щеки и нижняя треть лица: подтяжка овала лица, уменьшение брылей, уплотнение кожи, сглаживание носогубных складок."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подбородок и шея: устранение второго подбородка, повышение тонуса кожи, уменьшение жировой прослойки, улучшение четкости линии челюсти."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Веки (верхние и нижние): устранение дряблости и мелких морщин, лифтинг нависшего века, разглаживание “гусиных лапок”, свежесть взгляда."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Лоб и межбровье: разглаживание мимических морщин, уплотнение кожи, выравнивание текстуры."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Лицо полностью + шея + декольте: комплексное омоложение, улучшение рельефа, повышение тургора кожи, профилактика возрастных изменений."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Живот: уменьшение дряблости кожи после родов или похудения, подтяжка кожи в области пупка, уплотнение и выравнивание поверхности."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Внутренняя поверхность бедер: повышение плотности кожи, устранение слабости и провисаний, локальная подтяжка."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Ягодицы: улучшение формы, снижение рыхлости тканей, стимуляция упругости кожи."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Колени: устранение морщинистой и обвисшей кожи, подтяжка области над коленной чашечкой."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Руки (внутренняя часть от плеча до локтя, кисти): устранение дряблости, повышение упругости, обновление текстуры кожи."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Локти: смягчение огрубевшей кожи, уменьшение возрастных изменений."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Бедра (задняя поверхность): локальное уменьшение объемов, повышение тонуса кожи, улучшение рельефа."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Почему Morpheus 8 эффективен для этих зон?",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -361,44 +494,67 @@
               "text": "Процедура обеспечивает:"
             }
           ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Глубокое проникновение до 7 мм."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Точечное радиочастотное воздействие, безопасное и контролируемое."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Эффект 2 в 1: термическое сжатие тканей + стимуляция выработки коллагена."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подходит для любого фототипа кожи."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Минимальный риск гиперпигментации, так как верхний слой эпидермиса почти не повреждается."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Глубокое проникновение до 7 мм.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Точечное радиочастотное воздействие, безопасное и контролируемое.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Эффект 2 в 1: термическое сжатие тканей + стимуляция выработки коллагена.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Подходит для любого фототипа кожи.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Минимальный риск гиперпигментации, так как верхний слой эпидермиса почти не повреждается.",
-          "sortOrder": 4
-        }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-07",
-      "anchor": "section-07",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "08",
+      "anchor": "08",
       "heading": "Показания к процедуре",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -407,41 +563,67 @@
               "text": "Микроигольчатый РФ-лифтинг Морфеус рекомендуется при следующих эстетических проблемах:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "снижение упругости кожи;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "возрастные морщины;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "снижение упругости кожи;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "возрастные морщины;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "дряблость и «рыхлая» кожа на теле;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "растяжки и постакне;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "неравномерный рельеф;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "птоз нижней части лица."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "дряблость и «рыхлая» кожа на теле;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "растяжки и постакне;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "неравномерный рельеф;",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "птоз нижней части лица.",
-          "sortOrder": 5
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -451,15 +633,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-08",
-      "anchor": "section-08",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "09",
+      "anchor": "09",
       "heading": "Противопоказания",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -468,41 +650,67 @@
               "text": "Как и любое аппаратное вмешательство, метод имеет ограничения. Среди них:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "беременность и лактация;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "онкология;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "беременность и лактация;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "онкология;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "активные воспаления и кожные заболевания в зоне обработки;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "эпилепсия;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "склонность к келоидным рубцам;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "наличие кардиостимулятора или металлических имплантов в зоне воздействия."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "активные воспаления и кожные заболевания в зоне обработки;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "эпилепсия;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "склонность к келоидным рубцам;",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "наличие кардиостимулятора или металлических имплантов в зоне воздействия.",
-          "sortOrder": 5
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -512,15 +720,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-09",
-      "anchor": "section-09",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "10",
+      "anchor": "10",
       "heading": "Цена на RF-лифтинг Morpheus 8: от чего зависит",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -529,31 +737,49 @@
               "text": "На стоимость влияют несколько факторов. Среди них:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "выбранная зона и площадь обработки;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "количество процедур;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "выбранная зона и площадь обработки;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "количество процедур;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "особенности кожи;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "уровень глубины проникновения игл и мощность аппарата."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "особенности кожи;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "уровень глубины проникновения игл и мощность аппарата.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -572,13 +798,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "source-10",
-      "anchor": "section-10",
+      "sectionKey": "11",
+      "anchor": "11",
       "heading": "Стоимость",
       "intro": null,
       "disclaimer": null,

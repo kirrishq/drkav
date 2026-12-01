@@ -33,7 +33,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -60,8 +60,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Операция в подарок",
       "body": [
         {
@@ -78,8 +78,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "Причины формирования и можно ли убрать вдовий горб без операции",
       "body": [
         {
@@ -141,8 +141,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Как убрать холку на шее у женщины и какие методы применяются",
       "body": [
         {
@@ -221,11 +221,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Показания к вмешательству и этапы операции",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -243,36 +244,58 @@
               "text": "Показаниями к вмешательству считаются:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "выраженное жировое отложение в шейной области, при котором формируется плотная холка, заметная в профиль и нарушающая естественный переход от шеи к верхней части спины;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "отсутствие эффекта от упражнений, массажа и других консервативных методов, направленных на улучшение осанки и снижение мышечного напряжения;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "выраженное жировое отложение в шейной области, при котором формируется плотная холка, заметная в профиль и нарушающая естественный переход от шеи к верхней части спины;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "отсутствие эффекта от упражнений, массажа и других консервативных методов, направленных на улучшение осанки и снижение мышечного напряжения;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "дискомфорт при наклонах и поворотах головы, ощущение тяжести в шейном отделе, утомляемость мышц;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "изменение контура спины и формирование плотного валика в зоне загривка, который не уменьшается при снижении массы тела;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "желание убрать вдовий горб быстро и с прогнозируемым результатом, когда эстетический дефект выражен и вызывает психологический дискомфорт."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "дискомфорт при наклонах и поворотах головы, ощущение тяжести в шейном отделе, утомляемость мышц;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "изменение контура спины и формирование плотного валика в зоне загривка, который не уменьшается при снижении массы тела;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "желание убрать вдовий горб быстро и с прогнозируемым результатом, когда эстетический дефект выражен и вызывает психологический дискомфорт.",
-          "sortOrder": 4
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -300,13 +323,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Восстановление и результат",
       "body": [
         {

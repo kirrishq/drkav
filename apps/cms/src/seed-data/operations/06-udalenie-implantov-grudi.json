@@ -32,7 +32,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -59,8 +59,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Операция в подарок",
       "body": [
         {
@@ -76,11 +76,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "Причины для удаления имплантов груди",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -89,56 +90,94 @@
               "text": "Удаление имплантов груди может быть плановой или вынужденной процедурой. Среди основных показаний:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Разрыв или повреждение импланта.",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Развитие капсулярной контрактуры (уплотнение тканей вокруг имплантата).",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Разрыв или повреждение импланта."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Развитие капсулярной контрактуры (уплотнение тканей вокруг имплантата)."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Инфекционные процессы, воспаление."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Смещение импланта, асимметрия, изменение формы."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Желание вернуться к естественному размеру груди."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Дискомфорт, связанный с весом имплантов."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Психологические причины — недовольство внешним видом бюста после увеличения."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Возрастной птоз (опущение груди) и потеря упругости кожи."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Беременность, кормление грудью, гормональные изменения, влияющие на форму молочных желез."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Инфекционные процессы, воспаление.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Смещение импланта, асимметрия, изменение формы.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Желание вернуться к естественному размеру груди.",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Дискомфорт, связанный с весом имплантов.",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "Психологические причины — недовольство внешним видом бюста после увеличения.",
-          "sortOrder": 6
-        },
-        {
-          "title": null,
-          "text": "Возрастной птоз (опущение груди) и потеря упругости кожи.",
-          "sortOrder": 7
-        },
-        {
-          "title": null,
-          "text": "Беременность, кормление грудью, гормональные изменения, влияющие на форму молочных желез.",
-          "sortOrder": 8
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -148,13 +187,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Противопоказания",
       "body": [
         {
@@ -284,8 +322,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Как проводится операция по удалению имплантов груди?",
       "body": [
         {
@@ -465,11 +503,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Сколько стоит удаление имплантов?",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -478,31 +517,49 @@
               "text": "Стоимость удаления имплантов зависит от нескольких факторов:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Сложность операции (простое удаление или с капсулэктомией).",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Необходимость дополнительных процедур (например, подтяжка груди).",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Сложность операции (простое удаление или с капсулэктомией)."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Необходимость дополнительных процедур (например, подтяжка груди)."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Вид анестезии и условия проведения операции."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Индивидуальные особенности пациентки."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Вид анестезии и условия проведения операции.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Индивидуальные особенности пациентки.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -512,13 +569,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Стоимость",
       "intro": [
         {
@@ -536,8 +592,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-07",
-      "anchor": "section-07",
+      "sectionKey": "08",
+      "anchor": "08",
       "heading": "Подготовка к операции",
       "body": [
         {
@@ -589,101 +645,178 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.checklist-section",
-      "sectionKey": "source-08",
-      "anchor": "section-08",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "09",
+      "anchor": "09",
       "heading": "Что входит в стоимость?",
-      "intro": null,
-      "items": [
+      "showInPageNavigation": true,
+      "body": [
         {
-          "title": null,
-          "text": "В стоимость входит сама операция , при маммопластике так же включена цена имплантов",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Дополнительная онлайн или очная консультация",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Разъяснения, ведение пациента до и после операции",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Контроль гемоглобина в стационаре после операции",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Контроль послеоперационного реабилитационного периода (дистанционно через мессенджеры или директ)",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Послеоперационные осмотры (запись обязательна)",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "Плановые осмотры в 1,3 и 6 мес (запись обязательна)",
-          "sortOrder": 6
-        },
-        {
-          "title": null,
-          "text": "Выдача всех рекомендаций",
-          "sortOrder": 7
-        },
-        {
-          "title": null,
-          "text": "Контроль состояния пациента после операции",
-          "sortOrder": 8
-        },
-        {
-          "title": null,
-          "text": "Набор медикаментов на первые 3 дня после выписки (чтобы не ходить в аптеку)",
-          "sortOrder": 9
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "В стоимость входит сама операция , при маммопластике так же включена цена имплантов"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Дополнительная онлайн или очная консультация"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Разъяснения, ведение пациента до и после операции"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Контроль гемоглобина в стационаре после операции"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Контроль послеоперационного реабилитационного периода (дистанционно через мессенджеры или директ)"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Послеоперационные осмотры (запись обязательна)"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Плановые осмотры в 1,3 и 6 мес (запись обязательна)"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Выдача всех рекомендаций"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Контроль состояния пациента после операции"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Набор медикаментов на первые 3 дня после выписки (чтобы не ходить в аптеку)"
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.checklist-section",
-      "sectionKey": "source-09",
-      "anchor": "section-09",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "10",
+      "anchor": "10",
       "heading": "Дополнительно оплачивается",
-      "intro": null,
-      "items": [
+      "showInPageNavigation": true,
+      "body": [
         {
-          "title": null,
-          "text": "Наркоз 45.000-55.000 рублей (любой вид наркоза по показаниям)",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Стационар — 25 000 рублей в сутки.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Компрессионное белье и чулки в зависимости от вида операции (можно приобретать самостоятельно, либо по вашим замерам закажут мои ассистенты)",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Предоперационное обследование и анализы (можно проходить в любой клинике или лаборатории, где вам удобно)",
-          "sortOrder": 3
-        },
-        {
-          "title": "Перевязки после выписки из стационара",
-          "text": "Cтоимость липосакции для аспирации жира для липофилинга оплачивается отдельно\n\nУдаление имплантов груди — ответственная процедура, требующая профессионального подхода. Она может проводиться как по медицинским показаниям, так и по желанию пациентки. Важно выбрать опытного хирурга, который учтет все анатомические особенности и пожелания, обеспечив оптимальный эстетический результат.\n\nЕсли вам требуется операция по удалению имплантов груди, пластический хирург Артем Коробов поможет вам пройти этот процесс с максимальным комфортом и безопасностью. Запишитесь на консультацию, чтобы получить персональную рекомендацию и узнать точную стоимость удаления имплантов.",
-          "sortOrder": 4
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Наркоз 45.000-55.000 рублей (любой вид наркоза по показаниям)"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Стационар — 25 000 рублей в сутки."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Компрессионное белье и чулки в зависимости от вида операции (можно приобретать самостоятельно, либо по вашим замерам закажут мои ассистенты)"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Предоперационное обследование и анализы (можно проходить в любой клинике или лаборатории, где вам удобно)"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Перевязки после выписки из стационара",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "Cтоимость липосакции для аспирации жира для липофилинга оплачивается отдельно\n\nУдаление имплантов груди — ответственная процедура, требующая профессионального подхода. Она может проводиться как по медицинским показаниям, так и по желанию пациентки. Важно выбрать опытного хирурга, который учтет все анатомические особенности и пожелания, обеспечив оптимальный эстетический результат.\n\nЕсли вам требуется операция по удалению имплантов груди, пластический хирург Артем Коробов поможет вам пройти этот процесс с максимальным комфортом и безопасностью. Запишитесь на консультацию, чтобы получить персональную рекомендацию и узнать точную стоимость удаления имплантов."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     }
   ],
   "priceKeys": [

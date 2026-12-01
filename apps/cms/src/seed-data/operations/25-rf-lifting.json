@@ -33,7 +33,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -59,11 +59,12 @@
       "showInPageNavigation": false
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Суть технологии",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -72,26 +73,40 @@
               "text": "Микроигольчатый RF лифтинг сочетает радиочастотное воздействие с фракционным микропрокалыванием. В кожу вводятся стерильные тончайшие иглы, через которые в нужные слои подается RF-энергия. Таким образом достигается термостимуляция и обеспечивается локальный стимул к обновлению клеток и формированию нового коллагенового каркаса."
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Направленное воздействие в нужную глубину;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Микротравма + RF = двойной стимул для регенерации;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Направленное воздействие в нужную глубину;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Микротравма + RF = двойной стимул для регенерации;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Возможность работы даже в зонах с тонкой кожей (включая веки, шею и кисти рук)."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Возможность работы даже в зонах с тонкой кожей (включая веки, шею и кисти рук).",
-          "sortOrder": 2
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -101,15 +116,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "Преимущества техники",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -118,41 +133,67 @@
               "text": "РФ-лифтинг выгодно отличается от других методов безопасностью и широким спектром результатов. В числе основных преимуществ:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Безболезненность – процедура проводится с анестезией и не вызывает сильного дискомфорта.",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Минимальная реабилитация – покраснение и легкая отечность уходят за 1–3 дня.",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Безболезненность – процедура проводится с анестезией и не вызывает сильного дискомфорта."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Минимальная реабилитация – покраснение и легкая отечность уходят за 1–3 дня."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Отсутствие травмирующего эффекта – эпидермис остается неповрежденным (в классическом RF-лифтинге)."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подходит для любого фототипа кожи – в том числе в теплое время года, когда Солнце отличается высокой активностью."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Совместимость с другими процедурами – RF лифтинг можно сочетать с инъекционными методами."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Выраженный и длительный результат – уплотнение кожи сохраняется до года."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Отсутствие травмирующего эффекта – эпидермис остается неповрежденным (в классическом RF-лифтинге).",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Подходит для любого фототипа кожи – в том числе в теплое время года, когда Солнце отличается высокой активностью.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Совместимость с другими процедурами – RF лифтинг можно сочетать с инъекционными методами.",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Выраженный и длительный результат – уплотнение кожи сохраняется до года.",
-          "sortOrder": 5
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -162,13 +203,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Отличие от других методик",
       "body": [
         {
@@ -193,11 +233,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Кому подходит RF лифтинг",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -206,41 +247,67 @@
               "text": "Процедура рекомендована при:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Снижении тонуса кожи;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Появлении морщин, складок и «брылей»;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Снижении тонуса кожи;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Появлении морщин, складок и «брылей»;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Деформации овала лица;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Ухудшении состояния кожи шеи, век и декольте;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Локальном избытке жировой ткани;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Наличии рубцов, постакне, расширенных пор."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Деформации овала лица;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Ухудшении состояния кожи шеи, век и декольте;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Локальном избытке жировой ткани;",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Наличии рубцов, постакне, расширенных пор.",
-          "sortOrder": 5
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -250,38 +317,57 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Как проходит процедура",
-      "intro": null,
-      "items": [
+      "showInPageNavigation": true,
+      "body": [
         {
-          "title": null,
-          "text": "Удаление макияжа, очищение и антисептическая обработка кожи.",
-          "sortOrder": 0
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Удаление макияжа, очищение и антисептическая обработка кожи."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Нанесение обезболивающего крема (при микроигольчатом варианте)."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Аппаратная обработка зоны в зависимости от целей и параметров."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Нанесение восстанавливающей сыворотки или маски."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Нанесение обезболивающего крема (при микроигольчатом варианте).",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Аппаратная обработка зоны в зависимости от целей и параметров.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Нанесение восстанавливающей сыворотки или маски.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -291,15 +377,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-07",
-      "anchor": "section-07",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Сколько стоит RF лифтинг?",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -317,31 +403,49 @@
               "text": "Что влияет на стоимость:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Площадь воздействия (например, зона 10×10 см);",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Сложность и глубина работы;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Площадь воздействия (например, зона 10×10 см);"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Сложность и глубина работы;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Необходимость повторных сеансов;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Применение дополнительных косметологических средств."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Необходимость повторных сеансов;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Применение дополнительных косметологических средств.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -351,13 +455,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "source-08",
-      "anchor": "section-08",
+      "sectionKey": "08",
+      "anchor": "08",
       "heading": "Стоимость",
       "intro": null,
       "disclaimer": null,

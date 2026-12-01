@@ -33,7 +33,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -60,8 +60,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Операция в подарок",
       "body": [
         {
@@ -77,47 +77,72 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "Преимущества липофилинга ягодиц",
-      "intro": null,
-      "items": [
+      "showInPageNavigation": true,
+      "body": [
         {
-          "title": null,
-          "text": "Применение собственного жира исключает риск отторжения.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Результат выглядит естественно и сохраняется длительное время.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Отсутствие выраженных шрамов, минимальная травматизация тканей.Отсутствие выраженных шрамов, минимальная травматизация тканей.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Одновременное улучшение других зон тела (живот, бедра, бока или фланки).",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Более короткий и комфортный реабилитационный период по сравнению с установкой имплантов.",
-          "sortOrder": 4
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Применение собственного жира исключает риск отторжения."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Результат выглядит естественно и сохраняется длительное время."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Отсутствие выраженных шрамов, минимальная травматизация тканей.Отсутствие выраженных шрамов, минимальная травматизация тканей."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Одновременное улучшение других зон тела (живот, бедра, бока или фланки)."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Более короткий и комфортный реабилитационный период по сравнению с установкой имплантов."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Как проходит процедура",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -126,36 +151,58 @@
               "text": "Основные этапы липофилинга ягодиц следующие:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Подготовка: Хирург выявляет зоны для забора жира (чаще живот, бедра, фланки), оценивает объем перемещения.",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Липосакция: При помощи канюль производится забор жировой ткани.",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подготовка: Хирург выявляет зоны для забора жира (чаще живот, бедра, фланки), оценивает объем перемещения."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Липосакция: При помощи канюль производится забор жировой ткани."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Очистка: Материал проходит фильтрацию и центрифугирование для удаления примесей."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Введение: Очищенный жир вводится в ягодичную область с учетом анатомических ориентиров и желаемого результата."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Завершение: Пациент надевает компрессионное белье, поддерживающее форму."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Очистка: Материал проходит фильтрацию и центрифугирование для удаления примесей.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Введение: Очищенный жир вводится в ягодичную область с учетом анатомических ориентиров и желаемого результата.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Завершение: Пациент надевает компрессионное белье, поддерживающее форму.",
-          "sortOrder": 4
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -165,15 +212,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Зоны коррекции и объем вмешательства",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -182,31 +229,49 @@
               "text": "Липофилинг попы может включать не только увеличение, но и моделирование контура. Жир вводится в верхнюю, среднюю и нижнюю часть ягодиц, в зависимости от изначальной формы и целей пациента. При необходимости возможна одновременная липосакция:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "живота;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "боков;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "живота;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "боков;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "спины;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "бедер."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "спины;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "бедер.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -216,13 +281,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Результаты липофилинга ягодиц",
       "body": [
         {
@@ -282,8 +346,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Какой будет реабилитация после липофилинга?",
       "body": [
         {
@@ -343,8 +407,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-07",
-      "anchor": "section-07",
+      "sectionKey": "08",
+      "anchor": "08",
       "heading": "Сколько стоит липофилинг ягодиц",
       "body": [
         {
@@ -370,8 +434,8 @@
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "source-08",
-      "anchor": "section-08",
+      "sectionKey": "09",
+      "anchor": "09",
       "heading": "Стоимость",
       "intro": null,
       "disclaimer": null,
@@ -379,8 +443,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-09",
-      "anchor": "section-09",
+      "sectionKey": "10",
+      "anchor": "10",
       "heading": "Показания и противопоказания к липофилингу ягодиц",
       "body": [
         {

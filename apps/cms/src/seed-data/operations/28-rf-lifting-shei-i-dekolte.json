@@ -33,7 +33,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -59,11 +59,12 @@
       "showInPageNavigation": false
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Показания к применению",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -72,46 +73,76 @@
               "text": "RF-лифтинг шеи и декольте используется в следующих случаях:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "морщины на шее («кольца Венеры»);",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "снижение тургора кожи в области декольте;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "морщины на шее («кольца Венеры»);"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "снижение тургора кожи в области декольте;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "гравитационное опущение тканей подбородка;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "постуральные заломы в шейно-подбородочной зоне;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "профилактика старения кожи после 30–35 лет;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "восстановление после резкой потери веса;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "дряблость кожи с нарушением овала лица."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "гравитационное опущение тканей подбородка;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "постуральные заломы в шейно-подбородочной зоне;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "профилактика старения кожи после 30–35 лет;",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "восстановление после резкой потери веса;",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "дряблость кожи с нарушением овала лица.",
-          "sortOrder": 6
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -121,15 +152,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "Методика и принцип действия",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -138,26 +169,40 @@
               "text": "Воздействие осуществляется с помощью насадки, подающей радиочастотную энергию. Температура в тканях повышается до терапевтического уровня (42–45 °C), стимулируя сокращение коллагеновых волокон и активацию фибробластов. Эффект достигается за счет:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "ремоделирования дермального матрикса;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "улучшения кровоснабжения и лимфооттока;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "ремоделирования дермального матрикса;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "улучшения кровоснабжения и лимфооттока;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "уплотнения кожи и уменьшения выраженности морщин."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "уплотнения кожи и уменьшения выраженности морщин.",
-          "sortOrder": 2
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -167,15 +212,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Преимущества RF-лифтинга шеи",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -193,54 +238,85 @@
               "text": "Основные преимущества процедуры:"
             }
           ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Безоперационное воздействие. Не требуется анестезия, надрезы или уколы."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Укрепление и уплотнение кожи. Ткани становятся более плотными и упругими уже после нескольких процедур."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Улучшение овала шеи. Снижается выраженность складок и заломов, устраняется “индюшачья” шея."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Мягкий, но стойкий лифтинговый эффект. Эстетические изменения нарастают постепенно и сохраняются до 12 месяцев."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Подходит для тонкой, чувствительной кожи. Радиочастотная энергия не повреждает эпидермис."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Отсутствие периода восстановления. Сразу после сеанса можно вернуться к обычной активности."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Допускается комбинирование с мезотерапией, биоревитализацией, лазерной шлифовкой и другими техниками."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Безоперационное воздействие. Не требуется анестезия, надрезы или уколы.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Укрепление и уплотнение кожи. Ткани становятся более плотными и упругими уже после нескольких процедур.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Улучшение овала шеи. Снижается выраженность складок и заломов, устраняется “индюшачья” шея.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Мягкий, но стойкий лифтинговый эффект. Эстетические изменения нарастают постепенно и сохраняются до 12 месяцев.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Подходит для тонкой, чувствительной кожи. Радиочастотная энергия не повреждает эпидермис.",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Отсутствие периода восстановления. Сразу после сеанса можно вернуться к обычной активности.",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "Допускается комбинирование с мезотерапией, биоревитализацией, лазерной шлифовкой и другими техниками.",
-          "sortOrder": 6
-        }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Микроигольчатый RF-лифтинг лица и шеи",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -258,31 +334,49 @@
               "text": "Преимущества метода:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "выраженное уплотнение тканей в зоне шеи и декольте;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "уменьшение рубцов, постакне, гиперпигментации;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "выраженное уплотнение тканей в зоне шеи и декольте;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "уменьшение рубцов, постакне, гиперпигментации;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "профилактика и коррекция дряблости кожи;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "стойкий лифтинговый эффект после курса процедур."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "профилактика и коррекция дряблости кожи;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "стойкий лифтинговый эффект после курса процедур.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -292,15 +386,15 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Результаты после RF-лифтинга шеи",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -318,56 +412,94 @@
               "text": "Что изменяется после курса RF-лифтинга шеи и декольте? Эффекты следующие:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Разглаживание морщин: поверхностные складки уменьшаются, кожа выравнивается.",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "Уменьшение “колец Венеры”: горизонтальные морщины на шее становятся менее заметными.",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Разглаживание морщин: поверхностные складки уменьшаются, кожа выравнивается."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Уменьшение “колец Венеры”: горизонтальные морщины на шее становятся менее заметными."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Укрепление подкожной структуры: повышается плотность кожи и сокращаются признаки гравитационного птоза."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Коррекция нижней трети лица: подтягивается зона подбородка, уменьшается нависание кожи."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Выровненный тон и текстура: кожа выглядит свежее, улучшается микроциркуляция."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Снижение дряблости в области декольте, что особенно актуально после снижения веса или возрастных изменений."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "У женщин после 35 лет, у которых начинают проявляться заломы и тонкая морщинистая сетка на шее."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "У мужчин с избыточной кожей в шейно-подбородочной зоне без выраженного жира."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "После резкого похудения, когда кожа не успевает сократиться вслед за уменьшением объема."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "Укрепление подкожной структуры: повышается плотность кожи и сокращаются признаки гравитационного птоза.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Коррекция нижней трети лица: подтягивается зона подбородка, уменьшается нависание кожи.",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "Выровненный тон и текстура: кожа выглядит свежее, улучшается микроциркуляция.",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "Снижение дряблости в области декольте, что особенно актуально после снижения веса или возрастных изменений.",
-          "sortOrder": 5
-        },
-        {
-          "title": null,
-          "text": "У женщин после 35 лет, у которых начинают проявляться заломы и тонкая морщинистая сетка на шее.",
-          "sortOrder": 6
-        },
-        {
-          "title": null,
-          "text": "У мужчин с избыточной кожей в шейно-подбородочной зоне без выраженного жира.",
-          "sortOrder": 7
-        },
-        {
-          "title": null,
-          "text": "После резкого похудения, когда кожа не успевает сократиться вслед за уменьшением объема.",
-          "sortOrder": 8
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -386,13 +518,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Стоимость",
       "intro": null,
       "disclaimer": null,

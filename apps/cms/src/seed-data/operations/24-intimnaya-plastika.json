@@ -32,7 +32,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -59,8 +59,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Операция в подарок",
       "body": [
         {
@@ -77,8 +77,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "Подход пластического хирурга Артема Коробова",
       "body": [
         {
@@ -103,11 +103,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Какие задачи решает интимная пластика",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -134,41 +135,67 @@
               "text": "К основным задачам, которые решает интимная пластика, относятся:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "устранение эстетического дискомфорта, связанного с формой или размером интимной зоны;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "коррекция асимметрии малых или больших половых губ;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "устранение эстетического дискомфорта, связанного с формой или размером интимной зоны;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "коррекция асимметрии малых или больших половых губ;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "восстановление тканей после родов и возрастных изменений;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "улучшение тонуса и функционального состояния влагалища;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "снижение физического дискомфорта при ходьбе, занятиях спортом и ношении одежды;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "повышение уверенности женщины в себе и качества интимной жизни."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "восстановление тканей после родов и возрастных изменений;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "улучшение тонуса и функционального состояния влагалища;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "снижение физического дискомфорта при ходьбе, занятиях спортом и ношении одежды;",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "повышение уверенности женщины в себе и качества интимной жизни.",
-          "sortOrder": 5
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -178,13 +205,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Как проходит операция и восстановление",
       "body": [
         {
@@ -219,8 +245,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "От чего зависит цена и сколько может стоить процедура",
       "body": [
         {
@@ -246,15 +272,6 @@
           "children": [
             {
               "type": "text",
-              "text": "После операции женщина находится под наблюдением медицинского персонала и получает подробные рекомендации по уходу за интимной зоной. В первые дни возможны умеренные отеки и чувство натяжения тканей — это нормальная реакция организма на вмешательство. Восстановление проходит поэтапно: постепенно уменьшается отечность, ткани заживают, возвращается привычная чувствительность. При соблюдении назначений врача, ограничений по физической нагрузке и гигиенических рекомендаций реабилитация не нарушает привычный ритм жизни на длительный срок и позволяет вернуться к повседневной активности в комфортные сроки."
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "children": [
-            {
-              "type": "text",
               "text": "Важно понимать, что оплата — это и сама операция, и медицинское сопровождение, безопасность, опыт специалиста и прогнозируемый результат."
             }
           ]
@@ -263,11 +280,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Основные виды вмешательств",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -276,31 +294,49 @@
               "text": "Пластика интимной зоны может включать следующие виды вмешательств:"
             }
           ]
-        }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "лабиопластика малых или больших половых губ;",
-          "sortOrder": 0
         },
         {
-          "title": null,
-          "text": "коррекция формы и объема интимной зоны;",
-          "sortOrder": 1
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "лабиопластика малых или больших половых губ;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "коррекция формы и объема интимной зоны;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "восстановление тканей после родов;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "эстетический и функциональный контурный подход."
+                }
+              ]
+            }
+          ]
         },
-        {
-          "title": null,
-          "text": "восстановление тканей после родов;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "эстетический и функциональный контурный подход.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": [
         {
           "type": "paragraph",
           "children": [
@@ -310,13 +346,12 @@
             }
           ]
         }
-      ],
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-07",
-      "anchor": "section-07",
+      "sectionKey": "08",
+      "anchor": "08",
       "heading": "Почему важна консультация специалиста",
       "body": [
         {

@@ -11,7 +11,7 @@ export function PatientChecklist({ items }: { items: readonly PatientChecklistIt
     <ul className="patient-checklist">
       {items.map((item) => (
         <li className="patient-checklist__item" key={item.title}>
-          <span aria-hidden="true" className="patient-checklist__marker">✓</span>
+          <span aria-hidden="true" className="content-card__list-marker" />
           <div>
             <h3 className="card-title patient-checklist__title">{formatRussianText(item.title)}</h3>
             <p className="patient-checklist__description">{formatRussianText(item.description)}</p>

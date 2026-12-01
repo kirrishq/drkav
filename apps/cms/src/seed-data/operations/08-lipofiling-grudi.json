@@ -33,7 +33,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-00",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -60,8 +60,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-01",
-      "anchor": "section-01",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Операция в подарок",
       "body": [
         {
@@ -78,8 +78,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-02",
-      "anchor": "section-02",
+      "sectionKey": "03",
+      "anchor": "03",
       "heading": "В каких случаях выбирают липофилинг груди",
       "body": [
         {
@@ -183,11 +183,12 @@
       "showInPageNavigation": true
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-03",
-      "anchor": "section-03",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "04",
+      "anchor": "04",
       "heading": "Преимущества метода",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -196,49 +197,76 @@
               "text": "Методика липофилинга груди обладает рядом важных плюсов и особенностей:"
             }
           ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "используется только собственный жир пациентки — исключен риск отторжения;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "отсутствие швов, надрезов и выраженных рубцов;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "естественный на ощупь и визуально результат;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "одновременное улучшение контуров тела за счет липосакции;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "быстрая реабилитация;"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "коррекция возможна в несколько этапов для точной настройки формы."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "используется только собственный жир пациентки — исключен риск отторжения;",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "отсутствие швов, надрезов и выраженных рубцов;",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "естественный на ощупь и визуально результат;",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "одновременное улучшение контуров тела за счет липосакции;",
-          "sortOrder": 3
-        },
-        {
-          "title": null,
-          "text": "быстрая реабилитация;",
-          "sortOrder": 4
-        },
-        {
-          "title": null,
-          "text": "коррекция возможна в несколько этапов для точной настройки формы.",
-          "sortOrder": 5
-        }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
-      "__component": "operation.list-section",
-      "sectionKey": "source-04",
-      "anchor": "section-04",
+      "__component": "operation.rich-text-section",
+      "sectionKey": "05",
+      "anchor": "05",
       "heading": "Как проходит липофилинг груди?",
-      "intro": [
+      "showInPageNavigation": true,
+      "body": [
         {
           "type": "paragraph",
           "children": [
@@ -247,37 +275,55 @@
               "text": "Этапы процедуры следующие:"
             }
           ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Консультация — анализ анатомических особенностей, оценка состояния кожи и определение зон для забора жировой ткани."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Обследование — лабораторные анализы, маммография или УЗИ для исключения противопоказаний."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Операция — проводится под наркозом. Жир берется с помощью канюль, проходит фильтрацию и вводится в грудную зону по определенной схеме."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Реабилитация — минимальные ограничения, специальное белье, исключение тепловых нагрузок на 2–4 недели."
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "items": [
-        {
-          "title": null,
-          "text": "Консультация — анализ анатомических особенностей, оценка состояния кожи и определение зон для забора жировой ткани.",
-          "sortOrder": 0
-        },
-        {
-          "title": null,
-          "text": "Обследование — лабораторные анализы, маммография или УЗИ для исключения противопоказаний.",
-          "sortOrder": 1
-        },
-        {
-          "title": null,
-          "text": "Операция — проводится под наркозом. Жир берется с помощью канюль, проходит фильтрацию и вводится в грудную зону по определенной схеме.",
-          "sortOrder": 2
-        },
-        {
-          "title": null,
-          "text": "Реабилитация — минимальные ограничения, специальное белье, исключение тепловых нагрузок на 2–4 недели.",
-          "sortOrder": 3
-        }
-      ],
-      "outro": null,
-      "showInPageNavigation": true
+      ]
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-05",
-      "anchor": "section-05",
+      "sectionKey": "06",
+      "anchor": "06",
       "heading": "Показания и противопоказания",
       "body": [
         {
@@ -407,8 +453,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-06",
-      "anchor": "section-06",
+      "sectionKey": "07",
+      "anchor": "07",
       "heading": "Липофилинг груди до и после: чего ожидать",
       "body": [
         {
@@ -540,8 +586,8 @@
     },
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "source-07",
-      "anchor": "section-07",
+      "sectionKey": "08",
+      "anchor": "08",
       "heading": "Сколько стоит липофилинг груди?",
       "body": [
         {
@@ -567,8 +613,8 @@
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "source-08",
-      "anchor": "section-08",
+      "sectionKey": "09",
+      "anchor": "09",
       "heading": "Стоимость",
       "intro": null,
       "disclaimer": null,

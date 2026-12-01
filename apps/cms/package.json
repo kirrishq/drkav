@@ -30,7 +30,8 @@
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "migrate:operation-sections": "node scripts/migrate-operation-sections.js"
   },
   "dependencies": {
     "@strapi/database": "5.55.1",

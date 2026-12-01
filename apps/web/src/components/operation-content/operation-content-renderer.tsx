@@ -33,10 +33,8 @@ function SectionHeading({
 }
 
 function TextItems({
-  checklist = false,
   items,
 }: {
-  checklist?: boolean;
   items: readonly OperationTextItem[];
 }) {
   return (
@@ -45,14 +43,8 @@ function TextItems({
         <li className="content-card__list-item" key={`${item.title ?? item.text}-${index}`}>
           <span
             aria-hidden="true"
-            className={
-              checklist
-                ? "operation-content__check-marker"
-                : "content-card__list-marker"
-            }
-          >
-            {checklist ? "✓" : null}
-          </span>
+            className="content-card__list-marker"
+          />
           <div className="operation-content__item-copy">
             {item.title ? <strong>{formatRussianText(item.title)}</strong> : null}
             <span>{formatRussianText(item.text)}</span>
@@ -169,10 +161,7 @@ function SectionContent({
     <>
       <SectionHeading heading={section.heading} level={headingLevel} />
       {section.intro ? <BlocksRenderer blocks={section.intro} listVariant="accent" /> : null}
-      <TextItems
-        checklist={section.type === "checklist"}
-        items={section.items}
-      />
+      <TextItems items={section.items} />
       {section.outro ? <BlocksRenderer blocks={section.outro} listVariant="accent" /> : null}
     </>
   );

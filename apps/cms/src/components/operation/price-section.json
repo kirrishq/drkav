@@ -1,14 +1,19 @@
 {
   "collectionName": "components_operation_price_sections",
   "info": {
-    "displayName": "Operation Price Section",
+    "displayName": "Стоимость операции",
     "description": "Placement and copy for the operation price list; monetary values live in Price Item"
   },
   "options": {},
   "attributes": {
     "sectionKey": {
       "type": "string",
-      "required": false
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "heading": {
       "type": "string",

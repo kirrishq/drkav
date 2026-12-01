@@ -1,14 +1,19 @@
 {
   "collectionName": "components_operation_rich_text_sections",
   "info": {
-    "displayName": "Operation Rich Text Section",
+    "displayName": "Текст (абзацы и списки)",
     "description": "A bounded rich-text section used only by operations"
   },
   "options": {},
   "attributes": {
     "sectionKey": {
       "type": "string",
-      "required": false
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "heading": {
       "type": "string",

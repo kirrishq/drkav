@@ -1,14 +1,19 @@
 {
   "collectionName": "components_operation_steps_sections",
   "info": {
-    "displayName": "Operation Steps Section",
+    "displayName": "Этапы операции",
     "description": "An ordered process section used only by operations"
   },
   "options": {},
   "attributes": {
     "sectionKey": {
       "type": "string",
-      "required": false
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "heading": {
       "type": "string",

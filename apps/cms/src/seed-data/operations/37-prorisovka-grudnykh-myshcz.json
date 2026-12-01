@@ -25,7 +25,7 @@
   "contentSections": [
     {
       "__component": "operation.rich-text-section",
-      "sectionKey": "confirmed-price-description",
+      "sectionKey": "01",
       "anchor": null,
       "heading": null,
       "body": [
@@ -43,8 +43,8 @@
     },
     {
       "__component": "operation.price-section",
-      "sectionKey": "prices",
-      "anchor": "cost",
+      "sectionKey": "02",
+      "anchor": "02",
       "heading": "Стоимость",
       "intro": null,
       "disclaimer": [

@@ -412,7 +412,6 @@ export interface OperationTextItem {
 export interface OperationStep {
   title: string;
   description?: string;
-  sortOrder?: number;
 }
 
 export interface OperationRichTextSection extends OperationSectionBase {

@@ -114,11 +114,7 @@
     white-space: pre-line;
   }
 
-  .operation-content__check-marker {
-    flex: none;
-    color: var(--accent);
-    font-weight: var(--type-label-weight);
-  }
+
 
   .operation-content__steps,
   .operation-content__prices {
@@ -200,6 +196,12 @@
     color: var(--text-secondary);
     font-size: var(--type-text-sm-size);
     line-height: var(--type-text-sm-line-height);
+  }
+
+  @media (min-width: 64rem) {
+    .operation-content__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 40rem) {

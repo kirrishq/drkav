@@ -548,18 +548,9 @@ function mapTextItem(value: unknown, label: string): OperationTextItem {
 
 function mapStep(value: unknown, label: string): OperationStep {
   const step = requireRecord(value, label);
-  const sortOrder = optionalInteger(step.sortOrder, `${label}.sortOrder`);
-
-  if (sortOrder !== undefined && sortOrder < 0) {
-    throw new CmsInvalidResponseError(
-      `Invalid Strapi response: ${label}.sortOrder must not be negative.`,
-    );
-  }
-
   return {
-    title: requireString(step.title, `${label}.title`),
+    title: requireString(step.title, `${label}.title`).replace(/^[\s*]*\d{1,2}[\s*.)—–:-]+(?=\S)/u, ""),
     description: optionalString(step.description, `${label}.description`),
-    sortOrder,
   };
 }
 
@@ -626,10 +617,8 @@ function mapContentSection(
       ...base,
       type: "steps",
       intro: optionalBlocks(section.intro, `${label}.intro`, baseUrl),
-      steps: sortEditorialItems(
-        requireArray(section.steps, `${label}.steps`).map((step, stepIndex) =>
-          mapStep(step, `${label}.steps[${stepIndex}]`),
-        ),
+      steps: requireArray(section.steps, `${label}.steps`).map((step, stepIndex) =>
+        mapStep(step, `${label}.steps[${stepIndex}]`),
       ),
       outro: optionalBlocks(section.outro, `${label}.outro`, baseUrl),
     };
@@ -3139,7 +3128,7 @@ export class StrapiContentRepository implements ContentRepository {
       "populate[contentSections][on][operation.steps-section][fields][6]",
       "outro",
     );
-    ["title", "description", "sortOrder"].forEach((field, index) => {
+    ["title", "description"].forEach((field, index) => {
       params.set(
         `populate[contentSections][on][operation.steps-section][populate][steps][fields][${index}]`,
         field,
