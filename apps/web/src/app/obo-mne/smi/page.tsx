@@ -25,6 +25,7 @@ export default async function MediaProjectsPage() {
     posterAlt: video.poster.alternativeText ?? video.title,
     posterSrc: video.poster.url,
     videoSrc: video.mp4,
+    webmSrc: video.webm,
     year: video.date?.slice(0, 4) ?? "",
   }));
 

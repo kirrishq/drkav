@@ -14,13 +14,23 @@
   "attributes": {
     "internalName": {
       "type": "string",
-      "required": true,
-      "maxLength": 160
+      "required": false,
+      "maxLength": 160,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "key": {
       "type": "string",
-      "required": true,
-      "unique": true
+      "required": false,
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "publicName": {
       "type": "string",
@@ -29,7 +39,13 @@
     },
     "priceType": {
       "type": "enumeration",
-      "enum": ["fixed", "from", "range", "on-request", "included"],
+      "enum": [
+        "fixed",
+        "from",
+        "range",
+        "on-request",
+        "included"
+      ],
       "required": true
     },
     "priceLabel": {
@@ -54,9 +70,16 @@
     },
     "currency": {
       "type": "enumeration",
-      "enum": ["RUB"],
+      "enum": [
+        "RUB"
+      ],
       "required": true,
-      "default": "RUB"
+      "default": "RUB",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "unitLabel": {
       "type": "string",
@@ -99,6 +122,12 @@
       "relation": "manyToMany",
       "target": "api::price-section.price-section",
       "mappedBy": "entries"
+    },
+    "ultrakorOperations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::ultrakor-operation.ultrakor-operation",
+      "mappedBy": "prices"
     }
   },
   "config": {}

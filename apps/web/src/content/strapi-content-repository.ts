@@ -1021,8 +1021,10 @@ function mapUltrakorOperationContent(
       baseUrl,
       "ultrakorOperation.heroImage",
     ),
-    seo: mapSeo(operation.seo, baseUrl, "ultrakorOperation.seo"),
-    prices: [mapUltrakorPrice(operation, "ultrakorOperation.price")],
+    seo: mapSeo(operation.seo, baseUrl, "ultrakorOperation.seo", operation),
+    prices: Array.isArray(operation.prices) && operation.prices.length
+      ? operation.prices.map(mapPrice).filter((price): price is PriceItem => price !== null)
+      : [mapUltrakorPrice(operation, "ultrakorOperation.price")],
     contentSections,
   };
 }
@@ -1061,6 +1063,8 @@ function mapUltrakorCase(
     afterImage: requireImage(item.afterImage, baseUrl, `${label}.afterImage`),
     beforeVideo: requireImage(item.beforeVideo, baseUrl, `${label}.beforeVideo`).url,
     afterVideo: requireImage(item.afterVideo, baseUrl, `${label}.afterVideo`).url,
+    beforeWebm: mapImage(item.beforeWebm, baseUrl, `${label}.beforeWebm`)?.url,
+    afterWebm: mapImage(item.afterWebm, baseUrl, `${label}.afterWebm`)?.url,
   };
 }
 
@@ -1210,21 +1214,19 @@ function mapAction(value: unknown, label: string): ContentAction | undefined {
   };
 }
 
-function mapSeo(value: unknown, baseUrl: string, label: string): SeoData {
-  const seo = requireRecord(value, label);
+function mapSeo(value: unknown, baseUrl: string, label: string, owner: Record<string, unknown> = {}): SeoData {
+  const seo = value ? requireRecord(value, label) : {};
+  const title = optionalString(seo.metaTitle, `${label}.metaTitle`) || optionalString(owner.title ?? owner.heading ?? owner.internalName, `${label}.defaultTitle`) || "DrKAV";
 
   return {
-    title: requireString(seo.metaTitle, `${label}.metaTitle`),
-    description: requireString(
-      seo.metaDescription,
-      `${label}.metaDescription`,
-    ),
-    shareImage: mapImage(seo.shareImage, baseUrl, `${label}.shareImage`),
+    title,
+    description: optionalString(seo.metaDescription, `${label}.metaDescription`) || optionalString(owner.excerpt ?? owner.heroDescription, `${label}.defaultDescription`) || collectArticleText(owner.contentSections ?? owner.blocks).trim().slice(0, 300) || title,
+    shareImage: mapImage(seo.shareImage || owner.cover || owner.heroImage || owner.image, baseUrl, `${label}.shareImage`),
     canonicalPath: optionalCanonicalPath(
       seo.canonicalPath,
       `${label}.canonicalPath`,
     ),
-    noIndex: requireBoolean(seo.noIndex, `${label}.noIndex`),
+    noIndex: optionalBoolean(seo.noIndex, `${label}.noIndex`) ?? false,
   };
 }
 
@@ -1380,7 +1382,7 @@ function mapBuilderPage(
       "builderPage.canonicalPath",
     ),
     internalName: requireString(value.internalName, "builderPage.internalName"),
-    seo: mapSeo(value.seo, baseUrl, "builderPage.seo"),
+    seo: mapSeo(value.seo, baseUrl, "builderPage.seo", value),
     theme: mapBuilderTheme(value.theme, "builderPage.theme"),
     blocks,
   };
@@ -1500,7 +1502,7 @@ function mapMediaPublicationSummary(
     );
   }
   const sortOrder = optionalInteger(publication.sortOrder, `${label}.sortOrder`);
-  if (sortOrder === undefined || sortOrder < 0) {
+  if (sortOrder !== undefined && sortOrder < 0) {
     throw new CmsInvalidResponseError(
       `Invalid Strapi response: ${label}.sortOrder must be a non-negative integer.`,
     );
@@ -1520,8 +1522,9 @@ function mapMediaPublicationSummary(
     isExternal: requireBoolean(publication.isExternal, `${label}.isExternal`),
     layoutVariant,
     image: mapImage(publication.image, baseUrl, `${label}.image`),
-    sortOrder,
+    sortOrder: sortOrder ?? index,
     readingTimeMinutes: calculateArticleReadingTime(publication.contentSections),
+    date: optionalString(publication.date, `${label}.date`),
   };
 }
 
@@ -1881,7 +1884,7 @@ export class StrapiContentRepository implements ContentRepository {
       : [];
     validateUniqueStaticPageSectionKeys(contentSections);
 
-    const seo = mapSeo(page.seo, this.baseUrl, "staticPage.seo");
+    const seo = mapSeo(page.seo, this.baseUrl, "staticPage.seo", page);
 
     return {
       pageKey: requireString(page.pageKey, "staticPage.pageKey"),
@@ -1933,7 +1936,6 @@ export class StrapiContentRepository implements ContentRepository {
       "canonicalPath",
       "heading",
       "breadcrumbLabel",
-      "heroDescription",
     ]);
     params.set("filters[canonicalPath][$eq]", path);
     this.populatePageFields(params);
@@ -1997,7 +1999,7 @@ export class StrapiContentRepository implements ContentRepository {
         this.baseUrl,
         "operation.heroImage",
       ),
-      seo: mapSeo(operation.seo, this.baseUrl, "operation.seo"),
+      seo: mapSeo(operation.seo, this.baseUrl, "operation.seo", operation),
       categories,
       prices,
       contentSections,
@@ -2098,7 +2100,7 @@ export class StrapiContentRepository implements ContentRepository {
     ]);
     params.set("filters[zoneSlug][$eq]", zoneSlug);
     this.populateUltrakorOperationPageFields(params);
-    this.populateOperationContent(params, { includePrices: false });
+    this.populateOperationContent(params);
 
     const operation = await this.getFirst(
       "/api/ultrakor-operations",
@@ -2121,7 +2123,7 @@ export class StrapiContentRepository implements ContentRepository {
     params.set("pagination[pageSize]", "100");
     params.set("sort[0]", "date:desc");
     params.set("sort[1]", "title:asc");
-    for (const relation of ["beforeImage", "afterImage", "beforeVideo", "afterVideo"]) {
+    for (const relation of ["beforeImage", "afterImage", "beforeVideo", "afterVideo", "beforeWebm", "afterWebm"]) {
       ["url", "alternativeText", "width", "height", "mime"].forEach((field, index) => {
         params.set(`populate[${relation}][fields][${index}]`, field);
       });
@@ -2138,6 +2140,7 @@ export class StrapiContentRepository implements ContentRepository {
 
   async getPriceCatalog(): Promise<PriceCatalogContent | null> {
     const params = this.createPublishedParams([
+      "catalogVersion",
       "sectionKey",
       "title",
       "accent",
@@ -2211,6 +2214,7 @@ export class StrapiContentRepository implements ContentRepository {
     });
 
     return {
+      revision: sections.every(section => isRecord(section) && section.catalogVersion === 2) ? 2 : undefined,
       womenNote: mappedSections.find((section) => section.kind === "women-tab" && section.note)?.note,
       sections: mappedSections,
     };
@@ -2262,10 +2266,21 @@ export class StrapiContentRepository implements ContentRepository {
     });
 
     params.set("filters[pageKey][$eq]", "about");
+    const profileFields = { profileHighlights: "profileHighlightItems", educationRecords: "educationItems", qualifications: "qualificationItems", awards: "awardItems", associations: "associationItems", journalArticles: "journalArticleItems", theses: "thesisItems", ratings: "ratingItems" };
+    for (const field of Object.values(profileFields)) params.set(`populate[${field}]`, "*");
     const page = await this.getFirst("/api/about-pages", params, getAboutPageCacheTag());
 
     if (!page) {
       return null;
+    }
+
+    for (const [legacy, field] of Object.entries(profileFields)) {
+      if (Array.isArray(page[field]) && page[field].length) {
+        page[legacy] = (page[field] as unknown[]).map((value) => {
+          const item = requireRecord(value, `aboutPage.${field}`);
+          return legacy === "profileHighlights" || legacy === "associations" ? item.text : item;
+        });
+      }
     }
 
     const highlights = requireArray(page.profileHighlights, "aboutPage.profileHighlights").map((value, index) =>
@@ -2416,6 +2431,7 @@ export class StrapiContentRepository implements ContentRepository {
     });
     ["url", "mime"].forEach((field, index) => {
       params.set(`populate[video][fields][${index}]`, field);
+      params.set(`populate[webm][fields][${index}]`, field);
     });
     params.set("populate[operation][fields][0]", "canonicalPath");
     params.set("populate[operation][fields][1]", "heading");
@@ -2459,6 +2475,7 @@ export class StrapiContentRepository implements ContentRepository {
             }
           : undefined,
         videoSrc: item.video ? requireImage(item.video, this.baseUrl, `${label}.video`).url : undefined,
+        webmSrc: mapImage(item.webm, this.baseUrl, `${label}.webm`)?.url,
         externalUrl: optionalHttpUrl(item.externalUrl, `${label}.externalUrl`),
         operation,
       };
@@ -2623,14 +2640,14 @@ export class StrapiContentRepository implements ContentRepository {
 
     return {
       ...mapPortfolioCaseSummary(portfolioCase, 0, this.baseUrl),
-      seo: mapSeo(portfolioCase.seo, this.baseUrl, "portfolio.seo"),
+      seo: mapSeo(portfolioCase.seo, this.baseUrl, "portfolio.seo", portfolioCase),
       contentSections,
     };
   }
 
   async getConditionIndex(): Promise<BlogIndexContent> {
-    const articleParams = this.createArticleSummaryParams();
-    articleParams.set("sort[0]", "publishedAt:desc");
+    const articleParams = this.createArticleSummaryParams(true);
+    articleParams.set("sort[0]", "date:desc");
     this.populateBlogSummaryFields(articleParams, false);
     const articles = await this.getMany(
       "/api/condition-articles",
@@ -2657,6 +2674,7 @@ export class StrapiContentRepository implements ContentRepository {
 
   async getMediaPublicationIndex(): Promise<MediaPublicationIndexContent> {
     const params = this.createPublishedParams([
+      "date",
       "slug",
       "title",
       "excerpt",
@@ -2669,7 +2687,7 @@ export class StrapiContentRepository implements ContentRepository {
       "sortOrder",
     ]);
     params.set("pagination[pageSize]", "100");
-    params.set("sort[0]", "sortOrder:asc");
+    params.set("sort[0]", "date:desc");
     ["url", "alternativeText", "width", "height"].forEach((field, index) => {
       params.set(`populate[image][fields][${index}]`, field);
     });
@@ -2692,7 +2710,7 @@ export class StrapiContentRepository implements ContentRepository {
     const params = this.createPublishedParams(["title", "description", "date"]);
     params.set("pagination[pageSize]", "100");
     params.set("sort[0]", "date:desc");
-    for (const relation of ["poster", "mp4"]) {
+    for (const relation of ["poster", "mp4", "webm"]) {
       ["url", "alternativeText", "width", "height", "mime"].forEach((field, index) => {
         params.set(`populate[${relation}][fields][${index}]`, field);
       });
@@ -2707,6 +2725,7 @@ export class StrapiContentRepository implements ContentRepository {
         date: optionalString(item.date, `${label}.date`),
         poster: requireImage(item.poster, this.baseUrl, `${label}.poster`),
         mp4: requireImage(item.mp4, this.baseUrl, `${label}.mp4`).url,
+        webm: mapImage(item.webm, this.baseUrl, `${label}.webm`)?.url,
       };
     });
   }
@@ -2764,7 +2783,7 @@ export class StrapiContentRepository implements ContentRepository {
     return {
       ...mapMediaPublicationSummary(publication, 0, this.baseUrl),
       seo: publication.seo
-        ? mapSeo(publication.seo, this.baseUrl, "mediaPublication.seo")
+        ? mapSeo(publication.seo, this.baseUrl, "mediaPublication.seo", publication)
         : undefined,
       contentSections,
     };
@@ -2815,7 +2834,7 @@ export class StrapiContentRepository implements ContentRepository {
 
     return {
       ...mapBlogArticleSummary(article, 0, this.baseUrl, source.pathPrefix),
-      seo: mapSeo(article.seo, this.baseUrl, "blog.seo"),
+      seo: mapSeo(article.seo, this.baseUrl, "blog.seo", article),
       contentSections: requireArray(article.contentSections, "blog.contentSections").map((section, index) => mapBlogContentSection(section, index, this.baseUrl)),
       relatedOperations: requireArray(article.relatedOperations, "blog.relatedOperations").map((operation, index) =>
         mapCatalogLink(operation, `blog.relatedOperations[${index}]`),
@@ -2842,7 +2861,7 @@ export class StrapiContentRepository implements ContentRepository {
       status: mode,
     });
 
-    ["internalName", "pageKey", "canonicalPath", "contentStatus"].forEach(
+    ["internalName", "pageKey", "canonicalPath"].forEach(
       (field, index) => {
         params.set(`fields[${index}]`, field);
       },

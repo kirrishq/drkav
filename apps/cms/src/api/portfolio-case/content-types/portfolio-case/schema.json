@@ -6,31 +6,54 @@
     "pluralName": "portfolio-cases",
     "displayName": "Кейс портфолио"
   },
-  "options": { "draftAndPublish": true },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "title": { "type": "string", "required": true },
+    "title": {
+      "type": "string",
+      "required": true
+    },
     "slug": {
       "type": "uid",
       "targetField": "title",
       "required": true,
       "unique": true
     },
-    "excerpt": { "type": "text", "required": false },
-    "caseLabel": { "type": "string", "required": true },
-    "procedureSummary": { "type": "text", "required": true },
+    "excerpt": {
+      "type": "text",
+      "required": false
+    },
+    "caseLabel": {
+      "type": "string",
+      "required": true
+    },
+    "procedureSummary": {
+      "type": "text",
+      "required": true
+    },
     "cover": {
       "type": "media",
       "multiple": false,
       "required": true,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
-    "date": { "type": "date", "required": false },
-    "isFeatured": { "type": "boolean", "required": true, "default": false },
+    "date": {
+      "type": "date",
+      "required": false
+    },
+    "isFeatured": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
     "seo": {
       "type": "component",
       "component": "shared.seo",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "operations": {
       "type": "relation",

@@ -55,6 +55,7 @@ export function mapReviewsToSliderItems(
       source: review.source,
       text: review.text,
       videoSrc: review.videoSrc,
+      webmSrc: review.webmSrc,
     };
   });
 }

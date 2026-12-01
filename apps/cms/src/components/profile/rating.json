@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_profile_ratings",
+  "info": {
+    "displayName": "Оценка"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

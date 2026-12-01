@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_profile_texts",
+  "info": {
+    "displayName": "Текст"
+  },
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

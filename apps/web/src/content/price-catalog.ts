@@ -6,6 +6,11 @@ import { createContentRepository } from "./content-repository";
 import { fallbackPriceCatalog } from "./price-catalog-fallback";
 
 function isCurrentCatalog(catalog: PriceCatalogContent | null): catalog is PriceCatalogContent {
+  // Migrated catalogs are editable: prices and row counts are not frozen to
+  // seed values. Legacy catalogs still undergo the original baseline check.
+  if (catalog && (catalog.revision ?? 0) >= 2) {
+    return catalog.sections.length > 0 && catalog.sections.every(section => section.entries.length > 0);
+  }
   if (!catalog || catalog.sections.length !== fallbackPriceCatalog.sections.length) {
     return false;
   }

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_profile_publications",
+  "info": {
+    "displayName": "Публикация"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "year": {
+      "type": "string",
+      "required": true
+    },
+    "source": {
+      "type": "text"
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

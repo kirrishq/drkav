@@ -8,20 +8,20 @@
   "attributes": {
     "metaTitle": {
       "type": "string",
-      "required": true,
-      "minLength": 10,
+      "required": false,
       "maxLength": 160
     },
     "metaDescription": {
       "type": "text",
-      "required": true,
-      "minLength": 50
+      "required": false
     },
     "shareImage": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "canonicalPath": {
       "type": "string",

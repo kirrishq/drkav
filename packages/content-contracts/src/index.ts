@@ -318,12 +318,15 @@ export interface UltrakorCase {
   afterImage: ImageAsset;
   beforeVideo: string;
   afterVideo: string;
+  beforeWebm?: string;
+  afterWebm?: string;
   date?: string;
 }
 
 export type ReviewKind = "patient" | "prodoctorov" | "social" | "video";
 
 export interface Review {
+  webmSrc?: string;
   title: string;
   text: string;
   source: string;
@@ -500,6 +503,7 @@ export interface PriceCatalogSection {
 }
 
 export interface PriceCatalogContent {
+  revision?: number;
   womenNote?: string;
   sections: readonly PriceCatalogSection[];
 }
@@ -670,6 +674,7 @@ export interface BlogIndexContent {
 }
 
 export interface MediaPublicationSummary {
+  date?: string;
   slug: string;
   canonicalPath?: string;
   title: string;
@@ -714,6 +719,7 @@ export interface SpeakingVideo {
 }
 
 export interface MediaProjectVideo {
+  webm?: string;
   title: string;
   description?: string;
   date?: string;

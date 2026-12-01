@@ -6,20 +6,111 @@
     "pluralName": "media-publications",
     "displayName": "Публикация в СМИ"
   },
-  "options": { "draftAndPublish": true },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "title": { "type": "string", "required": true },
-    "slug": { "type": "uid", "targetField": "title", "required": true, "unique": true },
-    "excerpt": { "type": "text", "required": true },
-    "sourceName": { "type": "string", "required": true },
-    "sourceDateLabel": { "type": "string", "required": false },
-    "sourceUrl": { "type": "string", "required": true },
-    "externalUrl": { "type": "string", "required": false },
-    "isExternal": { "type": "boolean", "required": true, "default": false },
-    "layoutVariant": { "type": "enumeration", "enum": ["primary", "featured"], "required": true, "default": "featured" },
-    "image": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["images"] },
-    "sortOrder": { "type": "integer", "required": true, "min": 0 },
-    "seo": { "type": "component", "component": "shared.seo", "repeatable": false, "required": false },
-    "contentSections": { "type": "dynamiczone", "components": ["blog.rich-text-section"] }
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "unique": true
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true
+    },
+    "sourceName": {
+      "type": "string",
+      "required": true
+    },
+    "sourceDateLabel": {
+      "type": "string",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "sourceUrl": {
+      "type": "string",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "externalUrl": {
+      "type": "string",
+      "required": false
+    },
+    "isExternal": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "layoutVariant": {
+      "type": "enumeration",
+      "enum": [
+        "primary",
+        "featured"
+      ],
+      "required": true,
+      "default": "featured"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "sortOrder": {
+      "type": "integer",
+      "required": false,
+      "min": 0,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false,
+      "required": false
+    },
+    "contentSections": {
+      "type": "dynamiczone",
+      "components": [
+        "blog.rich-text-section"
+      ]
+    },
+    "date": {
+      "type": "date",
+      "required": false
+    },
+    "publicationType": {
+      "type": "enumeration",
+      "enum": [
+        "external",
+        "article"
+      ],
+      "default": "article",
+      "required": false
+    }
   }
 }

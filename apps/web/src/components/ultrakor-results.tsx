@@ -11,14 +11,15 @@ type Result = {
   label: "До" | "После";
   imageSrc: string;
   videoSrc: string;
+  webmSrc?: string;
   caseId: number;
   caseTitle: string;
 };
 
 function mapResults(cases: readonly UltrakorCase[]): Result[] {
   return cases.flatMap((item, index) => [
-    { label: "До" as const, caseId: index + 1, caseTitle: item.title, imageSrc: item.beforeImage.url, videoSrc: item.beforeVideo },
-    { label: "После" as const, caseId: index + 1, caseTitle: item.title, imageSrc: item.afterImage.url, videoSrc: item.afterVideo },
+    { label: "До" as const, caseId: index + 1, caseTitle: item.title, imageSrc: item.beforeImage.url, videoSrc: item.beforeVideo, webmSrc: item.beforeWebm },
+    { label: "После" as const, caseId: index + 1, caseTitle: item.title, imageSrc: item.afterImage.url, videoSrc: item.afterVideo, webmSrc: item.afterWebm },
   ]);
 }
 
@@ -38,7 +39,7 @@ export function UltrakorResults({ cases = fallbackUltrakorCases }: { cases?: rea
             <article className="ultrakor-results__card" key={`${result.label}-${index}`}>
               <button className="ultrakor-results__photo" type="button" aria-label={`Открыть фото: ${result.caseTitle}, ${result.label}`} onClick={() => { setActiveIndex(null); setPhotoIndex(index); }}>
                 <Image alt={`${result.caseTitle}: ${result.label}`} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 16vw" src={result.imageSrc} />
-                {activeIndex === index ? <video aria-label={`${result.caseTitle}: ${result.label}`} autoPlay muted loop playsInline preload="none" poster={result.imageSrc} src={result.videoSrc} /> : null}
+                {activeIndex === index ? <video aria-label={`${result.caseTitle}: ${result.label}`} autoPlay muted loop playsInline preload="none" poster={result.imageSrc}>{result.webmSrc ? <source src={result.webmSrc} type="video/webm" /> : null}<source src={result.videoSrc} type="video/mp4" /></video> : null}
               </button>
               <span className="ultrakor-results__state">{result.label}</span>
               <button className={`ultrakor-results__video-trigger${activeIndex === index ? " is-active" : ""}`} type="button" aria-label={`Смотреть видео: ${result.caseTitle}, ${result.label}`} aria-pressed={activeIndex === index}

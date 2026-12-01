@@ -49,6 +49,12 @@
       "required": true,
       "allowedTypes": ["videos"]
     },
+    "beforeWebm": {
+      "type": "media", "multiple": false, "required": false, "allowedTypes": ["videos"]
+    },
+    "afterWebm": {
+      "type": "media", "multiple": false, "required": false, "allowedTypes": ["videos"]
+    },
     "afterVideo": {
       "type": "media",
       "multiple": false,

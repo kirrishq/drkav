@@ -14,24 +14,39 @@
   "attributes": {
     "internalName": {
       "type": "string",
-      "required": true
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "pageKey": {
       "type": "uid",
-      "targetField": "internalName",
+      "targetField": "title",
       "required": true,
-      "unique": true
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "canonicalPath": {
       "type": "string",
-      "required": true,
-      "unique": true
+      "required": false,
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "seo": {
       "type": "component",
       "component": "shared.seo",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "theme": {
       "type": "component",
@@ -48,11 +63,9 @@
         "builder.faq"
       ]
     },
-    "contentStatus": {
-      "type": "enumeration",
-      "enum": ["empty", "partial", "ready"],
-      "required": true,
-      "default": "empty"
+    "title": {
+      "type": "string",
+      "required": true
     }
   },
   "config": {}

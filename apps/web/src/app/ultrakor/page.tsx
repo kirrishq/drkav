@@ -10,9 +10,25 @@ import { UltrakorConsultation } from "@/components/ultrakor-consultation";
 import { UltrakorKnowledge } from "@/components/ultrakor-knowledge";
 import { UltrakorQuestions } from "@/components/ultrakor-questions";
 import { createContentRepository } from "@/content/content-repository";
+import { getUltrakorOperationByZone } from "@/content/ultrakor-operations";
+import { ultrakorZones } from "@/content/ultrakor-zones";
+import { formatPriceItem } from "@drkav/content-contracts";
+import { getPriceCatalogContent } from "@/content/price-catalog";
 
 export default async function UltrakorPage() {
-  const ultrakorCases = await createContentRepository().getUltrakorCases();
+  const repository = createContentRepository();
+  const [ultrakorCases, catalog, operations] = await Promise.all([
+    repository.getUltrakorCases(), getPriceCatalogContent(),
+    Promise.all(ultrakorZones.map(zone => getUltrakorOperationByZone(zone.slug))),
+  ]);
+  const priceLabels: Record<string, string> = {};
+  for (const [index, operation] of operations.entries()) {
+    const zone = ultrakorZones[index];
+    const price = operation?.prices.find(item => item.key === `ultrakor-${zone.slug}`) ?? operation?.prices[0];
+    if (price) priceLabels[zone.slug] = formatPriceItem(price);
+  }
+  const athleticNames = new Set(["Липофилинг внутримышечный, экспертный уровень, 1 зона", "Прорисовка пресса", "Прорисовка грудных мышц", "Атлетизация плеч и рук"]);
+  const athleticPrices = catalog?.sections.find(section => section.key === "men")?.entries.filter(entry => athleticNames.has(entry.name)) ?? [];
 
   return (
     <main>
@@ -30,13 +46,13 @@ export default async function UltrakorPage() {
       </section>
 
       <UltrakorResults cases={ultrakorCases} />
-      <UltrakorModelSection />
+      <UltrakorModelSection priceLabels={priceLabels} />
 
       <UltrakorIndications />
       <UltrakorPortfolio cases={ultrakorCases} />
       <UltrakorDoctor />
       <UltrakorSafety />
-      <UltrakorPricing />
+      <UltrakorPricing priceLabels={priceLabels} athleticPrices={athleticPrices} />
       <UltrakorConsultation />
       <UltrakorKnowledge />
       <UltrakorQuestions />

@@ -14,14 +14,24 @@
   "attributes": {
     "internalName": {
       "type": "string",
-      "required": true,
-      "maxLength": 160
+      "required": false,
+      "maxLength": 160,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "slug": {
       "type": "uid",
-      "targetField": "internalName",
+      "targetField": "heading",
       "required": true,
-      "unique": true
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "zoneSlug": {
       "type": "string",
@@ -31,8 +41,13 @@
     },
     "canonicalPath": {
       "type": "string",
-      "required": true,
-      "unique": true
+      "required": false,
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "sortOrder": {
       "type": "integer",
@@ -57,13 +72,15 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "seo": {
       "type": "component",
       "component": "shared.seo",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "contentSections": {
       "type": "dynamiczone",
@@ -78,53 +95,116 @@
     },
     "priceName": {
       "type": "string",
-      "required": true,
-      "maxLength": 160
+      "required": false,
+      "maxLength": 160,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceType": {
       "type": "enumeration",
-      "enum": ["fixed", "from", "range", "on-request"],
-      "required": true,
-      "default": "from"
+      "enum": [
+        "fixed",
+        "from",
+        "range",
+        "on-request"
+      ],
+      "required": false,
+      "default": "from",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceLabel": {
       "type": "string",
       "required": false,
-      "maxLength": 80
+      "maxLength": 80,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceAmount": {
       "type": "integer",
       "required": false,
-      "min": 1
+      "min": 1,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceMinAmount": {
       "type": "integer",
       "required": false,
-      "min": 1
+      "min": 1,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceMaxAmount": {
       "type": "integer",
       "required": false,
-      "min": 1
+      "min": 1,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceCurrency": {
       "type": "enumeration",
-      "enum": ["RUB"],
-      "required": true,
-      "default": "RUB"
+      "enum": [
+        "RUB"
+      ],
+      "required": false,
+      "default": "RUB",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceUnitLabel": {
       "type": "string",
       "required": false,
-      "maxLength": 80
+      "maxLength": 80,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceDescription": {
       "type": "text",
-      "required": false
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "priceNote": {
       "type": "text",
-      "required": false
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "prices": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::price-item.price-item",
+      "inversedBy": "ultrakorOperations"
     }
   },
   "config": {}

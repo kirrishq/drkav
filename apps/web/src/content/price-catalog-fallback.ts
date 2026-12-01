@@ -3,6 +3,7 @@ import type { PriceCatalogContent } from "@drkav/content-contracts";
 const entry = (name: string, price: string) => ({ name, price });
 
 export const fallbackPriceCatalog: PriceCatalogContent = {
+  revision: 2,
   womenNote:
     "В ряде случаев доктор также может помочь в коррекции неудовлетворительных результатов операций, выполненных другими хирургами в других клиниках. Стоимость таких случаев рассчитывается индивидуально.",
   sections: [

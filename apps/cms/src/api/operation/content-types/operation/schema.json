@@ -14,18 +14,33 @@
   "attributes": {
     "internalName": {
       "type": "string",
-      "required": true
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "slug": {
       "type": "uid",
-      "targetField": "internalName",
+      "targetField": "heading",
       "required": true,
-      "unique": true
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "canonicalPath": {
       "type": "string",
-      "required": true,
-      "unique": true
+      "required": false,
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "catalogOrder": {
       "type": "integer",
@@ -39,21 +54,19 @@
       "type": "string",
       "required": false
     },
-    "heroDescription": {
-      "type": "text",
-      "required": false
-    },
     "heroImage": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "seo": {
       "type": "component",
       "component": "shared.seo",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "categories": {
       "type": "relation",

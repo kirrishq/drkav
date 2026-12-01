@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_profile_records",
+  "info": {
+    "displayName": "Запись по годам"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "year": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

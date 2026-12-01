@@ -156,5 +156,5 @@ const sections = [
   },
 ];
 
-export const priceSections = sections;
+export const priceSections = sections.map(section => ({ ...section, catalogVersion: 2 }));
 export const priceItems = sections.flatMap((section) => section.entries);

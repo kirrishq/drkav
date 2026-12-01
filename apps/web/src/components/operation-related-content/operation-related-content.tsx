@@ -29,6 +29,7 @@ export function OperationRelatedContent({
     imageAlt: review.image?.alternativeText ?? `Фото отзыва: ${review.title}`,
     imageSrc: review.image?.url,
     videoSrc: review.videoSrc,
+    webmSrc: review.webmSrc,
     label: review.title,
     source: review.source,
     text: review.text,

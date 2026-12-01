@@ -292,8 +292,9 @@ const consultationSteps = [
   { title: "04. Реабилитация", text: "Восстановление после операции занимает всего несколько дней" },
 ] as const;
 
-function StageCopy({ index, leaving = false }: { index: number; leaving?: boolean }) {
+function StageCopy({ index, leaving = false, priceLabels = {} }: { index: number; leaving?: boolean; priceLabels?: Readonly<Record<string, string>> }) {
   const stage = stages[index];
+  const price = index >= 1 && index <= ultrakorZones.length ? priceLabels[ultrakorZones[index - 1].slug] ?? stage.price : stage.price;
   return (
     <div
       aria-hidden={leaving || undefined}
@@ -302,7 +303,7 @@ function StageCopy({ index, leaving = false }: { index: number; leaving?: boolea
     >
       <h2 className="ultrakor__heading" id={leaving ? undefined : "ultrakor-model-title"}>{stage.title}</h2>
       {index === stages.length - 1 ? <ol className="ultrakor-model-section__steps">{consultationSteps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol> : <p>{stage.text}</p>}
-      {index > 0 && stage.price ? <p className="ultrakor-model-section__price">{stage.price}</p> : null}
+      {index > 0 && price ? <p className="ultrakor-model-section__price">{price}</p> : null}
       {index >= 1 && index <= ultrakorZones.length ? <a className="ultrakor-model-section__details" href={`/ultrakor/${ultrakorZones[index - 1].slug}`} tabIndex={leaving ? -1 : undefined}>Подробнее <UltrakorSkipArrow /><span className="sr-only">: {stage.title}</span></a> : null}
       {index === stages.length - 1 ? <ConsultationTrigger className="ultrakor__button ultrakor__button--solid ultrakor-model-section__cta">Записаться на консультацию</ConsultationTrigger> : null}
     </div>
@@ -331,7 +332,7 @@ export function UltrakorFootPreview({ source, side }: { source: string; side: bo
   return <Canvas key={String(side)} camera={{ fov: 25, position: side ? [1.1,-.9,0] : [0,-.9,1.1] }} onCreated={({camera})=>camera.lookAt(0,-.9,0)} dpr={1.5} frameloop="demand"><ambientLight intensity={2.2}/><directionalLight intensity={3} position={[3,5,4]}/><FootModel source={source}/></Canvas>;
 }
 
-export function UltrakorModelSection() {
+export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Readonly<Record<string, string>> }) {
   const pathname = usePathname();
   const sectionRef = useRef<HTMLElement>(null);
   const markerRef = useRef<SVGSVGElement>(null);
@@ -515,8 +516,8 @@ export function UltrakorModelSection() {
       ref={sectionRef}
     >
       <div className="ultrakor-model-section__sticky">
-        {leavingStageIndex !== null ? <StageCopy index={leavingStageIndex} leaving /> : null}
-        <StageCopy index={stageIndex} />
+        {leavingStageIndex !== null ? <StageCopy index={leavingStageIndex} leaving priceLabels={priceLabels} /> : null}
+        <StageCopy index={stageIndex} priceLabels={priceLabels} />
         {leavingMarker && leavingStageIndex !== null ? <svg viewBox="0 0 100 100" className="ultrakor-model-section__hotspot is-leaving" style={leavingMarker} aria-hidden="true"><circle className="ultrakor-model-section__hotspot-ring" cx="50" cy="50" r="47" pathLength="1" /></svg> : null}
         {stageIndex < stages.length - 1 ? <button className="ultrakor-model-section__progress ultrakor-model-section__skip" type="button" onClick={() => {
           if (mobile) {

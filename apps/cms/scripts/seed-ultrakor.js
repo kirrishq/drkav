@@ -1,5 +1,5 @@
 // Strapi's ESM entry uses a Node-incompatible lodash/fp directory import.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { compileStrapi, createStrapi } = require("@strapi/strapi");
 
 const ULTRAKOR_OPERATION_UID = "api::ultrakor-operation.ultrakor-operation";
@@ -34,6 +34,8 @@ async function run() {
     for (const operation of ultrakorOperations) {
       await upsertUltrakorOperation(strapi, operation);
     }
+
+    await require('../src/utils/ultrakor-prices').syncUltrakorPrices(strapi);
 
     strapi.log.info(`Ultrakor seed complete: ${ultrakorOperations.length} operations.`);
   } finally {

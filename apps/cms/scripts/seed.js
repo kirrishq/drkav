@@ -17,6 +17,9 @@ async function upsertCollection(strapi, uid, uniqueField, data, populate) {
   const existing = await strapi.documents(uid).findFirst({
     filters: { [uniqueField]: { $eq: data[uniqueField] } },
     status: "draft",
+  }) || await strapi.documents(uid).findFirst({
+    filters: { [uniqueField]: { $eq: data[uniqueField] } },
+    status: "published",
   });
 
   const result = existing

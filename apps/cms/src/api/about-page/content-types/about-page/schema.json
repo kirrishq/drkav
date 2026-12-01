@@ -11,17 +11,137 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "pageKey": { "type": "uid", "targetField": "profileHeading", "required": true, "unique": true },
-    "profileHeading": { "type": "string", "required": true },
-    "profileLead": { "type": "text", "required": true },
-    "profileHighlights": { "type": "json", "required": true },
-    "educationRecords": { "type": "json", "required": true },
-    "qualifications": { "type": "json", "required": true },
-    "awards": { "type": "json", "required": true },
-    "associations": { "type": "json", "required": true },
-    "journalArticles": { "type": "json", "required": true },
-    "theses": { "type": "json", "required": true },
-    "ratings": { "type": "json", "required": true }
+    "pageKey": {
+      "type": "uid",
+      "targetField": "profileHeading",
+      "required": true,
+      "unique": true,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "profileHeading": {
+      "type": "string",
+      "required": true
+    },
+    "profileLead": {
+      "type": "text",
+      "required": true
+    },
+    "profileHighlights": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "educationRecords": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "qualifications": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "awards": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "associations": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "journalArticles": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "theses": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "ratings": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
+    },
+    "profileHighlightItems": {
+      "type": "component",
+      "component": "profile.text",
+      "repeatable": true
+    },
+    "educationItems": {
+      "type": "component",
+      "component": "profile.education",
+      "repeatable": true
+    },
+    "qualificationItems": {
+      "type": "component",
+      "component": "profile.record",
+      "repeatable": true
+    },
+    "awardItems": {
+      "type": "component",
+      "component": "profile.record",
+      "repeatable": true
+    },
+    "associationItems": {
+      "type": "component",
+      "component": "profile.text",
+      "repeatable": true
+    },
+    "journalArticleItems": {
+      "type": "component",
+      "component": "profile.publication",
+      "repeatable": true
+    },
+    "thesisItems": {
+      "type": "component",
+      "component": "profile.publication",
+      "repeatable": true
+    },
+    "ratingItems": {
+      "type": "component",
+      "component": "profile.rating",
+      "repeatable": true
+    }
   },
   "config": {}
 }

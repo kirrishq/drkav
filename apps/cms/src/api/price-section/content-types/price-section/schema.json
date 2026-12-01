@@ -12,16 +12,26 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "catalogVersion": {
+      "type": "integer", "default": 0,
+      "pluginOptions": { "content-manager": { "visible": false } }
+    },
     "internalName": {
       "type": "string",
-      "required": true,
-      "maxLength": 160
+      "required": false,
+      "maxLength": 160,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "sectionKey": {
       "type": "uid",
-      "targetField": "internalName",
-      "required": true,
-      "unique": true
+      "targetField": "title",
+      "required": false,
+      "unique": true,
+      "pluginOptions": { "content-manager": { "visible": false } }
     },
     "title": {
       "type": "string",
@@ -39,7 +49,10 @@
     },
     "kind": {
       "type": "enumeration",
-      "enum": ["standalone", "women-tab"],
+      "enum": [
+        "standalone",
+        "women-tab"
+      ],
       "required": true,
       "default": "standalone"
     },

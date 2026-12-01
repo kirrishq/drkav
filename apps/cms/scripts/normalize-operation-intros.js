@@ -53,7 +53,7 @@ function normalize(source) {
     if (intro) intro.body.unshift(paragraph);
     else sections.unshift({ __component: 'operation.rich-text-section', sectionKey: 'operation-introduction', showInPageNavigation: false, body: [paragraph] });
   }
-  return { heroDescription: null, contentSections: sections };
+  return { contentSections: sections };
 }
 async function run() {
   if (process.argv.includes('--snapshots')) {
@@ -62,6 +62,7 @@ async function run() {
       const filepath = path.join(directory, filename);
       const source = JSON.parse(fs.readFileSync(filepath, 'utf8'));
       Object.assign(source, normalize(source));
+      delete source.heroDescription;
       fs.writeFileSync(filepath, `${JSON.stringify(source, null, 2)}\n`);
     }
     return;

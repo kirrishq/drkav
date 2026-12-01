@@ -10,6 +10,8 @@
     "develop": "strapi develop",
     "seed": "node scripts/seed.js",
     "seed:faq": "node scripts/seed-faq.js",
+    "migrate:editorial": "node scripts/migrate-editorial.js",
+    "verify:editorial": "node scripts/verify-editorial.js",
     "seed:prices": "node scripts/seed.js --prices-only",
     "seed:speaking-videos": "node scripts/seed-speaking-videos.js",
     "seed:operation-gift": "node scripts/seed-operation-gift-promotion.js",
