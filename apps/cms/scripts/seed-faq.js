@@ -23,21 +23,22 @@ async function run() {
       status: "draft",
     });
 
-    if (!existing) {
-      throw new Error("Published FAQ static page was not found in CMS.");
-    }
-
-    const result = await strapi.documents(STATIC_PAGE_UID).update({
-      documentId: existing.documentId,
-      data: pageData,
-      status: "draft",
-    });
+    const result = existing
+      ? await strapi.documents(STATIC_PAGE_UID).update({
+        documentId: existing.documentId,
+        data: pageData,
+        status: "draft",
+      })
+      : await strapi.documents(STATIC_PAGE_UID).create({
+        data: pageData,
+        status: "draft",
+      });
 
     await strapi.documents(STATIC_PAGE_UID).publish({
       documentId: result.documentId,
     });
 
-    strapi.log.info("FAQ page seed complete: published page faq.");
+    strapi.log.info(`${existing ? "Updated" : "Created"} and published FAQ page: faq.`);
   } finally {
     await new Promise((resolve) => setTimeout(resolve, 750));
     await strapi.destroy();
