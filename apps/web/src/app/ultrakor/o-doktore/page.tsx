@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { UltrakorConsultation } from "@/components/ultrakor-consultation";
 import { UltrakorResults } from "@/components/ultrakor-results";
+import { createContentRepository } from "@/content/content-repository";
 import { ultrakorZones } from "@/content/ultrakor-zones";
 
 export const metadata: Metadata = {
@@ -28,7 +29,9 @@ const planningSteps = [
   },
 ];
 
-export default function UltrakorAboutDoctorPage() {
+export default async function UltrakorAboutDoctorPage() {
+  const ultrakorCases = await createContentRepository().getUltrakorCases();
+
   return (
     <main className="ultrakor-about">
       <section className="ultrakor__section ultrakor-doctor" aria-labelledby="ultrakor-about-title">
@@ -86,7 +89,7 @@ export default function UltrakorAboutDoctorPage() {
         </div>
       </section>
 
-      <UltrakorResults />
+      <UltrakorResults cases={ultrakorCases} />
       <UltrakorConsultation />
     </main>
   );

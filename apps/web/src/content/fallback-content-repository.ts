@@ -9,6 +9,7 @@ import type { CmsContentSnapshot } from "./cms-snapshot";
 import { fallbackPriceCatalog as priceCatalogFallback } from "./price-catalog-fallback";
 import { fallbackSpeakingVideos } from "./speaking-videos-fallback";
 import { fallbackMediaProjectVideos } from "./media-project-videos-fallback";
+import { fallbackUltrakorCases } from "./ultrakor-cases-fallback";
 
 const cmsSnapshot = snapshotData as unknown as CmsContentSnapshot;
 const lastKnownGood = new Map<string, unknown>();
@@ -157,6 +158,15 @@ export class FallbackContentRepository implements ContentRepository {
       () => this.requireCms().getUltrakorOperationByZone(zoneSlug),
       () => cmsSnapshot.ultrakorOperationsByZone[zoneSlug] ?? null,
       hasObject,
+    );
+  }
+
+  async getUltrakorCases() {
+    return this.withFallback(
+      "ultrakor-cases",
+      () => this.requireCms().getUltrakorCases(),
+      () => cmsSnapshot.ultrakorCases.length > 0 ? cmsSnapshot.ultrakorCases : fallbackUltrakorCases,
+      hasValue,
     );
   }
 

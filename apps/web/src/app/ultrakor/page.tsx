@@ -9,8 +9,11 @@ import { UltrakorPricing } from "@/components/ultrakor-pricing";
 import { UltrakorConsultation } from "@/components/ultrakor-consultation";
 import { UltrakorKnowledge } from "@/components/ultrakor-knowledge";
 import { UltrakorQuestions } from "@/components/ultrakor-questions";
+import { createContentRepository } from "@/content/content-repository";
 
-export default function UltrakorPage() {
+export default async function UltrakorPage() {
+  const ultrakorCases = await createContentRepository().getUltrakorCases();
+
   return (
     <main>
       <section className="ultrakor__hero" aria-labelledby="ultrakor-title">
@@ -26,11 +29,11 @@ export default function UltrakorPage() {
         <div className="ultrakor__hero-model"><Image alt="Модель с атлетичным мужским телосложением" fill priority sizes="(max-width: 700px) 80vw, 30vw" src="/images/ultrakor/hero-model.png" /></div>
       </section>
 
-      <UltrakorResults />
+      <UltrakorResults cases={ultrakorCases} />
       <UltrakorModelSection />
 
       <UltrakorIndications />
-      <UltrakorPortfolio />
+      <UltrakorPortfolio cases={ultrakorCases} />
       <UltrakorDoctor />
       <UltrakorSafety />
       <UltrakorPricing />

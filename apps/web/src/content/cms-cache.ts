@@ -78,6 +78,10 @@ export function getUltrakorOperationCatalogCacheTag(): string {
   return "ultrakor-operation-catalog";
 }
 
+export function getUltrakorCasesCacheTag(): string {
+  return "ultrakor-cases";
+}
+
 export function getPriceCatalogCacheTag(): string {
   return "price-catalog";
 }

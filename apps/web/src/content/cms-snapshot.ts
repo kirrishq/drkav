@@ -14,6 +14,7 @@ export type CmsContentSnapshot = {
   operationCatalog: Awaited<ReturnType<ContentRepository["getOperationCatalog"]>>;
   ultrakorOperationCatalog: Awaited<ReturnType<ContentRepository["getUltrakorOperationCatalog"]>>;
   ultrakorOperationsByZone: Record<string, Exclude<Awaited<ReturnType<ContentRepository["getUltrakorOperationByZone"]>>, null>>;
+  ultrakorCases: Awaited<ReturnType<ContentRepository["getUltrakorCases"]>>;
   beforeAfterCases: Awaited<ReturnType<ContentRepository["getBeforeAfterCases"]>>;
   beforeAfterCasesBySlug: Record<string, Exclude<Awaited<ReturnType<ContentRepository["getBeforeAfterCaseBySlug"]>>, null>>;
   reviews: Awaited<ReturnType<ContentRepository["getReviews"]>>;
@@ -45,6 +46,7 @@ export const emptyCmsContentSnapshot: CmsContentSnapshot = {
   operationCatalog: [],
   ultrakorOperationCatalog: [],
   ultrakorOperationsByZone: {},
+  ultrakorCases: [],
   beforeAfterCases: [],
   beforeAfterCasesBySlug: {},
   reviews: [],

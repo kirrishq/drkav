@@ -30,6 +30,7 @@ import type {
   OperationTextItem,
   UltrakorOperationContent,
   UltrakorOperationSummary,
+  UltrakorCase,
   PortfolioCase,
   PortfolioCaseSummary,
   PortfolioContentSection,
@@ -77,6 +78,7 @@ import {
   getOperationPathsCacheTag,
   getUltrakorOperationCacheTag,
   getUltrakorOperationCatalogCacheTag,
+  getUltrakorCasesCacheTag,
   getPriceCatalogCacheTag,
   getPromotionsCacheTag,
   getAboutPageCacheTag,
@@ -1022,6 +1024,43 @@ function mapUltrakorOperationContent(
     seo: mapSeo(operation.seo, baseUrl, "ultrakorOperation.seo"),
     prices: [mapUltrakorPrice(operation, "ultrakorOperation.price")],
     contentSections,
+  };
+}
+
+function sortUltrakorCases(cases: readonly UltrakorCase[]): readonly UltrakorCase[] {
+  return [...cases].sort((left, right) => {
+    if (left.date && right.date) {
+      const dateDifference = Date.parse(right.date) - Date.parse(left.date);
+      if (dateDifference !== 0) {
+        return dateDifference;
+      }
+    } else if (left.date) {
+      return -1;
+    } else if (right.date) {
+      return 1;
+    }
+
+    return left.title.localeCompare(right.title, "ru");
+  });
+}
+
+function mapUltrakorCase(
+  value: unknown,
+  index: number,
+  baseUrl: string,
+): UltrakorCase {
+  const label = `ultrakorCases[${index}]`;
+  const item = requireRecord(value, label);
+
+  return {
+    slug: requireString(item.slug, `${label}.slug`),
+    title: requireString(item.title, `${label}.title`),
+    description: requireString(item.description, `${label}.description`),
+    date: optionalString(item.date, `${label}.date`),
+    beforeImage: requireImage(item.beforeImage, baseUrl, `${label}.beforeImage`),
+    afterImage: requireImage(item.afterImage, baseUrl, `${label}.afterImage`),
+    beforeVideo: requireImage(item.beforeVideo, baseUrl, `${label}.beforeVideo`).url,
+    afterVideo: requireImage(item.afterVideo, baseUrl, `${label}.afterVideo`).url,
   };
 }
 
@@ -2070,6 +2109,31 @@ export class StrapiContentRepository implements ContentRepository {
     return operation
       ? mapUltrakorOperationContent(operation, this.baseUrl)
       : null;
+  }
+
+  async getUltrakorCases(): Promise<readonly UltrakorCase[]> {
+    const params = this.createPublishedParams([
+      "slug",
+      "title",
+      "description",
+      "date",
+    ]);
+    params.set("pagination[pageSize]", "100");
+    params.set("sort[0]", "date:desc");
+    params.set("sort[1]", "title:asc");
+    for (const relation of ["beforeImage", "afterImage", "beforeVideo", "afterVideo"]) {
+      ["url", "alternativeText", "width", "height", "mime"].forEach((field, index) => {
+        params.set(`populate[${relation}][fields][${index}]`, field);
+      });
+    }
+
+    const entries = await this.getMany(
+      "/api/ultrakor-cases",
+      params,
+      getUltrakorCasesCacheTag(),
+    );
+
+    return sortUltrakorCases(entries.map((value, index) => mapUltrakorCase(value, index, this.baseUrl)));
   }
 
   async getPriceCatalog(): Promise<PriceCatalogContent | null> {

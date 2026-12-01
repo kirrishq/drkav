@@ -310,6 +310,17 @@ export interface BeforeAfterCase {
   isFeatured: boolean;
 }
 
+export interface UltrakorCase {
+  slug: string;
+  title: string;
+  description: string;
+  beforeImage: ImageAsset;
+  afterImage: ImageAsset;
+  beforeVideo: string;
+  afterVideo: string;
+  date?: string;
+}
+
 export type ReviewKind = "patient" | "prodoctorov" | "social" | "video";
 
 export interface Review {
@@ -826,6 +837,7 @@ export interface ContentRepository {
   getOperationCatalog(): Promise<readonly OperationCatalogGroup[]>;
   getUltrakorOperationCatalog(): Promise<readonly UltrakorOperationSummary[]>;
   getUltrakorOperationByZone(zoneSlug: string): Promise<UltrakorOperationContent | null>;
+  getUltrakorCases(): Promise<readonly UltrakorCase[]>;
   getBeforeAfterCases(): Promise<readonly BeforeAfterCase[]>;
   getBeforeAfterCaseBySlug(slug: string): Promise<BeforeAfterCase | null>;
   getReviews(): Promise<readonly Review[]>;
