@@ -28,7 +28,7 @@
     "canonicalPath": "/operaczii/plastika-grudi",
     "noIndex": false
   },
-  "heroDescription": "Ваша грудь будет прекрасна! А что для этого нужно — увеличение имплантами, подтяжка, редукция или комбинация этих методов — мы обсудим вместе с вами на консультации.",
+  "heroDescription": null,
   "primaryAction": null,
   "secondaryAction": null,
   "contentSections": [
@@ -38,6 +38,15 @@
       "anchor": null,
       "heading": null,
       "body": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Ваша грудь будет прекрасна! А что для этого нужно — увеличение имплантами, подтяжка, редукция или комбинация этих методов — мы обсудим вместе с вами на консультации."
+            }
+          ]
+        },
         {
           "type": "paragraph",
           "children": [

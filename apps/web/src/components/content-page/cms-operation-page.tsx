@@ -136,6 +136,8 @@ export async function CmsOperationPage({
     ? contentSections.filter((section) => section !== patentSection)
     : contentSections;
   const heroLinks = getOperationHeroLinks(renderedContentSections);
+  const videoSections = renderedContentSections.filter((section) => section.type === "video");
+  const remainingSections = renderedContentSections.filter((section) => section.type !== "video");
   const contentNavigation = [
     ...(patentSection ? [{ id: "operation-patent", label: "Патент" }] : []),
     ...getOperationContentLinks(renderedContentSections),
@@ -154,7 +156,6 @@ export async function CmsOperationPage({
             content.breadcrumbLabel,
           )}
           links={heroLinks}
-          description={content.heroDescription}
           title={content.heading}
         />
         <div className="operation-page__content">
@@ -172,6 +173,11 @@ export async function CmsOperationPage({
                   <BlocksRenderer blocks={introBlocks} />
                 </section>
               ) : null}
+              <OperationContentRenderer
+                prices={content.prices}
+                sections={videoSections}
+                showNavigation={false}
+              />
               {patentSection ? (
                 <div id="operation-patent">
                   <ContributionPatent
@@ -181,7 +187,7 @@ export async function CmsOperationPage({
               ) : null}
               <OperationContentRenderer
                 prices={content.prices}
-                sections={renderedContentSections}
+                sections={remainingSections}
                 showNavigation={false}
               />
               <section

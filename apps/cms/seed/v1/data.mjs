@@ -800,7 +800,7 @@ export const operations = [
     slug: "uvelichenie-grudi",
     canonicalPath: "/operaczii/plastika-grudi/uvelichenie-grudi",
     heading: "Увеличение груди",
-    heroDescription: "Наслаждайтесь собой и своим телом!",
+    heroDescription: null,
     seo: {
       metaTitle:
         "Увеличить грудь по низкой цене, увеличение груди в Москве | Артем Коробов",

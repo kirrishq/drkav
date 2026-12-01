@@ -4,7 +4,7 @@ import type {
   PriceItem,
 } from "@drkav/content-contracts";
 import { formatPriceItem } from "@drkav/content-contracts";
-import { formatRussianText } from "@drkav/ui";
+import { formatRussianText, VideoCard } from "@drkav/ui";
 
 import { BlocksRenderer, getRichTextHeadingLinks } from "./blocks-renderer";
 
@@ -154,11 +154,14 @@ function SectionContent({
 
   if (section.type === "video") {
     return (
-      <video className="operation-content__video" controls playsInline preload="none" poster={section.poster.url}>
-        {section.webm ? <source src={section.webm.url} type={section.webm.mime} /> : null}
-        <source src={section.mp4.url} type={section.mp4.mime} />
-        Ваш браузер не поддерживает воспроизведение видео.
-      </video>
+      <VideoCard
+        posterAlt={section.poster.alternativeText ?? section.heading ?? "Видео об операции"}
+        posterSrc={section.poster.url}
+        title={section.heading ?? "Видео об операции"}
+        videoSrc={section.mp4.url}
+        webmSrc={section.webm?.url}
+        showDetails={false}
+      />
     );
   }
 
