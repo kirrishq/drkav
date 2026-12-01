@@ -34,9 +34,25 @@ async function run() {
   const strapi = await createStrapi(context).load();
   try {
     for (const [index, entry] of entries.entries()) {
-      const existing = await strapi.documents('api::media-publication.media-publication').findFirst({
+      let existing = await strapi.documents('api::media-publication.media-publication').findFirst({
         filters: { sourceUrl: { $eq: entry.sourceUrl } }, status: 'draft',
       });
+      if (!existing) {
+        const pathname = new URL(entry.sourceUrl).pathname.replace(/\/$/, '');
+        const slug = pathname.startsWith('/smi/')
+          ? pathname.split('/').pop().replace(/\.html$/, '')
+          : null;
+        if (slug) {
+          existing = await strapi.documents('api::media-publication.media-publication').findFirst({
+            filters: { slug: { $eq: slug } }, status: 'draft',
+          });
+        }
+        if (!existing) {
+          existing = await strapi.documents('api::media-publication.media-publication').findFirst({
+            filters: { sourceUrl: { $contains: pathname } }, status: 'draft',
+          });
+        }
+      }
       if (!existing) throw new Error(`Publication not found: ${entry.sourceUrl}`);
       if (!entry.filepath) continue;
 

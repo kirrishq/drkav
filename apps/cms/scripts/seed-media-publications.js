@@ -2,11 +2,14 @@
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 
+const fs = require('node:fs');
+const path = require('node:path');
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
 
 const UID = 'api::media-publication.media-publication';
 const sourceUrl = 'https://drkav.ru/smi/smi.html';
 const sourceOrigin = new URL(sourceUrl).origin;
+const archiveDir = process.env.MEDIA_PUBLICATION_ARCHIVE_DIR;
 
 const SEO_BY_PATH = {
   '/smi/neschool.html': {
@@ -272,11 +275,20 @@ function extractCardMeta(card, pageUrl, index) {
   };
 }
 
+async function readSource(url) {
+  if (archiveDir) {
+    const pathname = new URL(url).pathname.replace(/^\/+/, '');
+    return fs.readFileSync(path.join(archiveDir, pathname), 'utf8');
+  }
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Unable to load ${url}: ${response.status}`);
+  return response.text();
+}
+
 async function fetchInternalPublication(card, index) {
   const meta = extractCardMeta(card, sourceUrl, index);
-  const response = await fetch(meta.sourceUrl);
-  if (!response.ok) throw new Error(`Unable to load ${meta.sourceUrl}: ${response.status}`);
-  const html = await response.text();
+  const html = await readSource(meta.sourceUrl);
   const blocks = extractBlocks(html, meta.sourceUrl);
   const text = getText(blocks);
   const pathname = new URL(meta.sourceUrl).pathname;
@@ -298,9 +310,7 @@ async function fetchInternalPublication(card, index) {
 }
 
 async function run() {
-  const listingResponse = await fetch(sourceUrl);
-  if (!listingResponse.ok) throw new Error(`Unable to load ${sourceUrl}: ${listingResponse.status}`);
-  const listingHtml = await listingResponse.text();
+  const listingHtml = await readSource(sourceUrl);
   const cards = [...listingHtml.matchAll(/<a\b[^>]*class="[^"]*(?:blog-item|featured-item)[^"]*"[^>]*>[\s\S]*?<\/a>/gi)]
     .map((match) => match[0]);
   if (cards.length === 0) throw new Error('No media publication cards found.');
