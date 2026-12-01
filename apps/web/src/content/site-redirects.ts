@@ -6,7 +6,7 @@ type SiteRedirect = {
   permanent: true;
 };
 
-export type ExcludedRedirectCandidate = {
+export type VerifiedLegacyRedirect = {
   source: string;
   destination: string;
   reason:
@@ -16,10 +16,10 @@ export type ExcludedRedirectCandidate = {
 };
 
 /**
- * Kept for the migration audit, but deliberately excluded from Next.js runtime
- * until an owner or a source document confirms the exact destination.
+ * Legacy URLs verified against the current staging routes. Keep the reason for
+ * the migration audit, but serve these redirects in the runtime as well.
  */
-export const excludedRedirectCandidates: readonly ExcludedRedirectCandidate[] = [
+export const verifiedLegacyRedirects: readonly VerifiedLegacyRedirect[] = [
   {
     source: "/ceny/umenshenie-grudi.html",
     destination: "/operaczii/plastika-grudi/umenshenie-grudi",
@@ -62,18 +62,26 @@ export const excludedRedirectCandidates: readonly ExcludedRedirectCandidate[] = 
   },
 ];
 
-const excludedRedirectSources = new Set(
-  excludedRedirectCandidates.map((redirect) => redirect.source),
+const verifiedLegacyRedirectSources = new Set(
+  verifiedLegacyRedirects.map((redirect) => redirect.source),
 );
 
 const redirects = allPageRegistryItems.flatMap((item) =>
   (item.legacyRoutes ?? [])
-    .filter((source) => !excludedRedirectSources.has(source))
+    .filter((source) => !verifiedLegacyRedirectSources.has(source))
     .map<SiteRedirect>((source) => ({
       source,
       destination: item.route,
       permanent: true,
     })),
+);
+
+redirects.push(
+  ...verifiedLegacyRedirects.map<SiteRedirect>(({ source, destination }) => ({
+    source,
+    destination,
+    permanent: true,
+  })),
 );
 
 const mediaPublicationRedirects: readonly SiteRedirect[] = [
