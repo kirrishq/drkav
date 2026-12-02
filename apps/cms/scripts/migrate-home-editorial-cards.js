@@ -41,17 +41,18 @@ async function findOrUploadImage(strapi, { filepath, names, alternativeText }) {
 async function run() {
   const strapi = await createStrapi(await compileStrapi()).load();
   try {
-    const home = await strapi.documents(STATIC_PAGE_UID).findFirst({
+    const homeDraft = await strapi.documents(STATIC_PAGE_UID).findFirst({
       filters: { pageKey: { $eq: 'home' } },
       status: 'draft',
       populate: { contentSections: { populate: '*' } },
     });
-    if (!home) throw new Error('Static page home was not found in CMS.');
-
-    const published = await strapi.documents(STATIC_PAGE_UID).findFirst({
+    const homePublished = await strapi.documents(STATIC_PAGE_UID).findFirst({
       filters: { pageKey: { $eq: 'home' } },
       status: 'published',
+      populate: { contentSections: { populate: '*' } },
     });
+    const home = homeDraft || homePublished;
+    if (!home) throw new Error('Static page home was not found in CMS.');
 
     const sobchak = await strapi.documents(MEDIA_PROJECT_UID).findFirst({
       filters: { description: { $containsi: 'Собчак' } },
@@ -77,11 +78,45 @@ async function run() {
     const sobchakWebm = mediaId(sobchak.webm);
     if (!sobchakPoster || !sobchakMp4) throw new Error('Sobchak media project has no poster or MP4.');
 
+    const defaultCards = [
+      {
+        title: 'Обучение для пластических хирургов',
+        description: 'Практическое обучение: мастер-классы, стажировки, менторство и работа в операционной.',
+        href: '/obo-mne/neshkola',
+        linkLabel: 'Подробнее о НеШколе',
+        sortOrder: 1,
+        image: neschoolImage,
+      },
+      {
+        title: '«Боль двенадцати женщин» — роман о жизни и работе пластического хирурга',
+        description: 'Роман о человеческих историях, которые остаются за пределами операционной.',
+        href: '/obo-mne/book',
+        linkLabel: 'Подробнее о книге',
+        sortOrder: 2,
+        image: bookImage,
+      },
+      {
+        title: 'Интервью Ксении Собчак',
+        description: 'Интервью о липосакции, опыте звёзд и безопасности пластической хирургии.',
+        href: '/obo-mne/smi',
+        linkLabel: 'Смотреть интервью',
+        sortOrder: 3,
+        image: sobchakPoster,
+        video: sobchakMp4,
+        ...(sobchakWebm ? { webm: sobchakWebm } : {}),
+      },
+    ];
+
     let changed = false;
+    let editorialFound = false;
     const contentSections = (home.contentSections ?? []).map((section) => {
       if (section.__component !== 'static-page.card-grid-section' || section.sectionKey !== 'editorial') return section;
+      editorialFound = true;
 
-      const cards = (section.cards ?? []).map((card) => {
+      const sourceCards = section.cards?.length ? section.cards : defaultCards;
+      if (!section.cards?.length) changed = true;
+      if (!section.heading) changed = true;
+      const cards = sourceCards.map((card) => {
         const next = { ...card };
         if (card.href === '/obo-mne/neshkola') {
           next.linkLabel = next.linkLabel || 'Подробнее о НеШколе';
@@ -98,8 +133,17 @@ async function run() {
         if (JSON.stringify(next) !== JSON.stringify(card)) changed = true;
         return next;
       });
-      return { ...section, cards };
+      return { ...section, heading: section.heading || 'Ещё о докторе и его проектах', cards };
     });
+    if (!editorialFound) {
+      contentSections.push({
+        __component: 'static-page.card-grid-section',
+        sectionKey: 'editorial',
+        heading: 'Ещё о докторе и его проектах',
+        cards: defaultCards,
+      });
+      changed = true;
+    }
 
     if (changed) {
       const updated = await strapi.documents(STATIC_PAGE_UID).update({
@@ -107,7 +151,7 @@ async function run() {
         data: { contentSections },
         status: 'draft',
       });
-      if (published) await strapi.documents(STATIC_PAGE_UID).publish({ documentId: updated.documentId });
+      await strapi.documents(STATIC_PAGE_UID).publish({ documentId: updated.documentId });
     }
 
     strapi.log.info(`HOME_EDITORIAL_CARDS_COMPLETE ${JSON.stringify({ changed, reusedSobchakVideo: true })}`);
