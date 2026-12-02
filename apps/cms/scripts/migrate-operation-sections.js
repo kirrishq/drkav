@@ -40,12 +40,11 @@ async function run() {
         continue;
       }
       const sections = writable(entry.contentSections || []);
-      const before = writable(entry.contentSections || []);
       if (JSON.stringify(comparable(entry.contentSections || [])) === JSON.stringify(comparable(normalizeOperationSections(entry.contentSections || [])))) continue;
       await s.documents(uid).update({ documentId: entry.documentId, data: { contentSections: sections }, status: 'draft' });
       if (published) await s.documents(uid).publish({ documentId: entry.documentId });
       const result = await s.documents(uid).findOne({ documentId: entry.documentId, status: published ? 'published' : 'draft', populate: { contentSections: { populate: '*' } } });
-      if (JSON.stringify(comparable(writable(result.contentSections))) !== JSON.stringify(comparable(before))) throw new Error(`Section verification failed: ${entry.documentId}`);
+      if (JSON.stringify(comparable(writable(result.contentSections))) !== JSON.stringify(comparable(sections))) throw new Error(`Section verification failed: ${entry.documentId}`);
       changed++;
     }
     s.log.info(`OPERATION_SECTIONS_COMPLETE ${JSON.stringify({ changed, skipped })}`);
