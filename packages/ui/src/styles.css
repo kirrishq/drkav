@@ -771,12 +771,11 @@ html[data-vision="low-vision"] a {
     color: var(--text-inverse);
     box-shadow: var(--shadow-raised);
     cursor: pointer;
-    transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+    transition: background-color var(--duration-fast) var(--ease-standard);
   }
 
   .contact-fab__toggle:hover {
     background: var(--accent-hover);
-    transform: translateY(-1px);
   }
 
   .contact-fab__toggle:focus-visible {

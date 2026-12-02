@@ -5,6 +5,12 @@ const link = (label, href, links) => ({
 });
 
 const child = link;
+const administratorMessage = encodeURIComponent(
+  "Здравствуйте, Ольга! Пишу с сайта drkav.ru. Есть вопрос:",
+);
+const administratorTelegramHref = `https://t.me/+79256255510?text=${administratorMessage}`;
+const administratorWhatsappHref = `https://wa.me/79256255510?text=${administratorMessage}`;
+const administratorMaxHref = "https://max.ru/u/f9LHodD0cOKGaF8JxD7VY4MRjdygcrILNNpnW4Cn4GsfhNaKrfRPvZtRsT8";
 
 const operationGroups = [
   child("Грудь", "/operaczii/plastika-grudi", [
@@ -160,8 +166,8 @@ export const navigation = {
     footerEmailLabel: "pr@drkav.ru",
     footerWhatsappHref: "https://api.whatsapp.com/send/?app_absent=0&phone=79256255510&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20drkav.ru.%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A",
     footerWhatsappLabel: "WhatsApp: +7 925 625-55-10",
-    maxHref: "https://max.ru/",
-    telegramHref: "https://t.me/+79256255510",
-    whatsappHref: "https://wa.me/79256255510?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20drkav.ru.%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A",
+    maxHref: administratorMaxHref,
+    telegramHref: administratorTelegramHref,
+    whatsappHref: administratorWhatsappHref,
   },
 };

@@ -246,14 +246,13 @@
     border-radius: var(--radius-full);
     background: var(--surface-muted);
     color: var(--text-primary);
-    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
   }
 
   .site-header__contact-icon:hover,
   .site-header__messenger:hover {
     background: var(--accent-soft);
     color: var(--accent);
-    transform: translateY(-1px);
   }
 
   .site-header__messenger--max {

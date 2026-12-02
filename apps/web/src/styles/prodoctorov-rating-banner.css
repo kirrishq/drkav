@@ -11,13 +11,12 @@
     font-size: var(--type-text-xs-size);
     line-height: var(--type-text-xs-line-height);
     text-decoration: none;
-    transition: filter var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+    transition: filter var(--duration-fast) var(--ease-standard);
   }
 
   .prodoctorov-rating-banner:hover,
   .prodoctorov-rating-banner:focus-visible {
     filter: brightness(1.03);
-    transform: translateY(calc(var(--space-0-5) * -1));
   }
 
   .prodoctorov-rating-banner:focus-visible {
