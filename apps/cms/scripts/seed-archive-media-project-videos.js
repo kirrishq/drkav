@@ -24,8 +24,11 @@ const entries = [
 async function ensureMedia(strapi, entry, folder, ext, mime) {
   const name = `${entry.basename}.${ext}`;
   const filepath = path.join(archiveDir, folder, `${entry.source}.${ext}`);
-  const existing = await strapi.db.query('plugin::upload.file').findOne({ where: { name, mime } });
-  if (existing) return existing.id;
+  for (const existingName of [name, `${entry.source}.${ext}`]) {
+    const existing = await strapi.db.query('plugin::upload.file').findOne({ where: { name: existingName, mime } });
+    if (existing) return existing.id;
+  }
+  fs.accessSync(filepath, fs.constants.R_OK);
   const [uploaded] = await strapi.plugin('upload').service('upload').upload({
     data: { fileInfo: { name, alternativeText: entry.title } },
     files: { path: filepath, filepath, name, mimetype: mime, type: mime, size: fs.statSync(filepath).size },
@@ -35,10 +38,6 @@ async function ensureMedia(strapi, entry, folder, ext, mime) {
 }
 
 async function run() {
-  for (const entry of entries) {
-    fs.accessSync(path.join(archiveDir, 'videos/smi', `${entry.source}.mp4`), fs.constants.R_OK);
-    fs.accessSync(path.join(archiveDir, 'images/smi', `${entry.source}.jpg`), fs.constants.R_OK);
-  }
   const context = await compileStrapi();
   const strapi = await createStrapi(context).load();
   try {
