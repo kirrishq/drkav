@@ -191,6 +191,11 @@
     gap: var(--space-4);
   }
 
+  .blog-article__section--rich-text {
+    display: grid;
+    gap: var(--space-4);
+  }
+
   .blog-article__blocks p,
   .blog-article__blocks ul,
   .blog-article__blocks ol {
@@ -215,6 +220,15 @@
   .blog-article__callout {
     display: grid;
     gap: var(--space-3);
+  }
+
+  .blog-article__callout--important {
+    border: var(--border-width-default) solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
+
+  .blog-article__callout--important .content-card__heading {
+    color: var(--accent);
   }
 
   .blog-article__faq {

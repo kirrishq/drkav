@@ -171,7 +171,11 @@ export function BlogArticleContent({
                 return <section className="blog-article__section" key={section.sectionKey}>{section.heading ? <h2 className="content-card__heading content-card__heading--h2" id={getSectionHeadingId(section.sectionKey, section.heading)}>{section.heading}</h2> : null}<dl className="blog-article__faq">{section.items.map((item) => <div key={item.question}><dt>{item.question}</dt><dd>{item.answer}</dd></div>)}</dl></section>;
               }
 
-              return <section className={section.type === "callout" ? "content-card content-card--muted blog-article__callout" : "blog-article__section"} key={section.sectionKey}>{section.type === "rich-text" && section.heading ? <h2 className="content-card__heading content-card__heading--h2" id={getSectionHeadingId(section.sectionKey, section.heading)}>{section.heading}</h2> : null}{section.type === "callout" && section.title ? <h2 className="content-card__heading content-card__heading--h3" id={getSectionHeadingId(section.sectionKey, section.title)}>{section.title}</h2> : null}<BlocksRenderer blocks={section.body} className="blog-article__blocks" headingIdPrefix={`article-${section.sectionKey}`} listVariant="accent" /></section>;
+              const sectionClassName = section.type === "callout"
+                ? `content-card content-card--muted blog-article__callout${section.title === "Важно" ? " blog-article__callout--important" : ""}`
+                : `blog-article__section${section.type === "rich-text" ? " blog-article__section--rich-text" : ""}`;
+
+              return <section className={sectionClassName} key={section.sectionKey}>{section.type === "rich-text" && section.heading ? <h2 className="content-card__heading content-card__heading--h2" id={getSectionHeadingId(section.sectionKey, section.heading)}>{section.heading}</h2> : null}{section.type === "callout" && section.title ? <h2 className="content-card__heading content-card__heading--h3" id={getSectionHeadingId(section.sectionKey, section.title)}>{section.title}</h2> : null}<BlocksRenderer blocks={section.body} className="blog-article__blocks" headingIdPrefix={`article-${section.sectionKey}`} listVariant="accent" /></section>;
             })}
           </div>
         </div>
