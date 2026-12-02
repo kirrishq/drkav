@@ -66,13 +66,22 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaActive, setCaptchaActive] = useState(false);
   const [captchaExecuteSignal, setCaptchaExecuteSignal] = useState(0);
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const captchaTokenRef = useRef<string | null>(null);
+  const captchaSubmitPendingRef = useRef(false);
   const formStartedAt = useRef(Date.now());
   const idempotencyKey = useRef<string | null>(null);
-  const handleCaptchaTokenChange = useCallback((token: string | null) => setCaptchaToken(token), []);
+  const handleCaptchaTokenChange = useCallback((token: string | null) => {
+    captchaTokenRef.current = token;
+
+    if (token && captchaSubmitPendingRef.current) {
+      captchaSubmitPendingRef.current = false;
+      window.setTimeout(() => formRef.current?.requestSubmit(), 0);
+    }
+  }, []);
 
   const nameId = `${idPrefix}-name`;
   const phoneId = `${idPrefix}-phone`;
@@ -88,8 +97,13 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
 
     setError(null);
 
-    if (captchaSiteKey && !captchaToken) {
-      setCaptchaExecuteSignal((value) => value + 1);
+    const token = captchaTokenRef.current;
+
+    if (captchaSiteKey && !token) {
+      if (!captchaSubmitPendingRef.current) {
+        captchaSubmitPendingRef.current = true;
+        setCaptchaExecuteSignal((value) => value + 1);
+      }
       return;
     }
 
@@ -103,7 +117,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
           body: JSON.stringify({
             contactMethod,
             consultationFormat,
-            captchaToken,
+            captchaToken: token,
             formStartedAt: formStartedAt.current,
             idempotencyKey: idempotencyKey.current,
             marketingConsent: formData.get("marketing-consent") === "on",
@@ -143,7 +157,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
         <p className="type-text-base consultation-form__success-description">
           Администратор свяжется с вами выбранным способом и уточнит удобное время.
         </p>
-        <Button onClick={() => { formStartedAt.current = Date.now(); idempotencyKey.current = null; setCaptchaResetSignal((value) => value + 1); setSubmitted(false); }} size="md" variant="outline">
+        <Button onClick={() => { formStartedAt.current = Date.now(); idempotencyKey.current = null; captchaSubmitPendingRef.current = false; captchaTokenRef.current = null; setCaptchaResetSignal((value) => value + 1); setSubmitted(false); }} size="md" variant="outline">
           Заполнить ещё раз
         </Button>
       </div>
@@ -151,7 +165,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
   }
 
   return (
-    <form className={cn("consultation-form", isUltrakor && "consultation-form--ultrakor", compact && "consultation-form--compact", className)} onFocus={() => setCaptchaActive(true)} onSubmit={handleSubmit}>
+    <form className={cn("consultation-form", isUltrakor && "consultation-form--ultrakor", compact && "consultation-form--compact", className)} onFocus={() => setCaptchaActive(true)} onSubmit={handleSubmit} ref={formRef}>
       <input aria-hidden="true" autoComplete="off" className="sr-only" name="website" tabIndex={-1} />
       <div className="consultation-form__field">
             <Label htmlFor={nameId} required>Имя</Label>

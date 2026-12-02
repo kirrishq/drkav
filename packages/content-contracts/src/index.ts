@@ -196,6 +196,10 @@ export interface StaticPageCardItem {
   title: string;
   description?: string;
   href: string;
+  linkLabel?: string;
+  image?: ImageAsset;
+  video?: string;
+  webm?: string;
   sortOrder?: number;
 }
 

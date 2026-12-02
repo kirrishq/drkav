@@ -736,6 +736,10 @@ function mapStaticPageContentSection(
             title: requireString(value.title, `${cardLabel}.title`),
             description: optionalString(value.description, `${cardLabel}.description`),
             href: requireNavigationHref(value.href, `${cardLabel}.href`),
+            linkLabel: optionalString(value.linkLabel, `${cardLabel}.linkLabel`),
+            image: mapImage(value.image, baseUrl, `${cardLabel}.image`),
+            video: mapImage(value.video, baseUrl, `${cardLabel}.video`)?.url,
+            webm: mapImage(value.webm, baseUrl, `${cardLabel}.webm`)?.url,
             sortOrder: optionalInteger(value.sortOrder, `${cardLabel}.sortOrder`),
           };
         }),
@@ -2968,12 +2972,20 @@ export class StrapiContentRepository implements ContentRepository {
         field,
       );
     });
-    ["title", "description", "href", "sortOrder"].forEach((field, index) => {
+    ["title", "description", "href", "linkLabel", "sortOrder"].forEach((field, index) => {
       params.set(
         `populate[contentSections][on][static-page.card-grid-section][populate][cards][fields][${index}]`,
         field,
       );
     });
+    for (const relation of ["image", "video", "webm"]) {
+      ["url", "alternativeText", "width", "height", "mime"].forEach((field, index) => {
+        params.set(
+          `populate[contentSections][on][static-page.card-grid-section][populate][cards][populate][${relation}][fields][${index}]`,
+          field,
+        );
+      });
+    }
     ["question", "answer"].forEach((field, index) => {
       params.set(
         `populate[contentSections][on][static-page.faq-section][populate][items][fields][${index}]`,

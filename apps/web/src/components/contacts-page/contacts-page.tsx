@@ -85,12 +85,22 @@ function FeedbackForm({ captchaSiteKey }: { captchaSiteKey?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaActive, setCaptchaActive] = useState(false);
   const [captchaExecuteSignal, setCaptchaExecuteSignal] = useState(0);
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0);
-  const handleCaptchaTokenChange = useCallback((token: string | null) => setCaptchaToken(token), []);
+  const formRef = useRef<HTMLFormElement>(null);
+  const captchaTokenRef = useRef<string | null>(null);
+  const captchaSubmitPendingRef = useRef(false);
   const idempotencyKey = useRef<string | null>(null);
+
+  const handleCaptchaTokenChange = useCallback((token: string | null) => {
+    captchaTokenRef.current = token;
+
+    if (token && captchaSubmitPendingRef.current) {
+      captchaSubmitPendingRef.current = false;
+      window.setTimeout(() => formRef.current?.requestSubmit(), 0);
+    }
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,8 +111,13 @@ function FeedbackForm({ captchaSiteKey }: { captchaSiteKey?: string }) {
 
     setError(null);
 
-    if (captchaSiteKey && !captchaToken) {
-      setCaptchaExecuteSignal((value) => value + 1);
+    const token = captchaTokenRef.current;
+
+    if (captchaSiteKey && !token) {
+      if (!captchaSubmitPendingRef.current) {
+        captchaSubmitPendingRef.current = true;
+        setCaptchaExecuteSignal((value) => value + 1);
+      }
       return;
     }
 
@@ -114,7 +129,7 @@ function FeedbackForm({ captchaSiteKey }: { captchaSiteKey?: string }) {
       const response = await fetch("/api/forms/feedback", {
         body: JSON.stringify({
           contact: formData.get("contact"),
-          captchaToken,
+          captchaToken: token,
           formStartedAt: formStartedAt.current,
           idempotencyKey: idempotencyKey.current,
           marketingConsent: formData.get("marketing-consent") === "on",
@@ -148,7 +163,7 @@ function FeedbackForm({ captchaSiteKey }: { captchaSiteKey?: string }) {
         <div aria-hidden="true" className="contacts-page__feedback-success-icon">✓</div>
         <h3 className="content-card__heading content-card__heading--h3">Спасибо за сообщение</h3>
         <p>Мы передали его администратору. Если понадобится уточнить детали, мы свяжемся с вами.</p>
-        <Button onClick={() => { formStartedAt.current = Date.now(); idempotencyKey.current = null; setCaptchaResetSignal((value) => value + 1); setSubmitted(false); }} size="md" variant="outline">
+        <Button onClick={() => { formStartedAt.current = Date.now(); idempotencyKey.current = null; captchaSubmitPendingRef.current = false; captchaTokenRef.current = null; setCaptchaResetSignal((value) => value + 1); setSubmitted(false); }} size="md" variant="outline">
           Написать ещё
         </Button>
       </div>
@@ -156,7 +171,7 @@ function FeedbackForm({ captchaSiteKey }: { captchaSiteKey?: string }) {
   }
 
   return (
-    <form className="contacts-page__feedback-form" onFocus={() => setCaptchaActive(true)} onSubmit={handleSubmit}>
+    <form className="contacts-page__feedback-form" onFocus={() => setCaptchaActive(true)} onSubmit={handleSubmit} ref={formRef}>
       <input aria-hidden="true" autoComplete="off" className="sr-only" name="website" tabIndex={-1} />
       <div className="contacts-page__form-field">
         <Label htmlFor="feedback-name" required>Имя</Label>

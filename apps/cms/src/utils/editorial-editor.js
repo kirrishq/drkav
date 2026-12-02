@@ -6,6 +6,7 @@ const labels = {
   profileHighlightItems:'Главное о докторе', educationItems:'Образование', qualificationItems:'Повышение квалификации',
   awardItems:'Награды', associationItems:'Ассоциации', journalArticleItems:'Научные статьи', thesisItems:'Тезисы', ratingItems:'Оценки',
   publicationType:'Тип публикации', externalUrl:'Ссылка на публикацию', sourceName:'Название издания',
+  linkLabel:'Текст ссылки', image:'Обложка карточки',
   prices:'Цены на этой странице', entries:'Позиции раздела прайса', operations:'Страницы операций',
   ultrakorOperations:'Страницы атлетизации Ultrakor', catalogSections:'Разделы общего прайса',
   mp4:'Видео MP4', video:'Видео MP4', webm:'Видео WebM (необязательно)',

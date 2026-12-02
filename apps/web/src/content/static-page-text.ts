@@ -1,4 +1,4 @@
-import type { RichTextInline, StaticPageContent } from "@drkav/content-contracts";
+import type { RichTextInline, StaticPageCardGridSection, StaticPageContent } from "@drkav/content-contracts";
 import { formatRussianText } from "@drkav/ui";
 
 function inlineText(value: RichTextInline): string {
@@ -35,9 +35,16 @@ export function getCardGridItems(
   page: StaticPageContent | null,
   sectionKey: string,
 ) {
+  return getCardGridSection(page, sectionKey)?.cards ?? [];
+}
+
+export function getCardGridSection(
+  page: StaticPageContent | null,
+  sectionKey: string,
+): StaticPageCardGridSection | undefined {
   const section = page?.contentSections.find(
     (candidate) => candidate.type === "card-grid" && candidate.sectionKey === sectionKey,
   );
 
-  return section?.type === "card-grid" ? section.cards : [];
+  return section?.type === "card-grid" ? section : undefined;
 }

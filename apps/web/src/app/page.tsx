@@ -18,7 +18,7 @@ import { getPageMetadata } from "@/content/page-registry";
 import { createContentRepository } from "@/content/content-repository";
 import { getReviewFilterGroups, mapReviewsToSliderItems } from "@/content/review-presentation";
 import { getStaticPageContent } from "@/content/static-page";
-import { getCardGridItems } from "@/content/static-page-text";
+import { getCardGridItems, getCardGridSection } from "@/content/static-page-text";
 import { getOptimizedImageSrcSet } from "@/content/optimized-image";
 import type { ContentAction } from "@drkav/content-contracts";
 import academicBackgroundAnimation from "@/assets/lottie/home-benefits/academic-background.json";
@@ -120,6 +120,7 @@ export default async function HomePage() {
   const reviewItems = cmsReviews.length > 0 ? mapReviewsToSliderItems(cmsReviews, finalResults.groups) : localReviewFallback;
   const reviewFilterGroups = cmsReviews.length > 0 ? getReviewFilterGroups(cmsReviews, finalResults.groups) : [];
   const benefitCards = getCardGridItems(cmsHome, "benefits");
+  const editorialSection = getCardGridSection(cmsHome, "editorial");
   const editorialCards = getCardGridItems(cmsHome, "editorial");
   const resultTabs = finalResults.groups.length > 0
     ? finalResults.groups
@@ -220,7 +221,7 @@ export default async function HomePage() {
           />
         )}
         <HomeSocialShowcase />
-        <HomeEditorialHighlights copy={editorialCards.length > 0 ? editorialCards : undefined} />
+        <HomeEditorialHighlights cards={editorialCards.length > 0 ? editorialCards : undefined} heading={editorialSection?.heading} />
         <HomeSeoBlocks />
       </main>
     </>

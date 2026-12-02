@@ -23,6 +23,7 @@
     "seed:reviews": "node scripts/seed-reviews.js",
     "seed:conditions": "node scripts/seed-conditions.js",
     "seed:media-publications": "node scripts/seed-media-publications.js",
+    "migrate:home-editorial": "node scripts/migrate-home-editorial-cards.js",
     "sync:published-copy": "node scripts/align-published-copy.js",
     "seed:breast-augmentation": "node scripts/seed-breast-augmentation.js",
     "seed:operations": "node scripts/seed-operations.js",
