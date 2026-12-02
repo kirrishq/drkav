@@ -55,3 +55,21 @@ test('removes redundant step numbers and sortOrder while preserving descriptions
   ]);
   assert.deepEqual(normalizeSteps(result), result);
 });
+
+test('updates only the first four dream-body steps and preserves the result step', () => {
+  const { updateDreamBodySteps, dreamBodyStepDescriptions } = require('../src/utils/operation-sections');
+  const source = [{
+    heading: '5 шагов к телу мечты',
+    steps: [
+      { title: 'Консультация', description: 'старый текст' },
+      { title: 'Обследование', description: 'старый текст' },
+      { title: 'Операция', description: 'старый текст' },
+      { title: 'Реабилитация', description: 'старый текст' },
+      { title: 'Результат', description: 'результат без изменений' },
+    ],
+  }];
+  const result = updateDreamBodySteps(source);
+  assert.deepEqual(result[0].steps.slice(0, 4).map(step => step.description), Object.values(dreamBodyStepDescriptions));
+  assert.equal(result[0].steps[4].description, 'результат без изменений');
+  assert.equal(source[0].steps[0].description, 'старый текст');
+});
