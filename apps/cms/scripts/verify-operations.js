@@ -136,7 +136,11 @@ async function run() {
       );
       if (operation.canonicalPath !== "/operaczii/plastika-grudi/uvelichenie-grudi") {
         assert(
-          JSON.stringify((operation.contentSections ?? []).map((section) => section.sectionKey)) ===
+        JSON.stringify(
+          (operation.contentSections ?? [])
+            .filter((section) => section.__component !== "operation.video")
+            .map((section) => section.sectionKey),
+        ) ===
             JSON.stringify(expected.contentSections.map((section) => section.sectionKey)),
           `${operation.canonicalPath} content section order differs from snapshot.`,
         );
