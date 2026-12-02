@@ -76,8 +76,7 @@
   .blog-index__empty,
   .blog-article__meta,
   .blog-article__source,
-  .blog-article__lead,
-  .blog-article__faq dd {
+  .blog-article__lead {
     margin: 0;
   }
 
@@ -219,7 +218,11 @@
 
   .blog-article__callout {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .blog-article__callout .content-card__heading--h3 {
+    margin-bottom: 0;
   }
 
   .blog-article__callout--important {
@@ -232,22 +235,13 @@
   }
 
   .blog-article__faq {
-    display: grid;
-    gap: var(--space-4);
     margin: var(--space-4) 0 0;
   }
 
-  .blog-article__faq div {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .blog-article__faq dt {
-    font-weight: var(--type-label-weight);
-  }
-
-  .blog-article__faq dd {
-    color: var(--text-secondary);
+  @media (min-width: 64rem) {
+    .blog-article__faq {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .blog-article__disclaimer {

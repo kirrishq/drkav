@@ -1,5 +1,5 @@
 import type { BlogArticle, BlogArticleSummary } from "@drkav/content-contracts";
-import { FeatureLinkCard, RecordCard, SectionNavigation } from "@drkav/ui";
+import { Accordion, FeatureLinkCard, RecordCard, SectionNavigation } from "@drkav/ui";
 
 import { BlogArticleCard } from "@/components/blog/blog-index";
 import { getHeadingAnchorId, BlocksRenderer } from "@/components/operation-content/blocks-renderer";
@@ -168,7 +168,7 @@ export function BlogArticleContent({
           <div className="blog-article__sections">
             {article.contentSections.map((section) => {
               if (section.type === "faq") {
-                return <section className="blog-article__section" key={section.sectionKey}>{section.heading ? <h2 className="content-card__heading content-card__heading--h2" id={getSectionHeadingId(section.sectionKey, section.heading)}>{section.heading}</h2> : null}<dl className="blog-article__faq">{section.items.map((item) => <div key={item.question}><dt>{item.question}</dt><dd>{item.answer}</dd></div>)}</dl></section>;
+                return <section className="blog-article__section" key={section.sectionKey}>{section.heading ? <h2 className="content-card__heading content-card__heading--h2" id={getSectionHeadingId(section.sectionKey, section.heading)}>{section.heading}</h2> : null}<Accordion className="blog-article__faq" items={section.items} /></section>;
               }
 
               const sectionClassName = section.type === "callout"
