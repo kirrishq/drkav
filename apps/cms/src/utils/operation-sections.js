@@ -41,6 +41,32 @@ function normalizeSteps(steps) {
   });
 }
 
+const CHECKMARK_PATTERN = /[✓✔☑☒✅☐]/gu;
+
+function normalizeCheckmarkLists(body) {
+  if (!Array.isArray(body)) return body;
+
+  return body.flatMap(block => {
+    if (block?.type !== 'paragraph' || !Array.isArray(block.children)) return [block];
+    const text = block.children
+      .filter(child => child?.type === 'text')
+      .map(child => child.text || '')
+      .join('');
+    if (!CHECKMARK_PATTERN.test(text)) {
+      CHECKMARK_PATTERN.lastIndex = 0;
+      return [block];
+    }
+
+    const items = text
+      .split(CHECKMARK_PATTERN)
+      .map(item => item.trim())
+      .filter(Boolean)
+      .map(item => ({ type: 'list-item', children: [{ type: 'text', text: item }] }));
+    CHECKMARK_PATTERN.lastIndex = 0;
+    return items.length ? [{ type: 'list', format: 'unordered', children: items }] : [block];
+  });
+}
+
 const dreamBodyStepDescriptions = {
   Консультация: 'На первичной консультации пластический хирург проводит беседу с пациентом и изучает его медицинскую историю, а также выясняет его пожелания и ожидания от операции. Составляется и направляется пациенту консультационный лист, который включает план операции, рекомендации и стоимость. Стоимость операции, указанная в Консультационном листе, фиксируется и остается неизменной в течение 3 месяцев с даты консультации.',
   Обследование: 'После консультации пациент выбирает и бронирует дату операции. Бронирование даты происходит без предоплаты. Назначаются необходимые обследования, такие как анализы крови и мочи, УЗИ и КТ-сканирование, чтобы убедиться в его готовности к операции. Личный ассистент ведет пациента и помогает на всех этапах Вы можете пройти предоперационное обследование в любой клинике или лаборатории, где вам удобно. За 5 дней до операции необходимо выслать личному ассистенту полный комплект результатов анализов и исследований для оценки доктором.',
@@ -73,6 +99,7 @@ function normalizeOperationSections(sections) {
       delete section.outro;
     }
     if (section.__component === 'operation.steps-section') section.steps = normalizeSteps(section.steps || []);
+    if (section.__component === 'operation.rich-text-section') section.body = normalizeCheckmarkLists(section.body || []);
     return section;
   });
 }
@@ -83,5 +110,6 @@ module.exports = {
   normalizeOperationSections,
   removeApprovedDuplicates,
   normalizeSteps,
+  normalizeCheckmarkLists,
   updateDreamBodySteps,
 };

@@ -56,6 +56,26 @@ test('removes redundant step numbers and sortOrder while preserving descriptions
   assert.deepEqual(normalizeSteps(result), result);
 });
 
+test('converts checkmark paragraphs into unordered rich-text lists without changing copy', () => {
+  const { normalizeCheckmarkLists } = require('../src/utils/operation-sections');
+  const result = normalizeCheckmarkLists([
+    { type: 'paragraph', children: [{ type: 'text', text: '✓ Первый пункт ✓ Второй пункт' }] },
+    { type: 'paragraph', children: [{ type: 'text', text: 'Обычный абзац' }] },
+  ]);
+  assert.deepEqual(result, [
+    {
+      type: 'list',
+      format: 'unordered',
+      children: [
+        { type: 'list-item', children: [{ type: 'text', text: 'Первый пункт' }] },
+        { type: 'list-item', children: [{ type: 'text', text: 'Второй пункт' }] },
+      ],
+    },
+    { type: 'paragraph', children: [{ type: 'text', text: 'Обычный абзац' }] },
+  ]);
+  assert.deepEqual(normalizeCheckmarkLists(result), result);
+});
+
 test('updates only the first four dream-body steps and preserves the result step', () => {
   const { updateDreamBodySteps, dreamBodyStepDescriptions } = require('../src/utils/operation-sections');
   const source = [{
