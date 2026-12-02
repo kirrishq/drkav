@@ -55,7 +55,7 @@ function getHomeBenefits(labels?: readonly { title: string }[]) {
 const homeVideoHighlights = [
   {
     contentPosition: "before",
-    dialogVideoSrc: "/videos/doctor-award.mp4",
+    dialogVideoSrc: "/videos/homepage/video-1.mp4",
     description: "MOMMY MAKEOVER по версии Всероссийской премии «ХРУСТАЛЬНЫЙ ЛОТОС»",
     posterAlt: "Церемония премии «Хрустальный лотос»",
     posterSrc: "/videos/doctor-award-poster.jpg",
@@ -65,7 +65,7 @@ const homeVideoHighlights = [
   },
   {
     contentPosition: "after",
-    dialogVideoSrc: "/videos/milanov-congress.mp4",
+    dialogVideoSrc: "/videos/homepage/video-2.mp4",
     description: "Пластическая хирургия, эстетическая медицина и косметология",
     posterAlt: "Доктор Коробов выступает на Национальном конгрессе имени Миланова",
     posterSrc: "/videos/milanov-congress-poster.jpg",
