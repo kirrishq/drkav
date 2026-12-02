@@ -54,7 +54,7 @@ async function run() {
     });
 
     const sobchak = await strapi.documents(MEDIA_PROJECT_UID).findFirst({
-      filters: { title: { $containsi: 'Собчак' } },
+      filters: { description: { $containsi: 'Собчак' } },
       status: 'published',
       populate: '*',
     });
