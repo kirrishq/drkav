@@ -32,7 +32,8 @@
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry",
     "migrate:operation-sections": "node scripts/migrate-operation-sections.js",
-    "migrate:operation-dream-steps": "node scripts/migrate-operation-dream-steps.js"
+    "migrate:operation-dream-steps": "node scripts/migrate-operation-dream-steps.js",
+    "migrate:anesthesia-prices": "node scripts/migrate-anesthesia-prices.js"
   },
   "dependencies": {
     "@strapi/database": "5.55.1",
