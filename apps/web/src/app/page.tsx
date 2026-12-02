@@ -55,23 +55,23 @@ function getHomeBenefits(labels?: readonly { title: string }[]) {
 const homeVideoHighlights = [
   {
     contentPosition: "before",
-    dialogVideoSrc: "/media/39799ed5839c-drkav-media/video-1.mp4",
+    dialogVideoSrc: "/videos/doctor-award.mp4",
     description: "MOMMY MAKEOVER по версии Всероссийской премии «ХРУСТАЛЬНЫЙ ЛОТОС»",
     posterAlt: "Церемония премии «Хрустальный лотос»",
     posterSrc: "/videos/doctor-award-poster.jpg",
     title: "Лучший хирург",
-    videoSrc: "/media/39799ed5839c-drkav-media/doctor-award.mp4",
-    webmSrc: "/media/39799ed5839c-drkav-media/doctor-award.webm",
+    videoSrc: "/videos/doctor-award.mp4",
+    webmSrc: "/videos/doctor-award.webm",
   },
   {
     contentPosition: "after",
-    dialogVideoSrc: "/media/39799ed5839c-drkav-media/video-2.mp4",
+    dialogVideoSrc: "/videos/milanov-congress.mp4",
     description: "Пластическая хирургия, эстетическая медицина и косметология",
     posterAlt: "Доктор Коробов выступает на Национальном конгрессе имени Миланова",
     posterSrc: "/videos/milanov-congress-poster.jpg",
     title: "XI Национальный конгресс имени Миланова",
-    videoSrc: "/media/39799ed5839c-drkav-media/milanov-congress.mp4",
-    webmSrc: "/media/39799ed5839c-drkav-media/milanov-congress.webm",
+    videoSrc: "/videos/milanov-congress.mp4",
+    webmSrc: "/videos/milanov-congress.webm",
   },
 ] as const;
 
