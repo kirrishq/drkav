@@ -238,12 +238,6 @@
     margin: var(--space-4) 0 0;
   }
 
-  @media (min-width: 64rem) {
-    .blog-article__faq {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   .blog-article__disclaimer {
     color: var(--text-secondary);
   }
