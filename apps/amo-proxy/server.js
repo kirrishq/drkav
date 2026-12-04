@@ -6,6 +6,8 @@ const port = Number(process.env.PORT || 8080);
 const maxBodyBytes = 16 * 1024;
 const requestTimeoutMs = 8_000;
 const authFile = process.env.AMO_AUTH_FILE || "/run/secrets/amo_auth";
+// One proxy process owns this token file. All refresh callers share this promise.
+let authRefreshPromise;
 
 function text(value, maxLength = 2_000) {
   if (typeof value !== "string") return "";
@@ -68,7 +70,7 @@ function authIsExpired(auth) {
 }
 
 async function refreshAuth(auth) {
-  const body = new URLSearchParams({
+  const body = JSON.stringify({
     client_id: auth.client_id,
     client_secret: auth.client_secret,
     grant_type: "refresh_token",
@@ -78,14 +80,21 @@ async function refreshAuth(auth) {
 
   const response = await fetch(`https://${auth.subdomain}.amocrm.ru/oauth2/access_token`, {
     body,
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { "Content-Type": "application/json" },
     method: "POST",
     signal: AbortSignal.timeout(requestTimeoutMs),
   });
 
-  if (!response.ok) throw new Error(`amoCRM OAuth refresh failed with ${response.status}.`);
+  if (!response.ok) {
+    // Do not log provider response bodies: they may contain credentials.
+    throw new Error(`amoCRM OAuth refresh failed with ${response.status}; check integration authorization.`);
+  }
 
   const result = await response.json();
+  if (!result.access_token || !result.refresh_token ||
+      !Number.isFinite(Number(result.expires_in)) || Number(result.expires_in) <= 0) {
+    throw new Error("amoCRM OAuth returned incomplete tokens; auth file was not changed.");
+  }
   const nextAuth = {
     ...auth,
     access_token: result.access_token,
@@ -99,13 +108,28 @@ async function refreshAuth(auth) {
   return nextAuth;
 }
 
-async function getAuth() {
-  let auth = await readAuth();
-  if (authIsExpired(auth)) auth = await refreshAuth(auth);
-  return auth;
+async function getAuth(rejectedAccessToken) {
+  if (authRefreshPromise) return authRefreshPromise;
+  const auth = await readAuth();
+  if (authRefreshPromise) return authRefreshPromise;
+  if (!authIsExpired(auth) &&
+      (rejectedAccessToken === undefined || auth.access_token !== rejectedAccessToken)) return auth;
+
+  authRefreshPromise = (async () => {
+    // Re-read after acquiring the refresh slot; another caller may have saved tokens.
+    const latest = await readAuth();
+    if (!authIsExpired(latest) &&
+        (rejectedAccessToken === undefined || latest.access_token !== rejectedAccessToken)) return latest;
+    return refreshAuth(latest);
+  })();
+  try {
+    return await authRefreshPromise;
+  } finally {
+    authRefreshPromise = undefined;
+  }
 }
 
-async function amoRequest(auth, path, options = {}) {
+async function amoRequest(auth, path, options = {}, retried = false) {
   const response = await fetch(`https://${auth.subdomain}.amocrm.ru/api/v4${path}`, {
     ...options,
     headers: {
@@ -115,6 +139,12 @@ async function amoRequest(auth, path, options = {}) {
     },
     signal: AbortSignal.timeout(requestTimeoutMs),
   });
+
+  if (response.status === 401 && !retried) {
+    await response.arrayBuffer();
+    const updatedAuth = await getAuth(auth.access_token);
+    return amoRequest(updatedAuth, path, options, true);
+  }
 
   const body = await response.text();
   let parsed;
