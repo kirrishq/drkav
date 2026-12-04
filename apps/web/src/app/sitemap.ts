@@ -32,6 +32,7 @@ function getStaticEntries(): MetadataRoute.Sitemap {
           isLocalPath(item.route) &&
           !item.route.includes("[") &&
           !item.route.startsWith("/design-system/") &&
+          !item.route.startsWith("/akcii/") &&
           !excludedStaticRoutes.has(item.route) &&
           !item.seo?.noIndex,
       )
@@ -47,16 +48,20 @@ async function getCmsEntries(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const repository = createContentRepository();
-    const [blog, conditions, portfolio, operations, ultrakorOperations, mediaPublications] = await Promise.all([
+    const [blog, conditions, portfolio, operations, ultrakorOperations, mediaPublications, promotions] = await Promise.all([
       repository.getBlogIndex(),
       repository.getConditionIndex(),
       repository.getPortfolioIndex(),
       repository.getOperationPaths(),
       repository.getUltrakorOperationCatalog(),
       repository.getMediaPublicationIndex(),
+      repository.getPromotions(),
     ]);
 
     return [
+      ...promotions
+        .filter((promotion) => /^\/akcii\/[^/?#]+$/.test(promotion.href))
+        .map((promotion) => ({ canonicalPath: promotion.href })),
       ...operations.map((canonicalPath) => ({ canonicalPath })),
       ...ultrakorOperations.map((operation) => ({ canonicalPath: operation.canonicalPath })),
       ...blog.articles,
