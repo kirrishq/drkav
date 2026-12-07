@@ -11,6 +11,7 @@ import type {
 import { createContentRepository } from "./content-repository";
 import { logCmsError } from "./cms-logging";
 import { ultrakorZones } from "./ultrakor-zones";
+import { fallbackPriceCatalog } from "./price-catalog-fallback";
 
 function paragraph(text: string): RichTextBlock {
   return {
@@ -83,14 +84,21 @@ function getFallbackOperation(
       canonicalPath,
       noIndex: false,
     },
-    prices: [{
-      key: `${zone.slug}-price`,
-      name: zone.title,
-      type: "from",
-      amount: zone.amount,
-      currency: "RUB",
-      note: "Ориентир стоимости. Окончательная сумма определяется после консультации.",
-    }],
+    prices: [...(["spina", "yagodicy"].includes(zone.slug) ? [{
+      key: `ultrakor-${zone.slug}`, name: `Коррекция зоны «${zone.title}»`, type: "fixed" as const,
+      amount: 80000, currency: "RUB" as const,
+    }] : []), ...(fallbackPriceCatalog.sections.find(section => section.key === "men")?.entries ?? [])
+      .filter(entry => ({
+        grud: ["Прорисовка грудных мышц", "Липофилинг внутримышечный, экспертный уровень, 1 зона"],
+        zhivot: ["Прорисовка пресса"],
+        "ruki-i-plechi": ["Атлетизация плеч и рук", "Липофилинг внутримышечный, экспертный уровень, 1 зона"],
+        spina: ["Липофилинг внутримышечный, экспертный уровень, 1 зона"],
+        yagodicy: ["Липофилинг внутримышечный, экспертный уровень, 1 зона"],
+      }[zone.slug]).includes(entry.name))
+      .map(entry => ({
+        key: entry.name, name: entry.name, type: "fixed" as const,
+        amount: Number(entry.price?.replace(/[^0-9]/g, "")), currency: "RUB" as const,
+      }))],
     contentSections: getFallbackSections(zone),
   };
 }

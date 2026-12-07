@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https:${developmentCmsImageSources}`,
   "font-src 'self' data:",
-  "media-src 'self' blob: https:",
+  `media-src 'self' blob: https:${developmentCmsImageSources}`,
   "connect-src 'self' https://mc.yandex.ru wss://mc.yandex.ru https://smartcaptcha.cloud.yandex.ru",
   "frame-src 'self' https://yandex.ru https://*.yandex.ru",
   "worker-src 'self' blob:",

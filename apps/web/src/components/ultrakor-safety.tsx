@@ -1,5 +1,6 @@
 "use client";
 
+import { UltrakorQuestionTrigger } from "@/components/ultrakor-question-dialog";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
@@ -121,7 +122,7 @@ export function UltrakorSafety() {
           <h3 className="ultrakor__heading">Безопасность — это не опция.<br />Это фундамент УЛЬТРАКОР</h3>
           <div className="ultrakor-safety__actions">
             <a className="ultrakor__button ultrakor__button--solid" href="/konsultaciya">Записаться на консультацию</a>
-            <a className="ultrakor__button ultrakor__button--solid" href="#contact">Задать вопрос</a>
+            <UltrakorQuestionTrigger className="ultrakor__button ultrakor__button--solid">Задать вопрос</UltrakorQuestionTrigger>
           </div>
         </div>
       </div>

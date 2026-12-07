@@ -66,6 +66,7 @@ function RevealObserver({ children }: { children: ReactNode }) {
 
     function registerRevealableElements() {
       document.querySelectorAll<HTMLElement>(revealSelector).forEach((element) => {
+        if (element.closest(".ultrakor")) return;
         if (!revealableElements.has(element)) {
           revealableElements.add(element);
           element.style.setProperty(

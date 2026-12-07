@@ -1,6 +1,7 @@
 // Strapi 5.51's ESM entry uses a Node-incompatible lodash/fp directory import.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { compileStrapi, createStrapi } = require("@strapi/strapi");
+const { ensureUltrakorCardImage } = require("../src/utils/ultrakor-card-assets");
 
 const SITE_SETTING_UID = "api::site-setting.site-setting";
 const STATIC_PAGE_UID = "api::static-page.static-page";
@@ -181,11 +182,12 @@ async function run() {
     }
 
     for (const operation of ultrakorOperations) {
+      const heroImage = await ensureUltrakorCardImage(strapi, operation.zoneSlug);
       await upsertCollection(
         strapi,
         ULTRAKOR_OPERATION_UID,
         "canonicalPath",
-        operation,
+        { ...operation, heroImage },
       );
     }
 

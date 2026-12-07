@@ -37,7 +37,12 @@
       "type": "string",
       "required": true,
       "unique": true,
-      "maxLength": 80
+      "maxLength": 80,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "canonicalPath": {
       "type": "string",
@@ -52,7 +57,12 @@
     "sortOrder": {
       "type": "integer",
       "required": true,
-      "default": 0
+      "default": 0,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "heading": {
       "type": "string",
@@ -66,7 +76,12 @@
     },
     "heroDescription": {
       "type": "text",
-      "required": true
+      "required": false,
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        }
+      }
     },
     "heroImage": {
       "type": "media",

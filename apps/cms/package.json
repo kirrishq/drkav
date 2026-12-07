@@ -16,6 +16,7 @@
     "seed:speaking-videos": "node scripts/seed-speaking-videos.js",
     "seed:operation-gift": "node scripts/seed-operation-gift-promotion.js",
     "seed:ultrakor-cases": "node scripts/seed-ultrakor-cases.js",
+    "sync:ultrakor-card-images": "node scripts/sync-ultrakor-card-images.js",
     "seed:archive-video-cases": "node scripts/seed-archive-video-cases.js",
     "seed:ultrakor": "node scripts/seed-ultrakor.js",
     "seed:blog": "node scripts/seed-blog.js",
@@ -36,7 +37,9 @@
     "migrate:operation-dream-steps": "node scripts/migrate-operation-dream-steps.js",
     "migrate:anesthesia-prices": "node scripts/migrate-anesthesia-prices.js",
     "migrate:offer-typo": "node scripts/migrate-offer-typo.js",
-    "migrate:contact-links": "node scripts/migrate-contact-links.js"
+    "migrate:contact-links": "node scripts/migrate-contact-links.js",
+    "migrate:ultrakor-sections": "node scripts/migrate-ultrakor-sections.js",
+    "sync:ultrakor-prices": "node scripts/sync-ultrakor-current-prices.js"
   },
   "dependencies": {
     "@strapi/database": "5.55.1",

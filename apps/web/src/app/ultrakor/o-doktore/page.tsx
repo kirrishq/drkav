@@ -1,3 +1,4 @@
+import { ConsultationTrigger } from "@drkav/ui";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export default async function UltrakorAboutDoctorPage() {
               <p><strong>Пластический хирург, кандидат медицинских наук, разработчик методики Ультракор.</strong></p>
               <p>В Ультракоре доктор Коробов занимается мужской липоскульптурой. На консультации он помогает определить, какие пропорции и степень рельефа можно получить с учётом вашей анатомии.</p>
               <p><strong>Более 16 лет практики в пластической хирургии.</strong> Доктор лично проводит операции по методике Ультракор.</p>
-              <a className="ultrakor__button ultrakor__button--solid" href="#contact">Записаться на консультацию</a>
+              <ConsultationTrigger className="ultrakor__button ultrakor__button--solid">Записаться на консультацию</ConsultationTrigger>
               <div className="ultrakor-about__profile-links">
                 <Link className="ultrakor-doctor__more" href="/obo-mne">Полная биография</Link>
                 <Link className="ultrakor-doctor__more" href="/obo-mne/diplomy-i-licenzii">Дипломы и лицензии</Link>

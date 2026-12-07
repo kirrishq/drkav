@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { OperationHero } from "@drkav/ui";
+import { ConsultationTrigger, OperationHero } from "@drkav/ui";
 
 import { OperationContentRenderer } from "@/components/operation-content/operation-content-renderer";
 import { UltrakorConsultation } from "@/components/ultrakor-consultation";
@@ -30,9 +30,9 @@ export async function UltrakorZoneContent({ params, inOverlay = false }: { param
   return (
     <Container className={zonePhoto ? "ultrakor-zone ultrakor-zone--photo" : "ultrakor-zone"}>
       <OperationHero
-        backgroundSrc={zonePhoto ?? operation.heroImage?.url ?? "/images/ultrakor/hero-model.png"}
+        backgroundSrc={operation.heroImage?.url ?? zonePhoto ?? "/images/ultrakor/hero-model.png"}
         breadcrumbs={[{ href: "/ultrakor", label: "Ультракор" }, { label: operation.breadcrumbLabel ?? operation.heading }]}
-        title={context?.title ?? operation.heading}
+        title={operation.heading}
         description={operation.heroDescription}
         ctaHref={consultationHref}
         ctaLabel="Записаться на консультацию"
@@ -50,7 +50,7 @@ export async function UltrakorZoneContent({ params, inOverlay = false }: { param
           )}
 
           <div className="ultrakor-zone__consultation">
-            <a className="ultrakor__button ultrakor__button--solid" href={consultationHref}>Обсудить план с доктором</a>
+            <ConsultationTrigger className="ultrakor__button ultrakor__button--solid">Обсудить план с доктором</ConsultationTrigger>
           </div>
 
           <nav className="ultrakor-zone__zones" aria-label="Другие зоны Ультракора">

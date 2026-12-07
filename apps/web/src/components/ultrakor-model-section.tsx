@@ -129,7 +129,6 @@ const mobilePoses: readonly Pose[] = [
 
 const MODEL_TRANSITION_SECONDS = 1.6;
 const TEXT_TRANSITION_MS = 1300;
-const GESTURE_LOCK_MS = 1750;
 
 function interpolate(from: number, to: number, amount: number) {
   return from + (to - from) * amount;
@@ -294,7 +293,7 @@ const consultationSteps = [
 
 function StageCopy({ index, leaving = false, priceLabels = {} }: { index: number; leaving?: boolean; priceLabels?: Readonly<Record<string, string>> }) {
   const stage = stages[index];
-  const price = index >= 1 && index <= ultrakorZones.length ? priceLabels[ultrakorZones[index - 1].slug] ?? stage.price : stage.price;
+  const price = index >= 1 && index <= ultrakorZones.length ? priceLabels[ultrakorZones[index - 1].slug] ?? "" : stage.price;
   return (
     <div
       aria-hidden={leaving || undefined}
@@ -341,10 +340,6 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
   const scrollTarget = useRef(preservedStage);
   const scrollCurrent = useRef(preservedStage);
   const wakeScene = useRef<(() => void) | null>(null);
-  const gestureDelta = useRef(0);
-  const gestureLocked = useRef(false);
-  const touchStart = useRef<number | null>(null);
-  const gestureTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [stageIndex, setStageIndex] = useState(preservedStage);
   const [leavingStageIndex, setLeavingStageIndex] = useState<number | null>(null);
@@ -407,15 +402,6 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
       const bounds = section.getBoundingClientRect();
       const distance = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.min(stages.length - 1, Math.max(0, -bounds.top / distance * (stages.length - 1)));
-      if (mobile && gestureLocked.current) {
-        const stageDistance = (section.offsetHeight - window.innerHeight) / (stages.length - 1);
-        const targetScroll = window.scrollY + bounds.top + stageRef.current * stageDistance;
-        if (Math.abs(window.scrollY - targetScroll) > 1) {
-          window.scrollTo({ top: targetScroll, behavior: "auto" });
-        }
-        return;
-      }
-      if (mobile) return;
       if (!mobile && scrollTarget.current !== progress) {
         scrollTarget.current = progress;
         wakeScene.current?.();
@@ -436,75 +422,6 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
     };
   }, [activateStage, mobile, viewportReady]);
 
-  useEffect(() => {
-    if (!mobile || !viewportReady) return;
-    const isSectionActive = () => {
-      if (document.querySelector("dialog[open]")) return false;
-      if (!sectionRef.current) return;
-      const bounds = sectionRef.current.getBoundingClientRect();
-      return bounds.top <= 2 && bounds.bottom >= window.innerHeight - 2;
-    };
-    const lockGesture = () => {
-      gestureLocked.current = true;
-      if (gestureTimeout.current) clearTimeout(gestureTimeout.current);
-      gestureTimeout.current = setTimeout(() => {
-        gestureLocked.current = false;
-        gestureDelta.current = 0;
-      }, reducedMotion ? 180 : GESTURE_LOCK_MS);
-    };
-    const moveStage = (direction: -1 | 1) => {
-      const nextStage = stageRef.current + direction;
-      if (nextStage < 0 || nextStage >= stages.length) return false;
-      lockGesture();
-      activateStage(nextStage);
-      return true;
-    };
-    const handleWheel = (event: WheelEvent) => {
-      if (!isSectionActive() || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-      const leavingSection = (stageRef.current === 0 && event.deltaY < 0) || (stageRef.current === stages.length - 1 && event.deltaY > 0);
-      if (leavingSection) return;
-      event.preventDefault();
-      if (gestureLocked.current) return;
-      gestureDelta.current += event.deltaY;
-      if (Math.abs(gestureDelta.current) < 42) return;
-      moveStage(gestureDelta.current > 0 ? 1 : -1);
-      gestureDelta.current = 0;
-    };
-    const handleTouchStart = (event: TouchEvent) => {
-      if (!isSectionActive()) return;
-      touchStart.current = event.touches[0]?.clientY ?? null;
-    };
-    const handleTouchMove = (event: TouchEvent) => {
-      if (touchStart.current === null || !isSectionActive()) return;
-      const currentY = event.touches[0]?.clientY;
-      if (currentY === undefined) return;
-      const delta = touchStart.current - currentY;
-      const leavingSection = (stageRef.current === 0 && delta < 0) || (stageRef.current === stages.length - 1 && delta > 0);
-      if (!leavingSection) event.preventDefault();
-    };
-    const handleTouchEnd = (event: TouchEvent) => {
-      if (touchStart.current === null || !isSectionActive()) return;
-      const endY = event.changedTouches[0]?.clientY ?? touchStart.current;
-      const delta = touchStart.current - endY;
-      touchStart.current = null;
-      if (gestureLocked.current || Math.abs(delta) < 42) return;
-      moveStage(delta > 0 ? 1 : -1);
-    };
-    window.addEventListener("wheel", handleWheel, { passive: false });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: false });
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
-      if (gestureTimeout.current) clearTimeout(gestureTimeout.current);
-      gestureLocked.current = false;
-      gestureDelta.current = 0;
-      touchStart.current = null;
-    };
-  }, [activateStage, reducedMotion, mobile, viewportReady]);
 
   const hotspot = stages[stageIndex].hotspot;
 
@@ -520,13 +437,6 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
         <StageCopy index={stageIndex} priceLabels={priceLabels} />
         {leavingMarker && leavingStageIndex !== null ? <svg viewBox="0 0 100 100" className="ultrakor-model-section__hotspot is-leaving" style={leavingMarker} aria-hidden="true"><circle className="ultrakor-model-section__hotspot-ring" cx="50" cy="50" r="47" pathLength="1" /></svg> : null}
         {stageIndex < stages.length - 1 ? <button className="ultrakor-model-section__progress ultrakor-model-section__skip" type="button" onClick={() => {
-          if (mobile) {
-            gestureLocked.current = true;
-            if (gestureTimeout.current) clearTimeout(gestureTimeout.current);
-            activateStage(stages.length - 1);
-            gestureTimeout.current = setTimeout(() => { gestureLocked.current = false; gestureDelta.current = 0; }, GESTURE_LOCK_MS);
-            return;
-          }
           const section = sectionRef.current;
           if (!section) return;
           window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + section.offsetHeight - window.innerHeight, behavior: reducedMotion ? "auto" : "smooth" });

@@ -1,4 +1,6 @@
+import { ConsultationTrigger } from "@drkav/ui";
 import Image from "next/image";
+import { UltrakorSectionNavigation } from "@/components/ultrakor-section-navigation";
 import { UltrakorResults } from "@/components/ultrakor-results";
 import { UltrakorModelSection } from "@/components/ultrakor-model-section";
 import { UltrakorIndications } from "@/components/ultrakor-indications";
@@ -10,40 +12,56 @@ import { UltrakorConsultation } from "@/components/ultrakor-consultation";
 import { UltrakorKnowledge } from "@/components/ultrakor-knowledge";
 import { UltrakorQuestions } from "@/components/ultrakor-questions";
 import { createContentRepository } from "@/content/content-repository";
-import { getUltrakorOperationByZone } from "@/content/ultrakor-operations";
+import { getUltrakorOperationByZone, getUltrakorOperationCatalog } from "@/content/ultrakor-operations";
 import { ultrakorZones } from "@/content/ultrakor-zones";
-import { formatPriceItem } from "@drkav/content-contracts";
-import { getPriceCatalogContent } from "@/content/price-catalog";
+import { getUltrakorMinimumPriceLabel } from "@/content/ultrakor-pricing";
 
 export default async function UltrakorPage() {
   const repository = createContentRepository();
-  const [ultrakorCases, catalog, operations] = await Promise.all([
-    repository.getUltrakorCases(), getPriceCatalogContent(),
-    Promise.all(ultrakorZones.map(zone => getUltrakorOperationByZone(zone.slug))),
+  const [ultrakorCases, operationCatalog] = await Promise.all([
+    repository.getUltrakorCases(),
+    getUltrakorOperationCatalog(),
   ]);
+  const operations = await Promise.all(
+    operationCatalog.map(operation => getUltrakorOperationByZone(operation.zoneSlug)),
+  );
   const priceLabels: Record<string, string> = {};
-  for (const [index, operation] of operations.entries()) {
-    const zone = ultrakorZones[index];
-    const price = operation?.prices.find(item => item.key === `ultrakor-${zone.slug}`) ?? operation?.prices[0];
-    if (price) priceLabels[zone.slug] = formatPriceItem(price);
-  }
-  const athleticNames = new Set(["Липофилинг внутримышечный, экспертный уровень, 1 зона", "Прорисовка пресса", "Прорисовка грудных мышц", "Атлетизация плеч и рук"]);
-  const athleticPrices = catalog?.sections.find(section => section.key === "men")?.entries.filter(entry => athleticNames.has(entry.name)) ?? [];
+  const pricingCards = operationCatalog.flatMap((catalogOperation, index) => {
+    const operation = operations[index];
+    const zone = ultrakorZones.find(item => item.slug === catalogOperation.zoneSlug);
+    const priceLabel = operation
+      ? getUltrakorMinimumPriceLabel(operation.prices)
+      : getUltrakorMinimumPriceLabel([]);
+    const imageSrc = operation?.heroImage?.url ?? zone?.imageSrc;
 
+    if (!priceLabel || !imageSrc) return [];
+    priceLabels[catalogOperation.zoneSlug] = priceLabel;
+
+    return [{
+      slug: operation?.zoneSlug ?? catalogOperation.zoneSlug,
+      title: operation?.breadcrumbLabel ?? operation?.heading ?? catalogOperation.heading,
+      price: priceLabel,
+      imageSrc,
+      imageAlt: operation?.heroImage?.alternativeText ?? operation?.breadcrumbLabel ?? operation?.heading ?? catalogOperation.heading,
+      href: operation?.canonicalPath ?? catalogOperation.canonicalPath,
+    }];
+  });
   return (
     <main>
       <section className="ultrakor__hero" aria-labelledby="ultrakor-title">
         <div className="ultrakor__hero-copy">
-          <p className="ultrakor__hero-eyebrow">Мужская липоскульптура<br />от хирурга Коробова А.В.</p>
+          <p className="ultrakor__hero-eyebrow">Мужская липоскульптура<br /> от хирурга Коробова А.В.</p>
           <h1 className="ultrakor__display" id="ultrakor-title"><span className="ultrakor__word-ultra">Ультра</span><span className="ultrakor__word-kor">кор</span></h1>
           <div className="ultrakor__hero-description">
             <p className="ultrakor__hero-lead">Собранное и атлетичное тело<br />{" "}<span className="ultrakor__accent">с естественным эффектом</span></p>
             <p>Индивидуальная методика для мужчин,<br />{" "}которым <span className="ultrakor__accent">важно скорректировать</span><br />{" "}пропорции тела, <span className="ultrakor__accent">подчеркнуть рельеф</span><br />{" "}и получить <span className="ultrakor__accent">прогнозируемый результат</span><br />{" "}с медицинским сопровождением.</p>
-            <a className="ultrakor__button ultrakor__button--solid" href="#contact">Записаться на консультацию</a>
+            <ConsultationTrigger className="ultrakor__button ultrakor__button--solid">Записаться на консультацию</ConsultationTrigger>
           </div>
         </div>
         <div className="ultrakor__hero-model"><Image alt="Модель с атлетичным мужским телосложением" fill priority sizes="(max-width: 700px) 80vw, 30vw" src="/images/ultrakor/hero-model.png" /></div>
       </section>
+
+      <UltrakorSectionNavigation />
 
       <UltrakorResults cases={ultrakorCases} />
       <UltrakorModelSection priceLabels={priceLabels} />
@@ -52,7 +70,7 @@ export default async function UltrakorPage() {
       <UltrakorPortfolio cases={ultrakorCases} />
       <UltrakorDoctor />
       <UltrakorSafety />
-      <UltrakorPricing priceLabels={priceLabels} athleticPrices={athleticPrices} />
+      <UltrakorPricing cards={pricingCards} />
       <UltrakorConsultation />
       <UltrakorKnowledge />
       <UltrakorQuestions />

@@ -6,15 +6,9 @@ const athleticKeys = {
   grud: ['men-chest', 'men-intramuscular-lipofilling'],
   zhivot: ['men-abs'],
   'ruki-i-plechi': ['men-shoulders', 'men-intramuscular-lipofilling'],
-  spina: ['men-intramuscular-lipofilling'],
-  yagodicy: ['men-intramuscular-lipofilling'],
+  spina: ['ultrakor-spina', 'men-intramuscular-lipofilling'],
+  yagodicy: ['ultrakor-yagodicy', 'men-intramuscular-lipofilling'],
 };
-
-function comparable(value) {
-  if (Array.isArray(value)) return value.map(comparable);
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).filter(([key]) => !['id','documentId','createdAt','updatedAt','publishedAt'].includes(key)).sort(([a],[b]) => a.localeCompare(b)).map(([key,item]) => [key,comparable(item)]));
-  return value;
-}
 
 async function syncUltrakorPrices(strapi) {
   const { priceItems } = await import('../../seed/v1/price-catalog.mjs');
@@ -22,23 +16,29 @@ async function syncUltrakorPrices(strapi) {
   const operations = await strapi.documents(OPERATION_UID).findMany({ status: 'draft', populate, limit: 100 });
   for (const operation of operations) {
     if (!athleticKeys[operation.zoneSlug]) continue;
-    const key = `ultrakor-${operation.zoneSlug}`;
-    const keys = [key, ...athleticKeys[operation.zoneSlug]];
+    const keys = athleticKeys[operation.zoneSlug];
     const ids = [];
     for (const priceKey of keys) {
       let item = await strapi.documents(PRICE_UID).findFirst({ filters: { key: priceKey }, status: 'published' })
         || await strapi.documents(PRICE_UID).findFirst({ filters: { key: priceKey }, status: 'draft' });
       if (!item) {
-        const source = priceKey === key ? {
-          key, internalName: operation.heading, publicName: operation.priceName || operation.heading,
-          priceType: operation.priceType || 'from', amount: operation.priceAmount,
-          minAmount: operation.priceMinAmount, maxAmount: operation.priceMaxAmount,
-          priceLabel: operation.priceLabel, unitLabel: operation.priceUnitLabel,
-          note: operation.priceNote, currency: 'RUB', isActive: true,
-        } : priceItems.find(price => price.key === priceKey);
+        const source = priceKey === `ultrakor-${operation.zoneSlug}`
+          ? { key: priceKey, publicName: `Коррекция зоны «${operation.breadcrumbLabel || operation.heading}»`, priceType: 'fixed', amount: 80000, currency: 'RUB', isActive: true }
+          : priceItems.find(price => price.key === priceKey);
         if (!source) throw new Error(`Unknown Ultrakor price: ${priceKey}`);
         item = await strapi.documents(PRICE_UID).create({ data: source, status: 'draft' });
         await strapi.documents(PRICE_UID).publish({ documentId: item.documentId });
+      }
+      if (priceKey === `ultrakor-${operation.zoneSlug}`) {
+        // These two zone prices were absent from the source catalog and were explicitly set to 80,000 ₽.
+        await strapi.db.query(PRICE_UID).updateMany({
+          where: { documentId: item.documentId },
+          data: { priceType: 'fixed', amount: 80000, currency: 'RUB', priceLabel: null, isActive: true },
+        });
+        item = await strapi.documents(PRICE_UID).findFirst({
+          filters: { key: priceKey },
+          status: 'published',
+        }) || item;
       }
       if (!item.publicName) {
         const source = priceItems.find(price => price.key === priceKey);
@@ -48,14 +48,16 @@ async function syncUltrakorPrices(strapi) {
       }
       ids.push(item.documentId);
     }
-    await strapi.documents(OPERATION_UID).update({ documentId: operation.documentId, data: { prices: { set: ids } }, status: 'draft' });
-    // Keep an unpublished editorial operation unpublished.
-    const published = await strapi.documents(OPERATION_UID).findOne({ documentId: operation.documentId, status: 'published', populate });
-    const fields = ['heading','heroDescription','seo','contentSections'];
-    if (published && fields.every(field => JSON.stringify(comparable(operation[field])) === JSON.stringify(comparable(published[field])))) {
-      await strapi.documents(OPERATION_UID).publish({ documentId: operation.documentId });
-    } else if (published) {
-      strapi.log.info(`ULTRAKOR_DRAFT_PRESERVED ${operation.zoneSlug}`);
+    // Change only price relations on each version, preserving unpublished editorial changes.
+    for (const status of ['draft', 'published']) {
+      const version = await strapi.documents(OPERATION_UID).findOne({ documentId: operation.documentId, status });
+      if (!version) continue;
+      const rows = await Promise.all(ids.map(documentId => strapi.db.query(PRICE_UID).findOne({
+        where: { documentId, publishedAt: { $notNull: true } },
+      })));
+      await strapi.db.query(OPERATION_UID).update({
+        where: { id: version.id }, data: { prices: { set: rows.map(row => row.id) } },
+      });
     }
   }
 }
