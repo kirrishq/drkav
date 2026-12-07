@@ -59,6 +59,7 @@ export function UltrakorPricing({ cards }: { cards: readonly UltrakorPricingCard
           <article className="ultrakor-pricing__card" key={card.slug}>
             <Image
               alt={card.imageAlt}
+              className={`ultrakor-pricing__card-image${card.slug === "zhivot" ? " ultrakor-pricing__card-image--abdomen" : ""}`}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 701px) 50vw, 100vw"
               src={card.imageSrc}

@@ -15,9 +15,10 @@ const certificates = [
 ];
 
 const socialLinks = [
-  { href: "https://www.youtube.com/channel/UCyNisHCb9vYS6qLWlgK6lwg", label: "YouTube", icon: "youtube" },
   { href: "https://t.me/drkav_official", label: "Telegram", icon: "telegram" },
+  { href: "https://www.youtube.com/channel/UCyNisHCb9vYS6qLWlgK6lwg", label: "YouTube", icon: "youtube" },
   { href: "https://www.instagram.com/dr.kav/", label: "Instagram*", icon: "instagram" },
+  { href: "https://vk.com/publicdoctorkav", label: "ВКонтакте", icon: "vk" },
 ] as const;
 
 export function UltrakorDoctor() {

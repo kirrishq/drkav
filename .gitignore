@@ -11,6 +11,9 @@ dist/
 coverage/
 *.tsbuildinfo
 
+# Generated source images (final web assets live in public/images)
+generated_images/
+
 # Environment files
 .env
 .env.local

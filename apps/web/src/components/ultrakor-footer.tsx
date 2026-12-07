@@ -19,7 +19,7 @@ const sectionLinks = [
   { href: "#ultrakor-questions-title", label: "Отзывы" },
 ] as const;
 
-const footerSocialKinds = ["youtube", "telegram", "instagram"] as const;
+const footerSocialKinds = ["youtube", "telegram", "instagram", "vk"] as const;
 
 export function UltrakorFooter() {
   const footerRef = useRef<HTMLElement>(null);
@@ -56,11 +56,6 @@ export function UltrakorFooter() {
           ))}
         </div>
 
-        <div className="ultrakor-footer__secondary">
-          <a href="/ultrakor#certificates">Сертификаты и дипломы</a>
-          <a href="/operaczii/muzhskaya-plastika">Все направления мужской пластики на DrKAV</a>
-        </div>
-
         <div aria-hidden="true" className="ultrakor-footer__rule ultrakor-footer__rule--lower" />
 
         <div className="ultrakor-footer__legal">
@@ -81,7 +76,7 @@ export function UltrakorFooter() {
           <a href="/cookies" rel="noreferrer" target="_blank">Согласие на обработку cookies</a>
           <a href="/consent" rel="noreferrer" target="_blank">Согласие на обработку персональных данных</a>
           <a href="/consent-marketing" rel="noreferrer" target="_blank">Согласие на рекламную рассылку</a>
-          <CookieSettingsButton />
+          <CookieSettingsButton className="site-footer__legal-link site-footer__cookie-settings" />
         </nav>
 
         <div className="ultrakor-footer__seal" aria-label="Ультракор от доктора Коробова">

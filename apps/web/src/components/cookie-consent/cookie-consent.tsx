@@ -51,9 +51,13 @@ function CookieCategory({
   );
 }
 
-export function CookieSettingsButton() {
+export function CookieSettingsButton({
+  className = "text-link site-footer__legal-link site-footer__cookie-settings",
+}: {
+  className?: string;
+} = {}) {
   return (
-    <button className="text-link site-footer__legal-link site-footer__cookie-settings" onClick={openCookieSettings} type="button">
+    <button className={className} onClick={openCookieSettings} type="button">
       Настройки cookies
     </button>
   );

@@ -8,10 +8,11 @@ export type ImageGalleryDialogProps = {
   index: number | null;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  showCaption?: boolean;
 };
 
 /** Полноэкранный просмотр фото: стрелки, клавиатура и возврат фокуса. */
-export function ImageGalleryDialog({ items, index, onIndexChange, onClose }: ImageGalleryDialogProps) {
+export function ImageGalleryDialog({ items, index, onIndexChange, onClose, showCaption = true }: ImageGalleryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = index !== null;
   useEffect(() => {
@@ -36,6 +37,6 @@ export function ImageGalleryDialog({ items, index, onIndexChange, onClose }: Ima
       <button className="image-gallery-dialog__previous" type="button" aria-label="Предыдущее фото" onClick={() => move(-1)}>‹</button>
       <button className="image-gallery-dialog__next" type="button" aria-label="Следующее фото" onClick={() => move(1)}>›</button>
     </> : null}
-    <p className="image-gallery-dialog__caption" aria-live="polite">{item.label} · {index + 1} / {items.length}</p>
+    {showCaption ? <p className="image-gallery-dialog__caption" aria-live="polite">{item.label} · {index + 1} / {items.length}</p> : null}
   </dialog>;
 }

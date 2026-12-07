@@ -10,27 +10,27 @@ const webPublicRoot = process.env.ULTRAKOR_MEDIA_DIR
 const cardImages = {
   grud: {
     filepath: 'images/ultrakor/pricing/chest.jpg',
-    filename: 'ultrakor-pricing-grud.jpg',
+    filename: 'ultrakor-pricing-v3-grud.jpg',
     alternativeText: 'Атлетизация груди у мужчин',
   },
   zhivot: {
     filepath: 'images/ultrakor/pricing/abdomen.jpg',
-    filename: 'ultrakor-pricing-zhivot.jpg',
+    filename: 'ultrakor-pricing-v7-zhivot.jpg',
     alternativeText: 'Атлетизация живота у мужчин',
   },
   'ruki-i-plechi': {
     filepath: 'images/ultrakor/pricing/arms-shoulders.jpg',
-    filename: 'ultrakor-pricing-ruki-i-plechi.jpg',
+    filename: 'ultrakor-pricing-v2-ruki-i-plechi.jpg',
     alternativeText: 'Атлетизация рук и плеч у мужчин',
   },
   spina: {
     filepath: 'images/ultrakor/pricing/back.jpg',
-    filename: 'ultrakor-pricing-spina.jpg',
+    filename: 'ultrakor-pricing-v3-spina.jpg',
     alternativeText: 'Атлетизация спины у мужчин',
   },
   yagodicy: {
     filepath: 'images/ultrakor/pricing/glutes.jpg',
-    filename: 'ultrakor-pricing-yagodicy.jpg',
+    filename: 'ultrakor-pricing-v3-yagodicy.jpg',
     alternativeText: 'Коррекция ягодиц у мужчин',
   },
 };

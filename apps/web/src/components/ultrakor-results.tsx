@@ -56,7 +56,7 @@ export function UltrakorResults({ cases = fallbackUltrakorCases }: { cases?: rea
         <p className="ultrakor-results__description">Методика сочетает удаление лишних жировых отложений и точное<br className="ultrakor-results__desktop-break" /> моделирование пропорций с учётом мужской анатомии. Цель — не просто<br className="ultrakor-results__desktop-break" /> уменьшить объём, а сделать силуэт более рельефным и гармоничным.</p>
         <p className="ultrakor-results__disclaimer">Изображения и видео сгенерированы с помощью ИИ на основе реальных фотографий пациентов и не являются гарантией результата. Результат операции индивидуален.</p>
       </div>
-      <ImageGalleryDialog items={results.map(result => ({ src: result.imageSrc, alt: `${result.caseTitle}: ${result.label}`, label: `${result.caseTitle} — ${result.label}` }))} index={photoIndex} onIndexChange={setPhotoIndex} onClose={() => setPhotoIndex(null)} />
+      <ImageGalleryDialog items={results.map(result => ({ src: result.imageSrc, alt: `${result.caseTitle}: ${result.label}`, label: `${result.caseTitle} — ${result.label}` }))} index={photoIndex} onIndexChange={setPhotoIndex} onClose={() => setPhotoIndex(null)} showCaption={false} />
     </section>
   );
 }
