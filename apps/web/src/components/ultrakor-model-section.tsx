@@ -340,6 +340,8 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
   const scrollTarget = useRef(preservedStage);
   const scrollCurrent = useRef(preservedStage);
   const wakeScene = useRef<(() => void) | null>(null);
+  const mobileLock = useRef<{ until: number; top: number } | null>(null);
+  const skipRequested = useRef(false);
   const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [stageIndex, setStageIndex] = useState(preservedStage);
   const [leavingStageIndex, setLeavingStageIndex] = useState<number | null>(null);
@@ -386,7 +388,7 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
     transitionTimeout.current = setTimeout(() => setLeavingStageIndex(null), reducedMotion ? 0 : TEXT_TRANSITION_MS);
     if (scroll && sectionRef.current) {
       const sectionTop = window.scrollY + sectionRef.current.getBoundingClientRect().top;
-      const stageDistance = (sectionRef.current.offsetHeight - window.innerHeight) / (stages.length - 1);
+      const stageDistance = (sectionRef.current.offsetHeight - (sectionRef.current.firstElementChild as HTMLElement).offsetHeight) / (stages.length - 1);
       window.scrollTo({ top: sectionTop + clampedStage * stageDistance, behavior: mobile || reducedMotion ? "auto" : "smooth" });
     }
   }, [mobile, reducedMotion]);
@@ -400,13 +402,31 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
       const section = sectionRef.current;
       if (!section) return;
       const bounds = section.getBoundingClientRect();
-      const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+      document.body.toggleAttribute("data-ultrakor-model-visible", bounds.top < window.innerHeight && bounds.bottom > 0);
+      const viewportHeight = (section.firstElementChild as HTMLElement).offsetHeight;
+      const distance = Math.max(1, section.offsetHeight - viewportHeight);
+      if (mobile && !skipRequested.current && mobileLock.current && performance.now() < mobileLock.current.until) {
+        if (Math.abs(window.scrollY - mobileLock.current.top) > 1) window.scrollTo({ top: mobileLock.current.top, behavior: "instant" });
+        return;
+      }
+      if (skipRequested.current) {
+        if (bounds.bottom <= viewportHeight + 2) skipRequested.current = false;
+        activateStage(stages.length - 1, false);
+        return;
+      }
       const progress = Math.min(stages.length - 1, Math.max(0, -bounds.top / distance * (stages.length - 1)));
       if (!mobile && scrollTarget.current !== progress) {
         scrollTarget.current = progress;
         wakeScene.current?.();
       }
-      activateStage(Math.round(progress), false);
+      const requested = Math.round(progress);
+      if (mobile && requested !== stageRef.current && bounds.top <= 0 && bounds.bottom >= viewportHeight) {
+        const next = stageRef.current + Math.sign(requested - stageRef.current);
+        const top = window.scrollY + bounds.top + next * distance / (stages.length - 1);
+        mobileLock.current = { until: performance.now() + (reducedMotion ? 0 : MODEL_TRANSITION_SECONDS * 1000 + 100), top };
+        activateStage(next, false);
+        window.scrollTo({ top, behavior: "instant" });
+      } else activateStage(requested, false);
     };
     const scheduleSync = () => {
       if (!pendingFrame) pendingFrame = window.requestAnimationFrame(syncFromScroll);
@@ -419,8 +439,49 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
       window.removeEventListener("resize", scheduleSync);
       window.cancelAnimationFrame(pendingFrame);
       if (transitionTimeout.current) clearTimeout(transitionTimeout.current);
+      mobileLock.current = null;
+      document.body.removeAttribute("data-ultrakor-model-visible");
     };
-  }, [activateStage, mobile, viewportReady]);
+  }, [activateStage, mobile, viewportReady, reducedMotion]);
+
+
+  useEffect(() => {
+    if (!mobile || !viewportReady) return;
+    let touchY: number | null = null;
+    let consumed = false;
+    const blocked = () => document.body.dataset.ultrakorDetail || document.querySelector("dialog[open]");
+    const start = (event: TouchEvent) => { touchY = event.touches[0]?.clientY ?? null; consumed = false; };
+    const move = (event: TouchEvent) => {
+      const section = sectionRef.current;
+      if (!section || blocked() || touchY === null) return;
+      const bounds = section.getBoundingClientRect();
+      const height = (section.firstElementChild as HTMLElement).offsetHeight;
+      if (bounds.top > 2 || bounds.bottom < height - 2) return;
+      const delta = touchY - (event.touches[0]?.clientY ?? touchY);
+      const locked = mobileLock.current && performance.now() < mobileLock.current.until;
+      const leaving = !locked && ((stageRef.current === 0 && delta < 0) || (stageRef.current === stages.length - 1 && delta > 0));
+      if (leaving) return;
+      if (event.cancelable) event.preventDefault();
+      if (locked || consumed || Math.abs(delta) < 40) return;
+      consumed = true;
+      const next = stageRef.current + Math.sign(delta);
+      const top = window.scrollY + bounds.top + next * (section.offsetHeight - height) / (stages.length - 1);
+      mobileLock.current = { until: performance.now() + (reducedMotion ? 0 : MODEL_TRANSITION_SECONDS * 1000 + 100), top };
+      activateStage(next, false);
+      window.scrollTo({ top, behavior: "instant" });
+    };
+    const end = () => { touchY = null; };
+    window.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("touchmove", move, { passive: false });
+    window.addEventListener("touchend", end, { passive: true });
+    window.addEventListener("touchcancel", end, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", start);
+      window.removeEventListener("touchmove", move);
+      window.removeEventListener("touchend", end);
+      window.removeEventListener("touchcancel", end);
+    };
+  }, [activateStage, mobile, reducedMotion, viewportReady]);
 
 
   const hotspot = stages[stageIndex].hotspot;
@@ -439,7 +500,9 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
         {stageIndex < stages.length - 1 ? <button className="ultrakor-model-section__progress ultrakor-model-section__skip" type="button" onClick={() => {
           const section = sectionRef.current;
           if (!section) return;
-          window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + section.offsetHeight - window.innerHeight, behavior: reducedMotion ? "auto" : "smooth" });
+          skipRequested.current = true;
+          mobileLock.current = null;
+          window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + section.offsetHeight - (section.firstElementChild as HTMLElement).offsetHeight, behavior: reducedMotion ? "auto" : "smooth" });
         }}>Пропустить анимацию <UltrakorSkipArrow className="ultrakor-model-section__skip-arrow" /></button> : null}
         {hotspot ? (
           <svg

@@ -10,6 +10,12 @@ export function UltrakorAtmosphere() {
       return;
     }
 
+    // Large blurred layers remain static on touch screens to avoid repainting during scrolling.
+    if (window.matchMedia("(max-width: 700px), (prefers-reduced-motion: reduce)").matches) {
+      root.style.setProperty("--ultrakor-glow-opacity", ".45");
+      return;
+    }
+
     let frame = 0;
 
     const update = () => {

@@ -598,8 +598,8 @@ body:has(.ultrakor-zone-overlay[open]) .ultrakor-back-to-top { display: none; }
 .ultrakor-results__description::first-line { color: var(--ultrakor-white); }
 .ultrakor-results__disclaimer { color: rgb(255 255 255 / .68); font-size: .75rem; line-height: 1.5; margin: var(--space-4) 0 0; }
 @keyframes ultrakor-results-spin { to { transform: rotate(360deg); } }
-.ultrakor-model-section { background: var(--ultrakor-black); height: 800dvh; position: relative; }
-.ultrakor-model-section__sticky { background: var(--ultrakor-black); height: 100dvh; inset: 0; overflow: hidden; position: sticky; }
+.ultrakor-model-section { background: var(--ultrakor-black); height: 800svh; position: relative; }
+.ultrakor-model-section__sticky { background: var(--ultrakor-black); height: 100svh; inset: 0; overflow: hidden; position: sticky; }
 .ultrakor-model-section__sticky::before { background: var(--ultrakor-light); content: ""; inset: 0; opacity: 0; pointer-events: none; position: absolute; transition: opacity 1600ms cubic-bezier(.4, 0, .2, 1); z-index: 0; }
 .ultrakor-model-section.is-light .ultrakor-model-section__sticky::before { opacity: 1; }
 .ultrakor-model-section__copy { left: clamp(24px, 9.5vw, 136px); max-width: 560px; position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; }
@@ -741,8 +741,8 @@ body:has(.ultrakor-zone-overlay[open]) .ultrakor-back-to-top { display: none; }
   .ultrakor-results__video-trigger { bottom: -16px; height: 60px; right: -10px; width: 60px; }
   .ultrakor-results__description { margin-top: 32px; }
   .ultrakor-results__desktop-break { display: none; }
-  .ultrakor-model-section { height: 800dvh; padding: 0; }
-  .ultrakor-model-section__sticky { min-height: 100dvh; }
+  .ultrakor-model-section { height: 800svh; padding: 0; }
+  .ultrakor-model-section__sticky { min-height: 100svh; }
   .ultrakor-model-section__copy { backdrop-filter: blur(18px); background: rgb(14 14 14 / .7); border: 1px solid rgb(255 255 255 / .2); bottom: 52px; left: 16px; max-width: none; padding: 18px 18px 20px; right: 16px; top: auto; transform: none; }
   .ultrakor-model-section__copy--right { left: 16px; right: 16px; }
   .ultrakor-model-section.is-light .ultrakor-model-section__copy { background: rgb(236 236 236 / .72); border-color: rgb(14 14 14 / .18); }
@@ -845,8 +845,8 @@ body:has(.ultrakor-zone-overlay[open]) .ultrakor-back-to-top { display: none; }
 }
 
 @media (max-width: 700px) {
-  /* Mobile gestures advance one model stage at a time. */
-  .ultrakor-model-section__stage canvas { touch-action: none; }
+  /* Keep native page scrolling available when entering and leaving the model. */
+  .ultrakor-model-section__stage canvas { touch-action: pan-y; }
 }
 
 /* Model-stage copy uses a smaller heading hierarchy after the introduction. */
@@ -1151,4 +1151,12 @@ body:has(.ultrakor-header__menu[open]) {
 .ultrakor [data-ultrakor-reveal="visible"], .ultrakor [data-ultrakor-reveal]:focus-within { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ultrakor [data-ultrakor-reveal] { opacity: 1; transition: none; }
+}
+
+body[data-ultrakor-model-visible] .ultrakor-header__actions > :first-child { visibility: hidden; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .ultrakor { overflow-anchor: none; }
+  .ultrakor__hero { min-height: min(100svh, 812px); }
+  .ultrakor-atmosphere span { animation: none; transition: none; will-change: auto; }
 }
