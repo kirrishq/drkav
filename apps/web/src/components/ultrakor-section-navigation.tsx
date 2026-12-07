@@ -2,16 +2,7 @@
 
 import { useState } from "react";
 
-const sectionNavigation = [
-  { href: "#ultrakor-results-title", label: "До/после" },
-  { href: "#ultrakor-process", label: "Как работает" },
-  { href: "#ultrakor-indications-title", label: "Показания" },
-  { href: "#ultrakor-doctor-title", label: "О докторе" },
-  { href: "#ultrakor-safety-title", label: "Безопасность" },
-  { href: "#ultrakor-pricing-title", label: "Стоимость" },
-  { href: "#contact", label: "Консультация" },
-  { href: "#ultrakor-questions-title", label: "FAQ" },
-] as const;
+import { ultrakorNavigationLinks } from "@/content/ultrakor-navigation";
 
 export function UltrakorSectionNavigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,9 +20,9 @@ export function UltrakorSectionNavigation() {
         <span aria-hidden="true">{isOpen ? "↑" : "↓"}</span>
       </button>
       <ul className="ultrakor-anchor-nav__list" id="ultrakor-anchor-nav-list">
-        {sectionNavigation.map(({ href, label }) => (
-          <li className="ultrakor-anchor-nav__item" key={href}>
-            <a className="ultrakor-anchor-nav__link" href={href} onClick={() => setIsOpen(false)}>{label}</a>
+        {ultrakorNavigationLinks.map(({ sectionHref, label }) => (
+          <li className="ultrakor-anchor-nav__item" key={sectionHref}>
+            <a className="ultrakor-anchor-nav__link" href={sectionHref} onClick={() => setIsOpen(false)}>{label}</a>
           </li>
         ))}
       </ul>

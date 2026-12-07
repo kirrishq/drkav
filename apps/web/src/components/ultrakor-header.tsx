@@ -7,20 +7,7 @@ import { useRef, useState } from "react";
 import { UltrakorQuestionTrigger } from "@/components/ultrakor-question-dialog";
 import { SocialIcon } from "@/components/social-icon";
 import { socialLinks } from "@/components/site-header/header-config";
-
-const sectionLinks = [
-  { href: "/ultrakor#ultrakor-title", label: "О процедуре" },
-  { href: "/ultrakor#ultrakor-results-title", label: "До/после" },
-  { href: "/ultrakor#ultrakor-process", label: "Как работает" },
-  { href: "/ultrakor#ultrakor-indications-title", label: "Показания" },
-  { href: "/ultrakor#ultrakor-portfolio-title", label: "Примеры результатов" },
-  { href: "/ultrakor#ultrakor-doctor-title", label: "О докторе" },
-  { href: "/ultrakor#ultrakor-safety-title", label: "Безопасность" },
-  { href: "/ultrakor#ultrakor-pricing-title", label: "Стоимость" },
-  { href: "/ultrakor#contact", label: "Консультация" },
-  { href: "/ultrakor#ultrakor-knowledge-title", label: "Что важно знать" },
-  { href: "/ultrakor#ultrakor-questions-title", label: "Вопросы и ответы" },
-] as const;
+import { ultrakorNavigationLinks } from "@/content/ultrakor-navigation";
 
 const socialKinds = ["vk", "instagram", "telegram", "youtube"] as const;
 
@@ -79,7 +66,7 @@ export function UltrakorHeader() {
         </button>
         <div className="ultrakor-header__menu-inner">
           <nav aria-label="Разделы Ультракора">
-            {sectionLinks.map(({ href, label }) => <a href={href} key={href} onClick={closeImmediately}>{label}</a>)}
+            {ultrakorNavigationLinks.map(({ href, label }) => <a href={href} key={href} onClick={closeImmediately}>{label}</a>)}
           </nav>
           <HeaderSocials />
           <div className="ultrakor-header__menu-actions">

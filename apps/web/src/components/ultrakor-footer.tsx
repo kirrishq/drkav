@@ -5,19 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { CookieSettingsButton } from "@/components/cookie-consent/cookie-consent";
 import { siteContact, socialLinks } from "@/components/site-header/header-config";
 import { UltrakorSocialIcon } from "@/components/ultrakor-social-icon";
-
-const sectionLinks = [
-  { href: "#ultrakor-results-title", label: "О процедуре" },
-  { href: "#ultrakor-safety-title", label: "Преимущества" },
-  { href: "#ultrakor-portfolio-title", label: "До/после" },
-  { href: "#ultrakor-indications-title", label: "Для кого" },
-  { href: "#ultrakor-model-title", label: "Процесс" },
-  { href: "#ultrakor-safety-title", label: "Безопасность" },
-  { href: "#ultrakor-pricing-title", label: "Стоимость" },
-  { href: "/ultrakor/o-doktore", label: "О докторе" },
-  { href: "#contact", label: "Консультация" },
-  { href: "#ultrakor-questions-title", label: "Отзывы" },
-] as const;
+import { ultrakorNavigationLinks } from "@/content/ultrakor-navigation";
 
 const footerSocialKinds = ["youtube", "telegram", "instagram", "vk"] as const;
 
@@ -43,8 +31,8 @@ export function UltrakorFooter() {
         <div aria-hidden="true" className="ultrakor-footer__rule" />
 
         <nav aria-label="Навигация в подвале" className="ultrakor-footer__navigation">
-          {sectionLinks.map((link) => (
-            <a href={link.href.startsWith("#") ? `/ultrakor${link.href}` : link.href} key={link.label}>{link.label}</a>
+          {ultrakorNavigationLinks.map((link) => (
+            <a href={link.href} key={link.label}>{link.label}</a>
           ))}
         </nav>
 
