@@ -1,5 +1,6 @@
 import { UltrakorPortfolioVideo } from "@/components/ultrakor-portfolio-video";
 import type { UltrakorCase } from "@drkav/content-contracts";
+import Link from "next/link";
 
 import { fallbackUltrakorCases } from "@/content/ultrakor-cases-fallback";
 
@@ -16,7 +17,7 @@ export function UltrakorPortfolio({ cases = fallbackUltrakorCases }: { cases?: r
           <div className="ultrakor-portfolio__content">
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            <a className="ultrakor__button ultrakor__button--outline" href="/konsultaciya">Подробнее</a>
+            <Link className="ultrakor__button ultrakor__button--outline" href={`/ultrakor/rezultaty/${item.slug}`}>Подробнее</Link>
           </div>
         </article>)}
       </div>
