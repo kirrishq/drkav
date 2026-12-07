@@ -4,7 +4,7 @@ async function run() {
   const strapi = await createStrapi(await compileStrapi()).load();
   try {
     const docs = strapi.documents('api::static-page.static-page');
-    const page = await docs.findFirst({ filters: { pageKey: 'ultrakor-knowledge' }, populate: { contentSections: { on: { 'static-page.faq-section': { populate: ['items'] } } } } });
+    const page = await docs.findFirst({ filters: { pageKey: 'ultrakor' }, populate: { contentSections: { on: { 'static-page.faq-section': { populate: ['items'] }, 'static-page.rich-text-section': { populate: '*' }, 'static-page.checklist-section': { populate: ['items'] }, 'static-page.card-grid-section': { populate: ['cards'] } } } } });
     if (!page) { console.log('No knowledge record; seed data already contains the corrected price.'); return; }
     let changed = false;
     const contentSections = page.contentSections.map(section => {

@@ -21,13 +21,14 @@ export default async function UltrakorPage() {
   const [ultrakorCases, operationCatalog, faqPage, priceCatalog] = await Promise.all([
     repository.getUltrakorCases(),
     getUltrakorOperationCatalog(),
-    repository.getStaticPage("ultrakor-faq"),
+    repository.getStaticPage("ultrakor"),
     repository.getPriceCatalog(),
   ]);
   const extraPrices = priceCatalog?.sections.find(section => section.key === "additional")?.entries;
   const anesthesiaPrices = extraPrices?.filter(entry => entry.name.startsWith("Наркоз")).map(entry => entry.price).filter(Boolean).join(" / ");
   const hospitalPrice = extraPrices?.find(entry => entry.name === "Стационар")?.price;
-  const faq = faqPage?.contentSections.find(section => section.type === "faq");
+  const faqSection = faqPage?.contentSections.find(section => section.sectionKey === "ultrakor-faq");
+  const faq = faqSection?.type === "faq" ? faqSection : undefined;
   const operations = await Promise.all(
     operationCatalog.map(operation => getUltrakorOperationByZone(operation.zoneSlug)),
   );
