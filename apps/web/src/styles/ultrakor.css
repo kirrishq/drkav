@@ -1235,10 +1235,15 @@ body:has(.ultrakor-header__menu[open]) {
   .ultrakor [data-ultrakor-reveal] { opacity: 1; transition: none; }
 }
 
-body[data-ultrakor-model-visible] .ultrakor-header__actions > :first-child { visibility: hidden; pointer-events: none; }
+@media (max-width: 700px) {
+  body[data-ultrakor-model-visible] .ultrakor-header__actions > :first-child { visibility: hidden; pointer-events: none; }
+}
 
 @media (max-width: 700px) {
   .ultrakor { overflow-anchor: none; }
   .ultrakor__hero { min-height: min(100svh, 812px); }
   .ultrakor-atmosphere span { animation: none; transition: none; will-change: auto; }
 }
+
+.ultrakor-pricing__card-link { display: block; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.ultrakor-pricing__card-link:focus-visible { outline: 2px solid var(--ultrakor-white); outline-offset: 4px; }

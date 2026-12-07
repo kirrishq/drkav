@@ -15,6 +15,8 @@
     "seed:prices": "node scripts/seed.js --prices-only",
     "seed:speaking-videos": "node scripts/seed-speaking-videos.js",
     "seed:operation-gift": "node scripts/seed-operation-gift-promotion.js",
+    "seed:ultrakor-blocks": "node scripts/seed-ultrakor-blocks.js",
+    "seed:ultrakor-faq": "node scripts/seed-ultrakor-faq.js",
     "seed:ultrakor-cases": "node scripts/seed-ultrakor-cases.js",
     "sync:ultrakor-card-images": "node scripts/sync-ultrakor-card-images.js",
     "seed:archive-video-cases": "node scripts/seed-archive-video-cases.js",

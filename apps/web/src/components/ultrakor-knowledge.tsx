@@ -55,11 +55,11 @@ const knowledgeItems: readonly UltrakorKnowledgeItem[] = [
   },
 ];
 
-function KnowledgeContent({ item }: { item: UltrakorKnowledgeItem }) {
+function KnowledgeContent({ item, hospitalPrice }: { item: UltrakorKnowledgeItem; hospitalPrice: string }) {
   return (
     <>
       {item.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      {item.title === "Апартаменты для восстановления" ? <p><strong>Стоимость:</strong> 13 000 ₽ в сутки вне зависимости от количества гостей.</p> : null}
+      {item.title === "Апартаменты для восстановления" ? <p><strong>Стоимость:</strong> {hospitalPrice}</p> : null}
       {item.title === "Апартаменты для восстановления" ? <p className="ultrakor-accordion__subheading">Что входит в стоимость:</p> : null}
       {item.bullets ? (
         <ul>
@@ -77,7 +77,7 @@ function KnowledgeContent({ item }: { item: UltrakorKnowledgeItem }) {
   );
 }
 
-export function UltrakorKnowledge() {
+export function UltrakorKnowledge({ hospitalPrice = "25 000 ₽ в сутки" }: { hospitalPrice?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -97,7 +97,7 @@ export function UltrakorKnowledge() {
                 </button>
                 <div aria-hidden={!open} className="ultrakor-pricing__offer-content" id={contentId}>
                   <div className="ultrakor-accordion__content-inner">
-                    <KnowledgeContent item={item} />
+                    <KnowledgeContent item={item} hospitalPrice={hospitalPrice} />
                   </div>
                 </div>
               </section>

@@ -27,8 +27,6 @@ const included = [
 ];
 
 const additional = [
-  "Наркоз 65.000−80.000 рублей (любой вид наркоза по показаниям)",
-  "Стационар — 25 000 рублей в сутки",
   "Компрессионное белье и чулки в зависимости от вида операции",
   "Предоперационное обследование и анализы",
   "Перевязки после выписки из стационара",
@@ -47,7 +45,7 @@ function OfferRow({ title, items }: { title: string; items: readonly string[] })
   </section>;
 }
 
-export function UltrakorPricing({ cards }: { cards: readonly UltrakorPricingCard[] }) {
+export function UltrakorPricing({ cards, anesthesiaPrice, hospitalPrice }: { cards: readonly UltrakorPricingCard[]; anesthesiaPrice?: string; hospitalPrice?: string }) {
   return <section className="ultrakor__section ultrakor-pricing" aria-labelledby="ultrakor-pricing-title">
     <div className="ultrakor__inner">
       <h2 className="ultrakor__heading" id="ultrakor-pricing-title">Стоимость</h2>
@@ -57,6 +55,7 @@ export function UltrakorPricing({ cards }: { cards: readonly UltrakorPricingCard
       <div className="ultrakor-pricing__prices">
         {cards.map((card) => (
           <article className="ultrakor-pricing__card" key={card.slug}>
+            <a className="ultrakor-pricing__card-link" href={card.href} aria-label={`Подробнее: ${card.title}`} />
             <Image
               alt={card.imageAlt}
               className={`ultrakor-pricing__card-image${card.slug === "zhivot" ? " ultrakor-pricing__card-image--abdomen" : ""}`}
@@ -67,9 +66,9 @@ export function UltrakorPricing({ cards }: { cards: readonly UltrakorPricingCard
             <div className="ultrakor-pricing__card-content">
               <h3>{card.title}</h3>
               <p>{card.price}</p>
-              <a className="ultrakor__button ultrakor__button--outline" href={card.href}>
+              <span aria-hidden="true" className="ultrakor__button ultrakor__button--outline">
                 Подробнее <UltrakorSkipArrow /><span className="sr-only">: {card.title}</span>
-              </a>
+              </span>
             </div>
           </article>
         ))}
@@ -79,7 +78,7 @@ export function UltrakorPricing({ cards }: { cards: readonly UltrakorPricingCard
       </div>
       <div className="ultrakor-pricing__offers">
         <OfferRow title="Что входит в стоимость?" items={included} />
-        <OfferRow title="Дополнительно оплачивается" items={additional} />
+        <OfferRow title="Дополнительно оплачивается" items={[`Наркоз — ${anesthesiaPrice || "стоимость уточняется на консультации"}`, `Стационар — ${hospitalPrice || "25 000 ₽ в сутки"}`, ...additional]} />
       </div>
     </div>
   </section>;

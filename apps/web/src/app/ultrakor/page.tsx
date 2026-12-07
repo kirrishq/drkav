@@ -18,10 +18,16 @@ import { getUltrakorMinimumPriceLabel } from "@/content/ultrakor-pricing";
 
 export default async function UltrakorPage() {
   const repository = createContentRepository();
-  const [ultrakorCases, operationCatalog] = await Promise.all([
+  const [ultrakorCases, operationCatalog, faqPage, priceCatalog] = await Promise.all([
     repository.getUltrakorCases(),
     getUltrakorOperationCatalog(),
+    repository.getStaticPage("ultrakor-faq"),
+    repository.getPriceCatalog(),
   ]);
+  const extraPrices = priceCatalog?.sections.find(section => section.key === "additional")?.entries;
+  const anesthesiaPrices = extraPrices?.filter(entry => entry.name.startsWith("Наркоз")).map(entry => entry.price).filter(Boolean).join(" / ");
+  const hospitalPrice = extraPrices?.find(entry => entry.name === "Стационар")?.price;
+  const faq = faqPage?.contentSections.find(section => section.type === "faq");
   const operations = await Promise.all(
     operationCatalog.map(operation => getUltrakorOperationByZone(operation.zoneSlug)),
   );
@@ -70,10 +76,10 @@ export default async function UltrakorPage() {
       <UltrakorPortfolio cases={ultrakorCases} />
       <UltrakorDoctor />
       <UltrakorSafety />
-      <UltrakorPricing cards={pricingCards} />
+      <UltrakorPricing cards={pricingCards} anesthesiaPrice={anesthesiaPrices} hospitalPrice={hospitalPrice} />
       <UltrakorConsultation />
-      <UltrakorKnowledge />
-      <UltrakorQuestions />
+      <UltrakorKnowledge hospitalPrice={hospitalPrice} />
+      <UltrakorQuestions heading={faq?.heading} items={faq?.items.map(item => ({ title: item.question, blocks: [{ paragraphs: item.answer.split(/\n\s*\n/) }] }))} />
     </main>
   );
 }
