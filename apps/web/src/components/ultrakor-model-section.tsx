@@ -406,7 +406,8 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
       const viewportHeight = (section.firstElementChild as HTMLElement).offsetHeight;
       const distance = Math.max(1, section.offsetHeight - viewportHeight);
       if (mobile && !skipRequested.current && mobileLock.current && performance.now() < mobileLock.current.until) {
-        if (Math.abs(window.scrollY - mobileLock.current.top) > 1) window.scrollTo({ top: mobileLock.current.top, behavior: "instant" });
+        // Block stage changes, not the browser's scroll position. Repeated
+        // scrollTo calls toggle the iOS in-app browser's collapsing toolbars.
         return;
       }
       if (skipRequested.current) {
@@ -431,12 +432,20 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
     const scheduleSync = () => {
       if (!pendingFrame) pendingFrame = window.requestAnimationFrame(syncFromScroll);
     };
+    let viewportWidth = window.innerWidth;
+    const onResize = () => {
+      // Browser chrome changes height during a swipe without changing layout
+      // width. It must not be interpreted as another mobile stage gesture.
+      if (mobile && window.innerWidth === viewportWidth) return;
+      viewportWidth = window.innerWidth;
+      scheduleSync();
+    };
     scheduleSync();
     window.addEventListener("scroll", scheduleSync, { passive: true });
-    window.addEventListener("resize", scheduleSync);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", scheduleSync);
-      window.removeEventListener("resize", scheduleSync);
+      window.removeEventListener("resize", onResize);
       window.cancelAnimationFrame(pendingFrame);
       if (transitionTimeout.current) clearTimeout(transitionTimeout.current);
       mobileLock.current = null;
@@ -458,6 +467,12 @@ export function UltrakorModelSection({ priceLabels = {} }: { priceLabels?: Reado
       const height = (section.firstElementChild as HTMLElement).offsetHeight;
       if (bounds.top > 2 || bounds.bottom < height - 2) return;
       const delta = touchY - (event.touches[0]?.clientY ?? touchY);
+      // A gesture that already changed a stage stays consumed even if the
+      // transition finishes before the finger lifts at the first/last screen.
+      if (consumed) {
+        if (event.cancelable) event.preventDefault();
+        return;
+      }
       const locked = mobileLock.current && performance.now() < mobileLock.current.until;
       const leaving = !locked && ((stageRef.current === 0 && delta < 0) || (stageRef.current === stages.length - 1 && delta > 0));
       if (leaving) return;

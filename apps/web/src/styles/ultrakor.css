@@ -812,6 +812,64 @@ body:has(.ultrakor-zone-overlay[open]) .ultrakor-back-to-top { display: none; }
 .ultrakor-consultation__description { color: rgb(14 14 14 / .78); font-size: var(--ultrakor-body-size); line-height: 1.45; margin: var(--space-4) 0 var(--space-8); max-width: 72rem; }
 .ultrakor-consultation__description strong { color: var(--ultrakor-black); }
 .ultrakor-consultation__card { width: 100%; background: var(--ultrakor-white); border: 1px solid rgb(14 14 14 / .14); border-radius: var(--ultrakor-radius); padding: var(--space-8); }
+body:has(.ultrakor) .consultation-form--success {
+  --ultrakor-success-ink: var(--ultrakor-black);
+  --ultrakor-success-muted: rgb(14 14 14 / .68);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-5);
+  min-height: 24rem;
+  text-align: center;
+  color: var(--ultrakor-success-ink);
+  font-family: var(--ultrakor-body-font);
+}
+body:has(.ultrakor) .consultation-dialog .consultation-form--success {
+  --ultrakor-success-ink: var(--ultrakor-white);
+  --ultrakor-success-muted: rgb(255 255 255 / .72);
+}
+body:has(.ultrakor) .consultation-form__success-icon {
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ultrakor-radius);
+  background: transparent;
+  color: var(--ultrakor-success-ink);
+  font-size: 2rem;
+}
+body:has(.ultrakor) .consultation-form__success-title {
+  color: var(--ultrakor-success-ink);
+  font-family: var(--ultrakor-heading-font);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+body:has(.ultrakor) .consultation-form__success-description {
+  max-width: 40ch;
+  color: var(--ultrakor-success-muted);
+  font-family: var(--ultrakor-body-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+body:has(.ultrakor) .consultation-form__success-reset {
+  height: auto;
+  min-height: 3rem;
+  margin-top: var(--space-3);
+  padding: 14px 20px;
+  border: 1px solid var(--ultrakor-success-ink);
+  border-radius: var(--ultrakor-radius);
+  background: transparent;
+  color: var(--ultrakor-success-ink);
+  font-family: var(--ultrakor-body-font);
+  font-size: var(--ultrakor-action-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  white-space: normal;
+  box-shadow: none;
+}
+body:has(.ultrakor) .consultation-form__success-reset:hover { background: var(--ultrakor-success-ink); color: var(--ultrakor-white); }
+body:has(.ultrakor) .consultation-dialog .consultation-form__success-reset:hover { color: var(--ultrakor-black); }
 .ultrakor-consultation .consultation-form--ultrakor { width: min(100%, 64rem); max-width: 64rem; margin-inline: auto; background: transparent; border: 0; border-radius: 0; color: var(--ultrakor-black); gap: var(--space-5); padding: 0; }
 .ultrakor-consultation .consultation-form--ultrakor .consultation-form__fieldset,
 .ultrakor-consultation .consultation-form--ultrakor .consultation-form__field,

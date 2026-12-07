@@ -151,13 +151,13 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
 
   if (submitted) {
     return (
-      <div aria-live="polite" className={cn("consultation-form consultation-form--success", className)}>
+      <div aria-live="polite" className={cn("consultation-form consultation-form--success", isUltrakor && "consultation-form--ultrakor", className)}>
         <div className="consultation-form__success-icon" aria-hidden="true">✓</div>
         <h3 className="type-h3 consultation-form__success-title">Заявка отправлена</h3>
         <p className="type-text-base consultation-form__success-description">
           Администратор свяжется с вами выбранным способом и уточнит удобное время.
         </p>
-        <Button onClick={() => { formStartedAt.current = Date.now(); idempotencyKey.current = null; captchaSubmitPendingRef.current = false; captchaTokenRef.current = null; setCaptchaResetSignal((value) => value + 1); setSubmitted(false); }} size="md" variant="outline">
+        <Button className="consultation-form__success-reset" onClick={() => { formStartedAt.current = Date.now(); idempotencyKey.current = null; captchaSubmitPendingRef.current = false; captchaTokenRef.current = null; setCaptchaResetSignal((value) => value + 1); setSubmitted(false); }} size="md" variant="outline">
           Заполнить ещё раз
         </Button>
       </div>
