@@ -1373,3 +1373,11 @@ body:has(.ultrakor) .consultation-dialog__close:focus-visible { outline: 2px sol
   body:has(.ultrakor) .consultation-dialog .consultation-form { padding: 0; margin: 0; }
   body:has(.ultrakor) .consultation-dialog__close { margin: -8px -8px 0 0; }
 }
+
+@media (max-width: 700px) {
+  .ultrakor-model-section.is-light .ultrakor-model-section__copy--steps {
+    background: rgb(236 236 236 / .55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
