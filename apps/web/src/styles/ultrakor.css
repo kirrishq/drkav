@@ -911,7 +911,7 @@ body:has(.ultrakor) .consultation-dialog .consultation-form__success-reset:hover
 .ultrakor-consultation .consultation-form--ultrakor .consultation-form__error { color: #ab0000; }
 
 @media (max-width: 700px) {
-  .ultrakor-consultation .ultrakor__heading { overflow-wrap: normal; white-space: normal; }
+  .ultrakor-consultation .ultrakor__heading { max-width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
   .ultrakor-consultation__description { margin-bottom: var(--space-6); }
   .ultrakor-consultation__card { border: 0; background: transparent; padding: 0; }
   .ultrakor-consultation .consultation-form--ultrakor { width: 100%; max-width: none; }
@@ -1279,3 +1279,21 @@ body:has(.ultrakor) .consultation-form__option svg:has([id$="-max-a"]) { width: 
 .ultrakor-consultation .consultation-form--ultrakor .consultation-form__options--contacts .consultation-form__option svg.contact-action-icon--phone,
 body:has(.ultrakor) .consultation-dialog .consultation-form__options--contacts .consultation-form__option svg.contact-action-icon--phone { width: 1rem; height: 1rem; flex: none; }
 .ultrakor-consultation .consultation-form--ultrakor .consultation-form__options--contacts .consultation-form__option svg:has([id$="-max-a"]) { width: 2rem; height: 2rem; }
+
+@media (max-width: 700px) {
+  .ultrakor .ultrakor__button { max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .ultrakor-consultation__card, .ultrakor-consultation__form { min-width: 0; max-width: 100%; }
+}
+
+.ultrakor__button,
+.ultrakor .operation-hero__action,
+body:has(.ultrakor) .consultation-form__submit { transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .ultrakor__button--solid:hover,
+  .ultrakor .operation-hero__action:hover { background-color: #dedede; border-color: #dedede; }
+  .ultrakor__button--outline:hover,
+  .ultrakor-pricing__card:has(.ultrakor-pricing__card-link:hover) .ultrakor__button--outline { background-color: rgb(255 255 255 / .12); }
+  .ultrakor__button--dark:hover { background-color: #303030; }
+  body:has(.ultrakor) .consultation-form__submit:hover { background-color: #303030; }
+  body:has(.ultrakor) .consultation-dialog .consultation-form__submit:hover { background-color: #dedede; }
+}
