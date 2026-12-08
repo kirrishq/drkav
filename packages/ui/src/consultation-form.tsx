@@ -282,7 +282,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
 
       {error ? <p aria-live="polite" className="type-text-sm consultation-form__error" role="alert">{error}</p> : null}
       <Button className="consultation-form__submit" disabled={isSubmitting} size="lg" type="submit">
-        {isSubmitting ? "Отправляем…" : isUltrakor ? "Записаться" : "Записаться на консультацию"}
+        {isSubmitting ? "Отправляем…" : "Записаться"}
       </Button>
       <p className="type-text-sm consultation-form__note">
         После отправки заявки администратор свяжется с вами для подтверждения записи.

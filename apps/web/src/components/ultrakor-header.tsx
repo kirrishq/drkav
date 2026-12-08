@@ -26,7 +26,7 @@ function HeaderSocials() {
   );
 }
 
-export function UltrakorHeader() {
+export function UltrakorHeader({ menuImage = "/images/ultrakor/pricing/chest.jpg" }: { menuImage?: string }) {
   const menu = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const openMenu = () => {
@@ -59,7 +59,7 @@ export function UltrakorHeader() {
       <dialog aria-label="Меню Ультракора" className={`ultrakor-header__menu${isOpen ? " is-open" : ""}`} id="ultrakor-menu" ref={menu}
         onCancel={event => { event.preventDefault(); closeMenu(); }}
         onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === "transform" && !isOpen) menu.current?.close(); }}>
-        <div className="ultrakor-header__menu-visual"><Image src="/images/ultrakor/results/case_1_after.webp" alt="Результат мужской липоскульптуры: после" fill sizes="(max-width: 700px) 0px, 29vw" /></div>
+        <div className="ultrakor-header__menu-visual"><Image src={menuImage} alt="Модель из карточки «Грудь»" fill sizes="(max-width: 700px) 0px, 29vw" /></div>
         <button autoFocus aria-label="Закрыть меню" className={`ultrakor-header__toggle ultrakor-header__close${isOpen ? " is-active" : ""}`} type="button" onClick={closeMenu}>
           <span className="ultrakor-header__burger" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
         <svg className="ultrakor-header__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" /></svg>

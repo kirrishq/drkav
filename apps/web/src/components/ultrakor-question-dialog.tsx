@@ -34,9 +34,9 @@ function QuestionDialog({ actions, onClose }: { actions: readonly ContactFabActi
     <div className="consultation-dialog__content">
       <div className="consultation-dialog__header">
         <h2 className="type-h2 consultation-dialog__title" id={titleId}>Задать вопрос администратору</h2>
-        <button className="consultation-dialog__close" aria-label="Закрыть способы связи" type="button" onClick={onClose}>×</button>
+        <button className="consultation-dialog__close" aria-label="Закрыть способы связи" type="button" onClick={onClose}><svg aria-hidden="true" className="consultation-dialog__close-icon" viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" /></svg></button>
       </div>
-      <ContactActionList actions={actions.filter(action => ["whatsapp", "telegram", "max"].includes(action.kind))} />
+      <ContactActionList actions={actions.filter(action => ["whatsapp", "telegram", "max"].includes(action.kind) || (action.kind === "phone" && action.label === "Позвонить администратору"))} />
     </div>
   </dialog>;
 }

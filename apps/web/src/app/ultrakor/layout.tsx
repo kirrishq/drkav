@@ -1,3 +1,4 @@
+import { getUltrakorOperationByZone } from "@/content/ultrakor-operations";
 import type { Metadata } from "next";
 
 import "@/styles/ultrakor.css";
@@ -17,6 +18,6 @@ import { getSiteNavigation } from "@/content/site-navigation";
 import { createContactActions } from "@/components/site-header/contact-actions";
 
 export default async function UltrakorLayout({ children, detail }: Readonly<{ children: React.ReactNode; detail: React.ReactNode }>) {
-  const navigation = await getSiteNavigation();
-  return <UltrakorQuestionProvider actions={createContactActions(navigation.contact)}><div className="ultrakor"><UltrakorScrollReveal /><UltrakorAtmosphere /><UltrakorHeader />{children}<UltrakorFooter />{detail}<UltrakorBackToTop /></div></UltrakorQuestionProvider>;
+  const [navigation, chest] = await Promise.all([getSiteNavigation(), getUltrakorOperationByZone("grud")]);
+  return <UltrakorQuestionProvider actions={createContactActions(navigation.contact)}><div className="ultrakor"><UltrakorScrollReveal /><UltrakorAtmosphere /><UltrakorHeader menuImage={chest?.heroImage?.url} />{children}<UltrakorFooter />{detail}<UltrakorBackToTop /></div></UltrakorQuestionProvider>;
 }
