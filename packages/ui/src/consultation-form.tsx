@@ -367,6 +367,7 @@ function ConsultationDialog({ captchaSiteKey, onClose, submitUrl }: { captchaSit
     }
 
     dialog.showModal();
+    dialog.focus({ preventScroll: true });
 
     return () => {
       if (dialog.open) {
@@ -379,6 +380,7 @@ function ConsultationDialog({ captchaSiteKey, onClose, submitUrl }: { captchaSit
     <dialog
       aria-labelledby={titleId}
       className="consultation-dialog"
+      tabIndex={-1}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

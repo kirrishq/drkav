@@ -26,9 +26,10 @@ function QuestionDialog({ actions, onClose }: { actions: readonly ContactFabActi
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    dialog?.focus({ preventScroll: true });
     return () => { if (dialog?.open) dialog.close(); };
   }, []);
-  return <dialog ref={ref} className="consultation-dialog" aria-labelledby={titleId}
+  return <dialog ref={ref} className="consultation-dialog" tabIndex={-1} aria-labelledby={titleId}
     onCancel={event => { event.preventDefault(); onClose(); }}
     onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="consultation-dialog__content">

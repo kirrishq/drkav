@@ -1324,3 +1324,52 @@ body:has(.ultrakor) .consultation-dialog__header { min-width: 0; align-items: fl
 body:has(.ultrakor) .consultation-dialog__title { min-width: 0; overflow-wrap: anywhere; }
 body:has(.ultrakor) .consultation-dialog__close { width: 44px; height: 44px; flex: 0 0 44px; align-self: flex-start; }
 body:has(.ultrakor) .consultation-dialog__close-icon { width: 20px; height: 20px; }
+
+@media (max-width: 700px) {
+  .ultrakor .ultrakor__button,
+  .ultrakor .operation-hero__action,
+  body:has(.ultrakor) .consultation-form__submit,
+  body:has(.ultrakor) .consultation-form__success-reset {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .ultrakor-safety__actions,
+  .ultrakor-questions__cta-actions,
+  .ultrakor-header__menu-actions,
+  .ultrakor-zone__zones,
+  .ultrakor-case-detail__actions { width: 100%; flex-direction: column; align-items: stretch; }
+  .ultrakor-questions__cta-actions .ultrakor__button { min-width: 0; }
+}
+
+body:has(.ultrakor) .consultation-dialog__close {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #fff;
+}
+body:has(.ultrakor) .consultation-dialog__close:focus { background: transparent; }
+body:has(.ultrakor) .consultation-dialog__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 700px) {
+  body:has(.ultrakor) .consultation-dialog {
+    box-sizing: border-box;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  body:has(.ultrakor) .consultation-dialog__content {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 26px);
+    padding: 20px 16px;
+    gap: 28px;
+    overscroll-behavior: contain;
+  }
+  body:has(.ultrakor) .consultation-dialog__header { padding: 0; gap: 8px; }
+  body:has(.ultrakor) .consultation-dialog__header > div { min-width: 0; flex: 1; }
+  body:has(.ultrakor) .consultation-dialog .consultation-form { padding: 0; margin: 0; }
+  body:has(.ultrakor) .consultation-dialog__close { margin: -8px -8px 0 0; }
+}
