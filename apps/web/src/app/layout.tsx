@@ -1,3 +1,4 @@
+import { RussianTypography } from "@/components/russian-typography";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { GeistSans } from "geist/font/sans";
@@ -115,6 +116,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <YandexMetrika />
         <MarketingAttribution />
         <NavigationScrollRestoration />
+        <RussianTypography />
         <CookieConsent />
         <ConsultationProvider captchaSiteKey={smartCaptchaSiteKey} submitUrl="/api/forms/consultation">
           <RevealObserver>

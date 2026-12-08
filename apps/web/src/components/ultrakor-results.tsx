@@ -33,6 +33,7 @@ export function UltrakorResults({ cases = fallbackUltrakorCases }: { cases?: rea
       <div className="ultrakor__inner">
         <div className="ultrakor-results__intro">
           <h2 className="ultrakor__heading" id="ultrakor-results-title">На что способен<br /><span>Ультракор</span></h2>
+          <p className="ultrakor-results__description">Результат виден в деталях: сравните пропорции корпуса, контуры мышц и переходы между зонами на фото и видео.</p>
         </div>
         <div className="ultrakor-results__grid">
           {results.map((result, index) => (
@@ -53,7 +54,6 @@ export function UltrakorResults({ cases = fallbackUltrakorCases }: { cases?: rea
             </article>
           ))}
         </div>
-        <p className="ultrakor-results__description">Результат виден в деталях: сравните пропорции корпуса, контуры мышц и переходы между зонами на фото и видео.</p>
         <p className="ultrakor-results__disclaimer">Изображения и видео сгенерированы с помощью ИИ на основе реальных фотографий пациентов и не являются гарантией результата. Результат операции индивидуален.</p>
       </div>
       <ImageGalleryDialog items={results.map(result => ({ src: result.imageSrc, alt: `${result.caseTitle}: ${result.label}`, label: `${result.caseTitle} — ${result.label}` }))} index={photoIndex} onIndexChange={setPhotoIndex} onClose={() => setPhotoIndex(null)} showCaption={false} />

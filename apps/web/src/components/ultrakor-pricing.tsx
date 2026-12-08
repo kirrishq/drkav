@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 import { UltrakorSkipArrow } from "@/components/ultrakor-arrow";
 
 type UltrakorPricingCard = {
@@ -45,16 +46,61 @@ function OfferRow({ title, items }: { title: string; items: readonly string[] })
   </section>;
 }
 
+function tiltCard(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const card = event.currentTarget;
+  const bounds = card.getBoundingClientRect();
+  card.style.setProperty("--card-rotate-x", `${(0.5 - (event.clientY - bounds.top) / bounds.height) * 7}deg`);
+  card.style.setProperty("--card-rotate-y", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 7}deg`);
+}
+
 export function UltrakorPricing({ cards, anesthesiaPrice, hospitalPrice }: { cards: readonly UltrakorPricingCard[]; anesthesiaPrice?: string; hospitalPrice?: string }) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || !("IntersectionObserver" in window)) return;
+    const media = window.matchMedia("(hover: none), (pointer: coarse)");
+    const timers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
+    const clear = (card: HTMLElement) => {
+      clearTimeout(timers.get(card));
+      timers.delete(card);
+      card.removeAttribute("data-viewport-active");
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const card = entry.target as HTMLElement;
+        clear(card);
+        if (!media.matches || !entry.isIntersecting) return;
+        // Give the neutral state time to appear before the active treatment.
+        timers.set(card, setTimeout(() => {
+          card.setAttribute("data-viewport-active", "true");
+          timers.delete(card);
+        }, 450));
+      });
+    }, { rootMargin: "-35% 0px -35% 0px", threshold: 0 });
+    const elements = Array.from(grid.querySelectorAll<HTMLElement>(".ultrakor-pricing__card"));
+    elements.forEach(card => observer.observe(card));
+    const reset = () => elements.forEach(clear);
+    media.addEventListener("change", reset);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", reset);
+      reset();
+    };
+  }, [cards]);
   return <section className="ultrakor__section ultrakor-pricing" aria-labelledby="ultrakor-pricing-title">
     <div className="ultrakor__inner">
       <h2 className="ultrakor__heading" id="ultrakor-pricing-title">Стоимость</h2>
       <div className="ultrakor-pricing__offer-note ultrakor-pricing__offer-note--intro">
         <p>Не является публичной офертой. Цены, указанные на сайте являются ориентировочными. Стоимость операции рассчитывается доктором в индивидуальном порядке после консультации любого формата. Операция на всех этапах проходит лично Артём Владимирович Коробов.</p>
       </div>
-      <div className="ultrakor-pricing__prices">
+      <div className="ultrakor-pricing__prices" ref={gridRef}>
         {cards.map((card) => (
-          <article className="ultrakor-pricing__card" key={card.slug}>
+          <article className="ultrakor-pricing__card" key={card.slug} onPointerMove={tiltCard} onPointerLeave={event => {
+            event.currentTarget.style.removeProperty("--card-rotate-x");
+            event.currentTarget.style.removeProperty("--card-rotate-y");
+          }}>
+            <svg className="ultrakor-pricing__card-border" aria-hidden="true"><rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="2" /><rect className="ultrakor-pricing__card-pulse" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="2" pathLength="100" /></svg>
             <a className="ultrakor-pricing__card-link" href={card.href} aria-label={`Подробнее: ${card.title}`} />
             <Image
               alt={card.imageAlt}
