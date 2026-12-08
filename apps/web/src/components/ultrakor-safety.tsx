@@ -99,9 +99,6 @@ export function UltrakorSafety() {
         <div className="ultrakor-safety__grid">
           {safetyItems.map(([title, text], index) => (
             <article className="ultrakor-safety__card" key={title} style={{ "--safety-index": index } as CSSProperties}>
-              <div className="ultrakor-safety__card-top">
-                <span>0{index + 1}</span>
-              </div>
               <SafetyVisual index={index} />
               <div className="ultrakor-safety__card-copy">
                 <h3>{title}</h3>

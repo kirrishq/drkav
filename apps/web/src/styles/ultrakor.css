@@ -243,7 +243,7 @@ body:has(.ultrakor) .cookie-consent__actions button:last-child:hover, body:has(.
 .ultrakor-safety__card::before { background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / .08), transparent 72%); content: ""; inset: 0; pointer-events: none; position: absolute; transform: translateX(-115%); }
 .ultrakor-safety.is-visible .ultrakor-safety__card::before { animation: ultrakor-safety-sheen 1.4s cubic-bezier(.22, .61, .36, 1) calc(300ms + var(--safety-index) * 120ms) both; }
 .ultrakor-safety__card-top { color: rgb(255 255 255 / .54); font-size: .6875rem; letter-spacing: .08em; position: relative; z-index: 1; }
-.ultrakor-safety__visual { color: rgb(255 255 255 / .72); display: block; flex: 0 0 auto; height: 10rem; margin: var(--space-5) 0 var(--space-4); overflow: visible; width: 100%; }
+.ultrakor-safety__visual { color: rgb(255 255 255 / .72); display: block; flex: 0 0 auto; height: 10rem; margin: 0 0 var(--space-4); overflow: visible; width: 100%; align-self: center; }
 .ultrakor-safety__visual path, .ultrakor-safety__visual circle, .ultrakor-safety__visual line, .ultrakor-safety__visual rect { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .ultrakor-safety__card-copy { position: relative; z-index: 1; }
 .ultrakor-safety__card h3 { font-family: var(--ultrakor-heading-font); font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; margin: 0 0 var(--space-4); text-transform: uppercase; }
@@ -778,7 +778,7 @@ body:has(.ultrakor-zone-overlay[open]) .ultrakor-back-to-top { display: none; }
   .ultrakor-model-section__details { min-height: 0; margin-top: 12px; padding-block: 0; }
   .ultrakor-model-section__stage { height: auto; min-height: 0; }
   .ultrakor-model-section__progress { bottom: 22px; left: 24px; }
-  .ultrakor-model-section__skip { top: max(16px, env(safe-area-inset-top)); bottom: auto; color: rgb(255 255 255 / .5); left: 50%; min-height: 44px; text-decoration: none; transform: translateX(-50%); white-space: nowrap; }
+  .ultrakor-model-section__skip { top: calc(5.5rem + env(safe-area-inset-top)); bottom: auto; color: rgb(255 255 255 / .5); left: 50%; min-height: 44px; text-decoration: none; transform: translateX(-50%); white-space: nowrap; }
   .ultrakor-model-section__skip:hover, .ultrakor-model-section__skip:focus-visible { color: rgb(255 255 255 / .8); }
   .ultrakor-model-section__hotspot { border-width: 2px; }
   .ultrakor-safety__card { min-height: 0; }
@@ -1296,4 +1296,26 @@ body:has(.ultrakor) .consultation-form__submit { transition: background-color 20
   .ultrakor__button--dark:hover { background-color: #303030; }
   body:has(.ultrakor) .consultation-form__submit:hover { background-color: #303030; }
   body:has(.ultrakor) .consultation-dialog .consultation-form__submit:hover { background-color: #dedede; }
+}
+
+.ultrakor .ultrakor__button,
+.ultrakor .ultrakor__button[data-ultrakor-reveal],
+.ultrakor .operation-hero__action,
+.ultrakor .operation-hero__action[data-ultrakor-reveal],
+body:has(.ultrakor) .consultation-form__submit {
+  transition: opacity .55s ease, background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ultrakor .ultrakor__button,
+  .ultrakor .operation-hero__action,
+  body:has(.ultrakor) .consultation-form__submit { transition: none; }
+}
+
+/* The transparent header strip must not intercept controls underneath it. */
+.ultrakor > .ultrakor-header { pointer-events: none; }
+.ultrakor-header :is(a, button, dialog) { pointer-events: auto; }
+body[data-ultrakor-model-visible] .ultrakor-header__actions > :first-child { pointer-events: auto; }
+@media (max-width: 700px) {
+  .ultrakor-model-section__skip { top: max(16px, env(safe-area-inset-top)); }
+  body[data-ultrakor-model-visible] .ultrakor-header__actions > :first-child { pointer-events: none; }
 }
