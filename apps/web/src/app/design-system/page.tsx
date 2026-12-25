@@ -1479,19 +1479,19 @@ export default function DesignSystemPage() {
                   <PhoneInput name="masked-phone" />
                 </FormField>
                 <FormField
-                  description="Для другой страны вставьте номер вместе с плюсом и кодом страны."
-                  id="input-phone-international"
-                  label="Иностранный телефон"
+                  description="Россия использует маску; для другой страны доступны только цифры номера."
+                  id="input-phone-country"
+                  label="Телефон с выбором страны"
                   required
                 >
-                  <PhoneInput defaultValue="+33 612345678" name="masked-phone-international" />
+                  <PhoneInput countrySelector name="masked-phone-country" />
                 </FormField>
               </FieldGrid>
               <p className="type-text-sm mt-3 text-secondary">
                 PhoneInput нормализует 8 или 7 в префикс +7, удаляет буквы и
-                ограничивает номер десятью национальными цифрами. Для
-                иностранного номера используйте плюс и код страны, например
-                +33 612345678.
+                ограничивает номер десятью национальными цифрами. С prop
+                countrySelector можно оставить маску для России и включить
+                цифровой ввод международного номера.
               </p>
             </Subsection>
 
@@ -1821,8 +1821,8 @@ import { PhoneInput } from "@drkav/ui/phone-input";
             <Subsection title="API">
               <p className="type-text-base max-w-reading text-secondary">
                 Input принимает стандартные InputHTMLAttributes и ref. PhoneInput
-                добавляет маску российского номера и принимает международный
-                номер с плюсом и кодом страны. FormField
+                добавляет маску российского номера, а countrySelector — выбор
+                России или цифровой ввод международного номера. FormField
                 добавляет только композиционные props: id, label, description,
                 message, status, disabled, required и optional.
               </p>

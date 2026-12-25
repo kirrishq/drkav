@@ -148,6 +148,8 @@ body:has(.ultrakor) .consultation-dialog input[data-slot="input"],
 body:has(.ultrakor) .consultation-dialog .phone-input { background: rgb(255 255 255 / .06); border: 1px solid var(--ultrakor-glass-border); border-radius: var(--ultrakor-radius); box-shadow: none; color: var(--ultrakor-white); font-family: var(--ultrakor-body-font); }
 body:has(.ultrakor) .consultation-dialog input[data-slot="input"]::placeholder { color: rgb(255 255 255 / .5); }
 body:has(.ultrakor) .consultation-dialog .phone-input input[data-slot="input"] { background: transparent; border: 0; }
+body:has(.ultrakor) .consultation-dialog .phone-input__country { background: #242424; color: var(--ultrakor-white); border-right-color: var(--ultrakor-glass-border); }
+body:has(.ultrakor) .consultation-dialog .phone-input__country-arrow { color: var(--ultrakor-white); }
 body:has(.ultrakor) .consultation-dialog .consultation-form__option > span { align-items: center; padding-block: 0; background: rgb(255 255 255 / .06); border-color: var(--ultrakor-glass-border); border-radius: var(--ultrakor-radius); color: rgb(255 255 255 / .8); font-family: var(--ultrakor-body-font); box-shadow: none; }
 body:has(.ultrakor) .consultation-dialog .consultation-form__option > span > span { color: inherit; }
 body:has(.ultrakor) .consultation-dialog .consultation-form__option:has(input:checked) > span { background: var(--ultrakor-white); border-color: var(--ultrakor-white); color: var(--ultrakor-black); }
@@ -888,6 +890,7 @@ body:has(.ultrakor) .consultation-dialog .consultation-form__success-reset:hover
 .ultrakor-consultation .consultation-form--ultrakor .phone-input { min-height: 3.75rem; border: 1px solid rgb(14 14 14 / .78); border-radius: var(--ultrakor-radius); background: var(--ultrakor-white); box-shadow: none; }
 .ultrakor-consultation .consultation-form--ultrakor input[data-slot="input"] { min-height: 3.75rem; border: 1px solid rgb(14 14 14 / .78); border-radius: var(--ultrakor-radius); background: var(--ultrakor-white); box-shadow: none; color: var(--ultrakor-black); font-family: var(--ultrakor-body-font); font-size: 1rem; padding: var(--space-3) var(--space-4); }
 .ultrakor-consultation .consultation-form--ultrakor .phone-input input[data-slot="input"] { border: 0 !important; }
+.ultrakor-consultation .consultation-form--ultrakor .phone-input__country { min-height: 3.75rem; border-right-color: rgb(14 14 14 / .2); background: var(--ultrakor-white); color: var(--ultrakor-black); font-family: var(--ultrakor-body-font); font-size: .875rem; }
 .ultrakor-consultation .consultation-form--ultrakor input[data-slot="input"]::placeholder { color: rgb(14 14 14 / .46); }
 .ultrakor-consultation .consultation-form--ultrakor input[data-slot="input"]:focus-visible,
 .ultrakor-consultation .consultation-form--ultrakor .phone-input:focus-within { border-color: var(--ultrakor-black); outline: 2px solid rgb(14 14 14 / .22); outline-offset: 2px; }
@@ -917,7 +920,9 @@ body:has(.ultrakor) .consultation-dialog .consultation-form__success-reset:hover
   .ultrakor-consultation .consultation-form--ultrakor .consultation-form__option { flex: 1 1 8rem; }
   .ultrakor-consultation .consultation-form--ultrakor .consultation-form__option > span { padding-inline: var(--space-3); }
   .ultrakor-consultation .consultation-form--ultrakor input[data-slot="input"],
-  .ultrakor-consultation .consultation-form--ultrakor .phone-input { min-height: 3.5rem; font-size: .9375rem; }
+  .ultrakor-consultation .consultation-form--ultrakor .phone-input,
+  .ultrakor-consultation .consultation-form--ultrakor .phone-input__country { min-height: 3.5rem; font-size: .9375rem; }
+  .ultrakor-consultation .consultation-form--ultrakor input[data-slot="input"] { min-height: 3.5rem; font-size: .9375rem; }
   .ultrakor-consultation .consultation-form--ultrakor .consultation-form__consent span { font-size: .875rem; }
 }
 
