@@ -66,6 +66,7 @@ type AmoFormPayload = {
   message?: string;
   name: string;
   phone?: string;
+  telegramUsername?: string;
 };
 
 const rateLimitStore = new Map<string, RateLimitEntry>();
@@ -211,9 +212,9 @@ function getFormError(kind: FormKind, payload: ConsultationPayload | FeedbackPay
       return "Необходимо подтвердить согласие.";
     }
 
-    if (contactMethod === "telegram" && consultation.telegramUsername !== undefined) {
-      const telegramUsername = stringValue(consultation.telegramUsername, 64);
-      if (telegramUsername === null) return "Проверьте имя пользователя Telegram.";
+    if (contactMethod === "telegram") {
+      const username = consultation.telegramUsername ?? "";
+      if (typeof username !== "string" || username.trim().length > 64) return "Проверьте имя пользователя Telegram.";
     }
   } else {
     const feedback = payload as FeedbackPayload;
@@ -362,6 +363,7 @@ async function sendToAmo(request: Request, kind: FormKind, payload: AmoFormPaylo
   if (payload.contact?.includes("@")) params.set("email", payload.contact);
   if (payload.contact && !payload.contact.includes("@")) params.set("phone", normalizePhone(payload.contact));
   if (payload.contactMethod) params.set("contactMethod", payload.contactMethod);
+  if (payload.telegramUsername) params.set("telegramUsername", payload.telegramUsername);
   if (payload.consultationFormat) params.set("consultationFormat", payload.consultationFormat);
   if (payload.message) params.set("message", payload.message);
 
@@ -465,6 +467,9 @@ export async function handleFormSubmission(request: Request, kind: FormKind): Pr
         message: stringValue(feedback.message, 2_000) ?? undefined,
         name: stringValue(payload.name, 100) ?? "Клиент",
         phone: stringValue(consultation.phone, 32) ?? undefined,
+        telegramUsername: consultation.contactMethod === "telegram"
+          ? stringValue(consultation.telegramUsername, 64) ?? undefined
+          : undefined,
       });
     } else {
       throw new Error("Form delivery is not configured.");

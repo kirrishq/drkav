@@ -199,7 +199,45 @@ async function findOpenLead(auth, value) {
   return result?._embedded?.leads?.find((lead) => !closedStatuses.has(Number(lead.status_id))) || null;
 }
 
-function leadFields(formName, utm) {
+const contactMethodLabels = {
+  max: "MAX",
+  phone: "Телефон",
+  telegram: "Telegram",
+  whatsapp: "WhatsApp",
+};
+
+// Поле сделки «Способ связи», тип «Текст». ID можно переопределить через env.
+function contactMethodFields(contactMethod) {
+  if (!contactMethod) return [];
+  return [{
+    field_id: numberEnv("AMO_CONTACT_METHOD_FIELD_ID", 732909),
+    values: [{ value: contactMethodLabels[contactMethod] || contactMethod }],
+  }];
+}
+
+// Поле контакта для ника Telegram, тип «Текст». ID можно переопределить через env.
+function telegramFields(telegramUsername) {
+  if (!telegramUsername) return [];
+  return [{
+    field_id: numberEnv("AMO_CONTACT_TELEGRAM_FIELD_ID", 722115),
+    values: [{ value: telegramUsername }],
+  }];
+}
+
+// Заявка уже сохранена: ошибка дополнительных полей не должна вызывать повторную отправку.
+async function updateFields(auth, path, fields) {
+  if (!fields.length) return;
+  try {
+    await amoRequest(auth, path, {
+      body: JSON.stringify({ custom_fields_values: fields }),
+      method: "PATCH",
+    });
+  } catch (error) {
+    console.error("amoCRM field update failed", error instanceof Error ? error.message : "unknown error");
+  }
+}
+
+function leadFields({ contactMethod, formName, utm }) {
   const ids = {
     formName: numberEnv("AMO_FORM_FIELD_ID"),
     utmCampaign: numberEnv("AMO_UTM_CAMPAIGN_FIELD_ID"),
@@ -208,7 +246,7 @@ function leadFields(formName, utm) {
     utmSource: numberEnv("AMO_UTM_SOURCE_FIELD_ID"),
     utmTerm: numberEnv("AMO_UTM_TERM_FIELD_ID"),
   };
-  const values = [];
+  const values = contactMethodFields(contactMethod);
 
   const add = (fieldId, value) => {
     if (fieldId && value) values.push({ field_id: fieldId, values: [{ value }] });
@@ -230,7 +268,7 @@ async function createLead(auth, payload) {
       pipeline_id: numberEnv("AMO_PIPELINE_ID"),
       status_id: numberEnv("AMO_STATUS_ID"),
       responsible_user_id: numberEnv("AMO_RESPONSIBLE_USER_ID"),
-      custom_fields_values: leadFields(payload.formName, payload.utm),
+      custom_fields_values: leadFields(payload),
     }]),
     method: "POST",
   });
@@ -263,6 +301,7 @@ function noteText(payload) {
     `Страница: ${payload.page || "—"}`,
     `Форма: ${payload.formName || "—"}`,
     `Способ связи: ${payload.contactMethod || "—"}`,
+    payload.telegramUsername ? `Ник в Telegram: ${payload.telegramUsername}` : "",
     `Формат консультации: ${payload.consultationFormat || "—"}`,
     payload.message ? `Сообщение клиента: ${payload.message}` : "",
   ].filter(Boolean).join("\n");
@@ -278,12 +317,15 @@ async function deliver(payload) {
 
   if (existingLead) {
     await addLeadNote(auth, existingLead.id, noteText(payload));
+    await updateFields(auth, `/leads/${existingLead.id}`, contactMethodFields(payload.contactMethod));
+    await updateFields(auth, `/contacts/${contact.id}`, telegramFields(payload.telegramUsername));
     return { leadId: existingLead.id, repeated: true };
   }
 
   const lead = await createLead(auth, payload);
   await linkLeadAndContact(auth, lead.id, contact.id);
   await addLeadNote(auth, lead.id, noteText(payload));
+  await updateFields(auth, `/contacts/${contact.id}`, telegramFields(payload.telegramUsername));
   return { leadId: lead.id, repeated: false };
 }
 
@@ -306,6 +348,7 @@ async function handleForm(request, response) {
     name: text(body.get("name"), 100),
     page: text(body.get("page"), 500),
     phone: text(body.get("phone"), 32),
+    telegramUsername: text(body.get("telegramUsername"), 64),
     utm: Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].map((key) => [key, text(body.get(key), 200)])),
   };
 

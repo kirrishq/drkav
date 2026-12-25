@@ -251,7 +251,7 @@ export function ConsultationForm({ captchaSiteKey, className, compact = false, o
 
           {contactMethod === "telegram" ? (
             <div className="consultation-form__field">
-              <Label htmlFor={telegramUsernameId}>Имя пользователя</Label>
+              <Label htmlFor={telegramUsernameId}>Имя пользователя (необязательно)</Label>
               <Input autoComplete="username" id={telegramUsernameId} name="telegram-username" placeholder="@username" />
             </div>
           ) : null}
